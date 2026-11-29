@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.11.29 (Nov, 2026)
+
+### Changed
+
+- Bug fixes and updates.
+
+
 ## 26.11.28 (Nov, 2026)
 
 ### Changed

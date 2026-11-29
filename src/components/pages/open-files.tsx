@@ -29,14 +29,19 @@ export interface ITextFile {
   content: Uint8Array
 }
 
+export type HumanReadableDelimiter = '<tab>' | '<comma>' | '<space>'
+
+/**
+ * Get the file extension from a given file.
+ * @param file The file for which to determine the extension.
+ * @returns The file extension as a string, or an empty string if the file is null or has no extension.
+ */
 export function getFileExt(file: File | null): string {
   if (!file) {
     return ''
   }
   return file.name.split('.').pop() || ''
 }
-
-export type HumanReadableDelimiter = '<tab>' | '<comma>' | '<space>'
 
 export function getHumanReadableDelimiter(
   file: File | null
@@ -98,19 +103,19 @@ function getFileTypes(fileTypes: string[]) {
     .join(', ')
 }
 
-export function arrayBufferToBytes(buffer: ArrayBuffer): Uint8Array {
-  return new Uint8Array(buffer)
-}
+// export function arrayBufferToBytes(buffer: ArrayBuffer): Uint8Array {
+//   return new Uint8Array(buffer)
+// }
 
-export async function fileToBase64(file: File): Promise<string> {
-  return arrayBufferToBase64(await file.arrayBuffer()) //Buffer.from(buffer).toString('base64') //btoa(binaryString)
-}
+// export async function fileToBase64(file: File): Promise<string> {
+//   return arrayBufferToBase64(await file.arrayBuffer()) //Buffer.from(buffer).toString('base64') //btoa(binaryString)
+// }
 
-export async function arrayBufferToBase64(
-  buffer: ArrayBuffer
-): Promise<string> {
-  return new Uint8Array(buffer).toBase64() //Buffer.from(buffer).toString('base64') //btoa(binaryString)
-}
+// export async function arrayBufferToBase64(
+//   buffer: ArrayBuffer
+// ): Promise<string> {
+//   return new Uint8Array(buffer).toBase64() //Buffer.from(buffer).toString('base64') //btoa(binaryString)
+// }
 
 // export function arrayBufferToBase64Url(buffer: ArrayBuffer): string {
 //   return arrayBufferToBase64(buffer)
@@ -227,63 +232,30 @@ export function openFilesDialog({
   // )
 }
 
-export async function readFile(file: File): Promise<string> {
-  if (file.name.includes('xlsx')) {
-    return await fileToBase64(file) //arrayBufferToBase64(await file.arrayBuffer())
-  } else {
-    return await file.text()
-  }
+// export async function readFile(file: File): Promise<string> {
+//   if (file.name.includes('xlsx')) {
+//     return await fileToBase64(file) //arrayBufferToBase64(await file.arrayBuffer())
+//   } else {
+//     return await file.text()
+//   }
 
-  // return new Promise((resolve, reject) => {
-  //   const reader = new FileReader()
+// }
 
-  //   // Define error callback
-  //   reader.onerror = (error) => reject(error)
+// export async function readFiles(files: FileList | File[]): Promise<string[]> {
+//   const fileContents = []
 
-  //   // Read the file as text (can be changed to readAsDataURL or others based on your needs)
-  //   //reader.readAsText(file);
+//   // Loop through the files and read them one by one
+//   for (const file of files) {
+//     try {
+//       const content = await readFile(file) // Wait for each file to be read
+//       fileContents.push(content) // Add the content to the result array
+//     } catch (error) {
+//       console.error('Error reading file:', error)
+//     }
+//   }
 
-  //   if (file.name.includes('xlsx')) {
-  //     reader.onload = (e) => {
-  //       const result = e.target?.result
-
-  //       if (result) {
-  //         // since this seems to block rendering, delay by a second so that the
-  //         // animation has time to start to indicate something is happening and
-  //         // then finish processing the file
-
-  //         const buffer: ArrayBuffer = result as ArrayBuffer
-
-  //         resolve(arrayBufferToBase64(buffer))
-  //       } else {
-  //         reject('no data')
-  //       }
-  //     }
-
-  //     reader.readAsArrayBuffer(file)
-  //   } else {
-  //     reader.onload = () => resolve(reader.result as string)
-
-  //     reader.readAsText(file)
-  //   }
-  // })
-}
-
-export async function readFiles(files: FileList | File[]): Promise<string[]> {
-  const fileContents = []
-
-  // Loop through the files and read them one by one
-  for (const file of files) {
-    try {
-      const content = await readFile(file) // Wait for each file to be read
-      fileContents.push(content) // Add the content to the result array
-    } catch (error) {
-      console.error('Error reading file:', error)
-    }
-  }
-
-  return fileContents // Return an array with all file contents
-}
+//   return fileContents // Return an array with all file contents
+// }
 
 type TextFileResult = {
   success: boolean

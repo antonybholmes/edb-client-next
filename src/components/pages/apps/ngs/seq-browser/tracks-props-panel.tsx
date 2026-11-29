@@ -1,4 +1,4 @@
-import { onTextFileChange, readFile } from '@/components/pages/open-files'
+import { onTextFileChange } from '@/components/pages/open-files'
 import { VScrollPanel } from '@/components/v-scroll-panel'
 import { TEXT_OK } from '@/consts'
 import { VCenterRow } from '@/layout/v-center-row'
@@ -234,8 +234,8 @@ export function TracksPropsPanel() {
             )
 
             for (const file of filteredFiles) {
-              const textFile = await readFile(file)
-              const lines = textToLines(textFile)
+              const text = await file.text()
+              const lines = textToLines(text)
               const index = indexBed(file.name, lines)
 
               if (index) {

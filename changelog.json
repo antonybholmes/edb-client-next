@@ -3895,5 +3895,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-11-29T04:17:40.507Z"
+  },
+  {
+    "version": "26.11.29",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Bug fixes and updates.",
+          "date": "2026-11-29T05:00:27.773Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-11-29T05:00:27.773Z"
   }
 ]
