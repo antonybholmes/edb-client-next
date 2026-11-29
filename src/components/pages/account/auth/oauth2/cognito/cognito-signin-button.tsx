@@ -16,6 +16,7 @@ import {
   APP_ACCOUNT_OAUTH2_COGNITO_SIGNIN_CALLBACK_URL,
 } from '@/components/edb/edb'
 import { TEXT_SIGN_IN } from '@/consts'
+import { QueryBuilder } from '@/lib/http/query'
 import { redirect } from '@/lib/http/urls'
 import {} from '../../signin-callback-page'
 
@@ -77,7 +78,7 @@ export async function handleCognitoCallback(): Promise<{
   }
 
   // Exchange code for tokens
-  const body = new URLSearchParams({
+  const body = new QueryBuilder({
     grant_type: 'authorization_code',
     client_id: CLIENT_ID,
     code_verifier: verifier,
@@ -88,7 +89,7 @@ export async function handleCognitoCallback(): Promise<{
   const res = await fetch(`${COGNITO_DOMAIN}/oauth2/token`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body,
+    body: body.toURLSearchParams(),
   })
 
   const tokens = await res.json()

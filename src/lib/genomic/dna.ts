@@ -218,15 +218,15 @@ export function useDNAQuery(
     queryKey: ['dna', assembly, l, format, mask, reverse, complement],
     staleTime: TIME_5_MINUTES_MS,
     queryFn: async () => {
-      const params = new URLSearchParams([
-        ['format', format],
-        ['mask', mask],
-        ['rev', reverse.toString()],
-        ['comp', complement.toString()],
-      ])
+      const params = new QueryBuilder({
+        format,
+        mask,
+        rev: reverse,
+        comp: complement,
+      })
 
       const res = await httpFetch.postJson<IDNAResp>(
-        `${API_DNA_URL}/${assembly}?${params}`,
+        `${API_DNA_URL}/${assembly}${params.toURL()}`,
         {
           body: { locations: [l] },
         }

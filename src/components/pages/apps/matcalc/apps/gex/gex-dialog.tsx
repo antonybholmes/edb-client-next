@@ -40,6 +40,7 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 import { Checkbox } from '@/components/shadcn/ui/themed/baseui/checkbox/check-box'
 import { appsConfig } from '@/config/apps'
 import { ColDataFrame } from '@/lib/dataframe/col-dataframe'
+import { QueryBuilder } from '@/lib/http/query'
 import type { UndefStr } from '@/lib/text/text'
 import { useQuery } from '@tanstack/react-query'
 import { useHistory } from '../../history/history-provider/history-provider'
@@ -128,13 +129,13 @@ export function GexDialog({ open = true, onResponse = undefined }: IProps) {
         return null
       }
 
-      const params = new URLSearchParams({
+      const params = new QueryBuilder({
         genome: settings.apps.gex.genome,
         technology,
       })
 
       const res = await httpFetch.getJson<{ data: IGexDataset[] }>(
-        `${API_GEX_DATASETS_URL}?${params.toString()}`,
+        `${API_GEX_DATASETS_URL}${params.toURL()}`,
         { headers: bearerHeaders(accessToken) }
       )
 

@@ -65,4 +65,8 @@ export class QueryBuilder {
     const qs = this.toString()
     return qs ? `${basePath}?${qs}` : basePath
   }
+
+  toURLSearchParams(): URLSearchParams {
+    return new URLSearchParams(this.params)
+  }
 }

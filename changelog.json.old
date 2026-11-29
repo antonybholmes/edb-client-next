@@ -3903,6 +3903,10 @@
         {
           "msg": "Bug fixes and updates.",
           "date": "2026-11-29T05:00:27.773Z"
+        },
+        {
+          "msg": "xlsx now uses query params for options. New QueryBuilder to improve on URLSearchParams",
+          "date": "2026-11-29T17:14:56.996Z"
         }
       ]
     },

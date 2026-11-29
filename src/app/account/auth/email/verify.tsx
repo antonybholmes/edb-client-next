@@ -19,8 +19,8 @@ import {
   TEXT_SIGN_UP,
 } from '@/components/edb/edb'
 
-import { httpFetch } from '@/lib/http/http-fetch'
 import { ClientLayout } from '@/app/client-layout'
+import { httpFetch } from '@/lib/http/http-fetch'
 import Cookies from 'js-cookie'
 import { jwtDecode, type JwtPayload } from 'jwt-decode'
 import { useEffect, useState } from 'react'
@@ -72,13 +72,6 @@ export function VerifyPage() {
 
         setIsVerified(success)
         setName(jwtData.data)
-
-        // url encoded in jwt to make it more tamper proof
-        //const visitUrl = jwtData.redirectUrl
-
-        // if (success && visitUrl) {
-        //   redirect(visitUrl, 2000)
-        // }
       } catch {
         setIsVerified(false)
       }

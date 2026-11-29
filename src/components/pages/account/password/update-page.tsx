@@ -63,28 +63,6 @@ export function UpdatePasswordPage() {
 
   const { session } = useEdbAuth()
 
-  // useEffect(() => {
-  //   const queryParameters = new URLSearchParams(window.location.search)
-
-  //   // the one time token for changing the email address
-  //   // this contains the signed user to be updated so even if the ui
-  //   // is messed with, only that user can be changed
-  //   const j: NullStr = queryParameters.get(EDB_TOKEN_PARAM) ?? null
-
-  //   if (j) {
-  //     setJwt(j)
-  //     try {
-  //       const d = jwtDecode<IResetJwtPayload>(j)
-  //       setJwtData(d)
-  //     } catch {
-  //       console.error('jwt parse error')
-  //     }
-  //   }
-  // }, [])
-
-  //const { accessToken } = useAccessTokenStore()
-  //const { user } = useUserStore(queryClient)
-
   const btnRef = useRef<HTMLButtonElement>(null)
 
   const [hasErrors, setHasErrors] = useState(false)

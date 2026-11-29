@@ -163,11 +163,11 @@
     "abbr": "Mc",
     "description": "Scientific graphing and statistics.",
     "color": "#40bf80",
-    "version": "26.11.29.2236",
+    "version": "26.11.29.2238",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-11-29T17:14:55.097Z",
-    "hash": "4ae520c6ac96ad1fb4c1b4fe1200cd8ffc6f7cb783320f1b37f6d7c696e8c0d9",
-    "build": 2236
+    "modified": "2026-11-29T17:19:49.092Z",
+    "hash": "e7983ce7b50e58409e91384c29be45472bb73efe438532177ee8520c3cd7d19a",
+    "build": 2238
   },
   {
     "name": "Motifs",
