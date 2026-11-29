@@ -132,11 +132,11 @@
     "name": "Hubs",
     "description": "Load UCSC Genome Browser hubs.",
     "color": "#0000ff",
-    "version": "26.11.25.518",
+    "version": "26.11.29.520",
     "copyright": "© 2025-2026 Antony Holmes",
-    "modified": "2026-11-25T19:38:36.475Z",
-    "hash": "a9c3413ea3453b6c9250bb84c48ac6c3fed894479c592282d55be02ce7682f85",
-    "build": 518
+    "modified": "2026-11-29T17:14:55.091Z",
+    "hash": "52902dbfc0f860f02767a51451b929c8afbdc6d1f95c856a0209b9b640b3e085",
+    "build": 520
   },
   {
     "name": "Info",
@@ -163,11 +163,11 @@
     "abbr": "Mc",
     "description": "Scientific graphing and statistics.",
     "color": "#40bf80",
-    "version": "26.11.29.2234",
+    "version": "26.11.29.2236",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-11-29T05:07:42.951Z",
-    "hash": "7e34eb5b6123d798796140d65442951ab0904937ecdcb2815da7d82848420f07",
-    "build": 2234
+    "modified": "2026-11-29T17:14:55.097Z",
+    "hash": "4ae520c6ac96ad1fb4c1b4fe1200cd8ffc6f7cb783320f1b37f6d7c696e8c0d9",
+    "build": 2236
   },
   {
     "name": "Motifs",

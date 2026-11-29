@@ -11,6 +11,7 @@ import {
 import { DEFAULT_INDEX_NAME } from '@/lib/dataframe/series'
 import { vfill } from '@/lib/fill'
 import { httpFetch } from '@/lib/http/http-fetch'
+import { QueryBuilder } from '@/lib/http/query'
 import { range } from '@/lib/math/range'
 import { textToLines } from '@/lib/text/lines'
 
@@ -349,21 +350,19 @@ export async function filesToDataFrames(
         const form = new FormData()
         form.append('file', file)
 
-        form.append(
-          'metadata',
-          JSON.stringify({
-            indexes: indexCols,
-            headers: colNames,
-            skipRows,
-            trimWhitespace,
-          })
-        )
+        const params = new QueryBuilder()
+        params.append('indexes', indexCols)
+        params.append('headers', colNames)
+        params.append('skipRows', skipRows)
+        params.append('trimWhitespace', trimWhitespace)
+
+        const url = `${API_XLSX_TO_JSON_URL}${params.toURL()}`
 
         const res = await httpFetch.postJson<{
           data: {
             table: ITable
           }
-        }>(API_XLSX_TO_JSON_URL, {
+        }>(url, {
           body: form,
         })
 

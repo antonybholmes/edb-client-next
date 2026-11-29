@@ -9,6 +9,7 @@ import { useQuery } from '@tanstack/react-query'
 import { AnnotationDataFrame } from '../dataframe/annotation-dataframe'
 import type { Cell } from '../dataframe/cell'
 import { httpFetch } from '../http/http-fetch'
+import { QueryBuilder } from '../http/query'
 import { GenLoc, locStr } from './genomic'
 import type { IGenomicLocation } from './genomic-location'
 
@@ -123,15 +124,15 @@ export async function createDNATable(
   //const a = assemblyCol !== -1 ? df.col(assemblyCol).strs : vfill(assembly, locs.length)
 
   try {
-    const params = new URLSearchParams([
-      ['format', format.toLowerCase()],
-      ['mask', mask],
-      ['rev', reverse.toString()],
-      ['comp', complement.toString()],
-    ])
+    const params = new QueryBuilder({
+      format: format.toLowerCase(),
+      mask,
+      rev: reverse,
+      comp: complement,
+    })
 
     const res = await httpFetch.postJson<{ data: { seqs: { seq: string }[] } }>(
-      `${API_DNA_URL}/${assembly}?${params}`,
+      `${API_DNA_URL}/${assembly}${params.toURL()}`,
       {
         body: { locations: locs },
       }
@@ -173,16 +174,16 @@ export async function fetchDNA(
   }
 
   try {
-    const params = new URLSearchParams([
-      ['format', format],
-      ['mask', mask],
-      ['rev', reverse.toString()],
-      ['comp', complement.toString()],
-    ])
+    const params = new QueryBuilder({
+      format,
+      mask,
+      rev: reverse,
+      comp: complement,
+    })
 
     const res = await httpFetch.postJson<{
       data: { seqs: { seq: string }[] }
-    }>(`${API_DNA_URL}/${assembly}?${params}`, {
+    }>(`${API_DNA_URL}/${assembly}${params.toURL()}`, {
       body: { locations: [location.toString()] },
     })
 

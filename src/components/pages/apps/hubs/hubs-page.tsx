@@ -26,6 +26,7 @@ import { ResizableSidebar } from '@/components/sidebar/resizable-sidebar'
 import { TIME_5_MINUTES_MS } from '@/consts'
 import { useSearch } from '@/hooks/search'
 import { httpFetch } from '@/lib/http/http-fetch'
+import { QueryBuilder } from '@/lib/http/query'
 import { bearerHeaders } from '@/lib/http/urls'
 import {
   Accordion,
@@ -179,7 +180,7 @@ export function HubsPage() {
                             .get(institution)!
                             .get(platform)!
                             .map((hub) => {
-                              const params = new URLSearchParams()
+                              const params = new QueryBuilder()
                               params.append('db', edbSettings.genomic.assembly)
                               params.append('hubUrl', hub.url)
                               if (settings.hideTracks) {
@@ -209,7 +210,7 @@ export function HubsPage() {
                                         </p> */}
                                   </BaseCol>
                                   <a
-                                    href={`${BASE_URL}?${params.toString()}`}
+                                    href={`${BASE_URL}${params.toURL()}`}
                                     target={BLANK_TARGET}
                                     className="bg-theme text-white group px-4 py-2 rounded-full flex flex-row items-center gap-x-1 text-xs"
                                   >

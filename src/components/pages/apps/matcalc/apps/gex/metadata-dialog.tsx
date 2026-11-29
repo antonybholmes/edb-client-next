@@ -26,6 +26,7 @@ import { CheckPropRow } from '@/dialogs/check-prop-row'
 import { GlassSideDialog } from '@/dialogs/glass-side-dialog'
 
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
+import { QueryBuilder } from '@/lib/http/query'
 import { newUuid } from '@/lib/id'
 import { Toast } from '@base-ui/react/toast'
 import { useHistory } from '../../history/history-provider/history-provider'
@@ -94,16 +95,16 @@ export function GexMetadataDialog({
     let datasets: IGexDataset[] = []
 
     try {
-      const res = await queryClient.fetchQuery({
+      const res = await queryClient.query({
         queryKey: ['datasets'],
         queryFn: () => {
-          const params = new URLSearchParams({
+          const params = new QueryBuilder({
             genome,
             technology: technology?.name ?? '',
           })
 
           return httpFetch.getJson<{ data: IGexDataset[] }>(
-            `${API_GEX_DATASETS_URL}?${params.toString()}`,
+            `${API_GEX_DATASETS_URL}${params.toURL()}`,
             { headers: bearerHeaders(accessToken) }
           )
         },

@@ -143,21 +143,6 @@ export function cognitoSignout(): string {
   return url
 }
 
-// export async function handleCognitoSignout() {
-//   const params = new URLSearchParams(window.location.search)
-
-//   const stateRaw = params.get('state')
-
-//   let target: IRedirectState = decodeState(stateRaw) ?? DEFAULT_REDIRECT_URL
-
-//   return { target }
-// }
-
-// Helper to get access token
-// export function getAccessToken() {
-//   return localStorage.getItem('access_token')
-// }
-
 export function CognitoSignInButton({
   state = HOME_REDIRECT_STATE,
 }: {

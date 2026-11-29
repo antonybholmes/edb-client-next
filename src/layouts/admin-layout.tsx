@@ -30,8 +30,6 @@ function notAllowedContent() {
 // }
 
 export function AdminLayout({ children, ...props }: ISignInLayoutProps) {
-  //const queryParameters = new URLSearchParams(window.location.search)
-
   //const signedIn = userIsSignedIn()
 
   // some other page needs to force reload account details either

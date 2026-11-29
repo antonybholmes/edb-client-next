@@ -4,6 +4,7 @@
 
 ### Changed
 
+- xlsx now uses query params for options. New QueryBuilder to improve on URLSearchParams.
 - Bug fixes and updates.
 
 
