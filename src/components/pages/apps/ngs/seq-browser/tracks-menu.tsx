@@ -1,4 +1,3 @@
-import { useDialogs } from '@/components/dialogs/dialogs'
 import { OptionalDropdownButton } from '@/components/toolbar/optional-dropdown-button'
 import { useSeqBrowserDialogs } from './seq-browser-dialogs'
 import { useTracks } from './tracks-store'
@@ -45,7 +44,6 @@ import {
 export function NewTrackMenu() {
   const { dispatch } = useTracks()
 
-  const { open: openDialog } = useDialogs()
   const { open: openSeqBrowserDialog } = useSeqBrowserDialogs()
 
   async function openTrackFiles(files: File[]) {

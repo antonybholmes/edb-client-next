@@ -176,86 +176,7 @@ export function openFilesDialog({
   }
 
   input.click()
-
-  // const ref = useRef<HTMLInputElement>(null)
-
-  // // To force the file input to trigger on every click,
-  // // even if the same file is selected multiple times,
-  // // we append a random ID to the message.
-  // // This way, the onFileChange callback will be
-  // // triggered every time, and we can handle the file selection accordingly.
-  // //const _message = useStableId(message)
-
-  // // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  // async function _onFileChange(e: ChangeEvent<HTMLInputElement>) {
-  //   const { files } = e.target
-
-  //   onFileChange?.(message, files ?? [])
-
-  //   // force clear selection so we can keep selecting file if we want.
-  //   e.target.value = ''
-  // }
-
-  // useEffect(() => {
-  //   // finally able to cope with user canceling file selection.
-  //   // We have to listen for the cancel event on the input element
-  //   // and then trigger the onFileChange callback with null files
-  //   // to indicate cancellation
-  //   const handleCancel = () => {
-
-  //     onFileChange?.(message, [])
-  //   }
-
-  //   ref.current?.addEventListener('cancel', handleCancel)
-
-  //   return () => {
-  //     ref.current?.removeEventListener('cancel', handleCancel)
-  //   }
-  // }, [message, onFileChange])
-
-  // useEffect(() => {
-
-  //   // simulate user clicking open button whenever open changes
-  //   ref.current?.click()
-  // }, [message])
-
-  // return (
-  //   <input
-  //     id="file-open"
-  //     ref={ref}
-  //     type="file"
-  //     className="hidden"
-  //     onChange={_onFileChange}
-  //     accept={!dirMode ? getFileTypes(fileTypes) : undefined}
-  //     multiple={multiple}
-  //   />
-  // )
 }
-
-// export async function readFile(file: File): Promise<string> {
-//   if (file.name.includes('xlsx')) {
-//     return await fileToBase64(file) //arrayBufferToBase64(await file.arrayBuffer())
-//   } else {
-//     return await file.text()
-//   }
-
-// }
-
-// export async function readFiles(files: FileList | File[]): Promise<string[]> {
-//   const fileContents = []
-
-//   // Loop through the files and read them one by one
-//   for (const file of files) {
-//     try {
-//       const content = await readFile(file) // Wait for each file to be read
-//       fileContents.push(content) // Add the content to the result array
-//     } catch (error) {
-//       console.error('Error reading file:', error)
-//     }
-//   }
-
-//   return fileContents // Return an array with all file contents
-// }
 
 type TextFileResult = {
   success: boolean
@@ -272,22 +193,7 @@ export async function onTextFileChange(
     return
   }
 
-  // force into a list of files since FileList is kinda useless
-  const fileList = [...files]
-
-  //const textFiles = await readFiles(fileList)
-
-  // const ret: IBinaryFileOpen[] = []
-
-  // for (const file of files) {
-  //   ret.push({
-  //     name: file.name,
-  //     content: await file.bytes(),
-  //     ext: file.name.split('.').pop() || '',
-  //   })
-  // }
-
-  result({ success: true, message: '', files: fileList })
+  result({ success: true, message: '', files: [...files] })
 }
 
 /**
