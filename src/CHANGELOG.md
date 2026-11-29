@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Bug fixes and updates.
 - Simplified file opening to standardize on File objects rather than custom json objs.
 
 

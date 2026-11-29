@@ -3878,5 +3878,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-11-27T20:52:21.872Z"
+  },
+  {
+    "version": "26.11.28",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Simplified file opening to standardize on File objects rather than custom json objs",
+          "date": "2026-11-29T04:17:40.507Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-11-29T04:17:40.507Z"
   }
 ]

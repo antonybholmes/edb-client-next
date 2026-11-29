@@ -450,6 +450,7 @@ export async function filesToDataFrames(
       if (ext.includes(XLSX_EXT) || file.name.includes(XLSX_EXT)) {
         const form = new FormData()
         form.append('file', file)
+
         form.append(
           'metadata',
           JSON.stringify({
