@@ -350,11 +350,12 @@ export async function filesToDataFrames(
         const form = new FormData()
         form.append('file', file)
 
-        const params = new QueryBuilder()
-        params.append('indexes', indexCols)
-        params.append('headers', colNames)
-        params.append('skipRows', skipRows)
-        params.append('trimWhitespace', trimWhitespace)
+        const params = new QueryBuilder({
+          indexes: indexCols,
+          headers: colNames,
+          skipRows: skipRows,
+          trimWhitespace: trimWhitespace,
+        })
 
         const url = `${API_XLSX_TO_JSON_URL}${params.toURL()}`
 

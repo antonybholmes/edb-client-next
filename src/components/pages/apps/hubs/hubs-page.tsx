@@ -180,17 +180,17 @@ export function HubsPage() {
                             .get(institution)!
                             .get(platform)!
                             .map((hub) => {
-                              const params = new QueryBuilder()
-                              params.append('db', edbSettings.genomic.assembly)
-                              params.append('hubUrl', hub.url)
+                              const params = new QueryBuilder({
+                                db: edbSettings.genomic.assembly,
+                                hubUrl: hub.url,
+                                guidelines: settings.showGuidelines
+                                  ? 'on'
+                                  : 'off',
+                              })
+
                               if (settings.hideTracks) {
                                 params.append('hideTracks', '1')
                               }
-
-                              params.append(
-                                'guidelines',
-                                settings.showGuidelines ? 'on' : 'off'
-                              )
 
                               return (
                                 <li
