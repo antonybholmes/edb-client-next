@@ -7,7 +7,6 @@ import { OpenIcon } from '@/components/icons/computer/open-icon'
 import {
   onTextFileChange,
   openFilesDialog,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 import {
   DropdownMenuGroup,
@@ -49,13 +48,13 @@ export function NewTrackMenu() {
   const { open: openDialog } = useDialogs()
   const { open: openSeqBrowserDialog } = useSeqBrowserDialogs()
 
-  function openTrackFiles(files: ITextFileOpen[]) {
+  async function openTrackFiles(files: File[]) {
     if (files.length === 0) {
       return
     }
     const file = files[0]!
 
-    const tracks: ITrackGroup[] = JSON.parse(file.text)
+    const tracks: ITrackGroup[] = JSON.parse(await file.text())
 
     if (Array.isArray(tracks)) {
       dispatch({ type: 'set', tracks })

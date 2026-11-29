@@ -3,9 +3,8 @@
 import { Toolbar, ToolbarMenu, ToolbarPanel } from '@/toolbar/toolbar'
 
 import {
-  onBinaryFileChange,
+  onTextFileChange,
   openFilesDialog,
-  type IBinaryFileOpen,
 } from '@/components/pages/open-files'
 
 import { OpenIcon } from '@/components/icons/computer/open-icon'
@@ -167,7 +166,7 @@ export function GseaPlotPage() {
           onClick={() => {
             openFilesDialog({
               onFileChange: (files) => {
-                onBinaryFileChange(files, ({ success, files }) => {
+                onTextFileChange(files, ({ success, files }) => {
                   if (!success) {
                     return
                   }
@@ -216,13 +215,15 @@ export function GseaPlotPage() {
 
     const data = await res.arrayBuffer()
 
-    const file: IBinaryFileOpen = {
-      name: 'gsea-test.zip',
-      data: new Uint8Array(data),
-      ext: 'zip',
-    }
+    // const file: IBinaryFileOpen = {
+    //   name: 'gsea-test.zip',
+    //   content: new Uint8Array(data),
+    //   ext: 'zip',
+    // }
 
-    loadGseaZipWithErrorHandling([file])
+    loadGseaZipWithErrorHandling([
+      new File([data], 'gsea-test.zip', { type: 'application/zip' }),
+    ])
   }
 
   function handleSearch(query: string) {
@@ -350,7 +351,7 @@ export function GseaPlotPage() {
                   className="grow h-full"
                   onFileDrop={(files) => {
                     if (files.length > 0) {
-                      onBinaryFileChange(files, ({ success, files }) => {
+                      onTextFileChange(files, ({ success, files }) => {
                         if (!success) {
                           return
                         }
@@ -406,7 +407,7 @@ export function GseaPlotPage() {
                 className="grow h-full"
                 onFileDrop={(files) => {
                   if (files.length > 0) {
-                    onBinaryFileChange(files, ({ success, files }) => {
+                    onTextFileChange(files, ({ success, files }) => {
                       if (!success) {
                         return
                       }

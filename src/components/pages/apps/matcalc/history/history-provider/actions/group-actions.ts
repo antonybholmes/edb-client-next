@@ -1,4 +1,4 @@
-import { ITextFileOpen } from '@/components/pages/open-files'
+import { ITextFile } from '@/components/pages/open-files'
 import {
   IClusterGroup,
   IClusterGroupRow,
@@ -70,7 +70,7 @@ export function handleClearGroups(
   )
 }
 
-export function openGroupFiles(files: ITextFileOpen[]): IClusterGroupRow[] {
+export function openGroupFiles(files: ITextFile[]): IClusterGroupRow[] {
   if (files.length === 0) {
     return []
   }
@@ -79,8 +79,10 @@ export function openGroupFiles(files: ITextFileOpen[]): IClusterGroupRow[] {
 
   let groupRows: IClusterGroupRow[] = []
 
+  const text: string = new TextDecoder().decode(f0.content)
+
   if (f0.ext === 'json') {
-    const g = JSON.parse(f0.text)
+    const g = JSON.parse(text)
 
     // v1
     if (Array.isArray(g)) {
@@ -91,7 +93,7 @@ export function openGroupFiles(files: ITextFileOpen[]): IClusterGroupRow[] {
     }
   } else {
     // open cls
-    const lines = textToLines(f0.text)
+    const lines = textToLines(text)
 
     if (lines.length < 3) {
       return groupRows
@@ -132,7 +134,7 @@ export function openGroupFiles(files: ITextFileOpen[]): IClusterGroupRow[] {
 export function handleOpenGroupFiles(
   state: IHistoryData,
   action: Extract<HistoryAction, { type: 'openGroupFiles' }>
-) {
+): IHistoryData {
   const { files, opts } = action
   const { file = state.present.currentFile } = opts
 

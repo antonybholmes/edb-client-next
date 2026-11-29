@@ -136,13 +136,17 @@ export function AddLocalBedFilesDialog({ callback, onCancel }: IProps) {
         className="grow h-full"
         onFileDrop={(files) => {
           if (files.length > 0) {
-            onTextFileChange(files, ({ success, files }) => {
+            onTextFileChange(files, async ({ success, files }) => {
               if (!success) {
                 return
               }
               if (files.length > 0) {
                 setName(files.map((f) => f.name).join(', '))
-                setLines(files.map((f) => textToLines(f.text)))
+                setLines(
+                  await Promise.all(
+                    files.map(async (f) => textToLines(await f.text()))
+                  )
+                )
               }
             })
           }

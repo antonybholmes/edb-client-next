@@ -2,9 +2,9 @@
   "name": "Venn",
   "description": "Venn diagrams and overlap heatmaps.",
   "color": "#00008B",
-  "version": "26.11.26.1014",
+  "version": "26.11.28.1016",
   "copyright": "(C) ${START_YEAR:2023} Antony Holmes",
-  "modified": "2026-11-26T17:19:29.170Z",
-  "hash": "5e630f2c59042c7020e2a3cd09fa48daaf65a45c08266c56f56966b5724ee807",
-  "build": 1014
+  "modified": "2026-11-29T04:17:38.639Z",
+  "hash": "a7f9e488d02e5a76579159415cd32745598007a1f6d50128c96688b0ecc25288",
+  "build": 1016
 }

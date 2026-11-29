@@ -1,6 +1,6 @@
 import { IGeneSet } from '@/components/pages/apps/genes/gsea/gsea-plot/geneset'
 import { IHeatMapSettings } from '@/components/pages/apps/heatmap/heatmap-settings'
-import { ITextFileOpen } from '@/components/pages/open-files'
+
 import { IDBEntity } from '@/interfaces/database'
 import { IClusterGroup, IClusterGroupRow } from '@/lib/cluster-group'
 import { AnnotationDataFrame } from '@/lib/dataframe/annotation-dataframe'
@@ -12,6 +12,7 @@ import { IBoxPlotDisplayOptions } from '../../apps/boxplot/boxplot-plot-svg'
 
 import { AxisRecord } from '@/components/plot/axes/svg-axis-props'
 
+import { ITextFile } from '@/components/pages/open-files'
 import { IExtGseaPlot } from '../../../genes/gsea/ext-gsea/ext-gsea-provider'
 import { IVolcanoDisplayOptions } from '../../../volcano/volcano-plot-svg'
 import { IUndoState } from './history-manager'
@@ -148,7 +149,7 @@ export interface IHistorySlice {
 }
 
 export interface IGroupSlice {
-  openGroupFiles: (files: ITextFileOpen[]) => void
+  openGroupFiles: (files: ITextFile[]) => void
   addGroups: (groupRows: IClusterGroupRow[], opts?: IGroupOps) => void
   clearGroups: () => void
   //reorderGroups: (ids: string[], opts?: IGroupOps) => void

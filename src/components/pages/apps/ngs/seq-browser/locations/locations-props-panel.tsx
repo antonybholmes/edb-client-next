@@ -2,7 +2,6 @@ import { OpenIcon } from '@/components/icons/computer/open-icon'
 import {
   onTextFileChange,
   openFilesDialog,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 import { TEXT_OK } from '@/consts'
 import { PlusIcon } from '@/icons/plus-icon'
@@ -124,13 +123,13 @@ export function LocationsPropsPanel() {
 
   //const { add: addToast } = Toast.useToastManager()
 
-  function openLocationFiles(files: ITextFileOpen[]) {
+  async function openLocationFiles(files: File[]) {
     if (files.length === 0) {
       return
     }
     const file = files[0]!
 
-    const locations: IGenomicLocation[] = JSON.parse(file.text).map(
+    const locations: IGenomicLocation[] = JSON.parse(await file.text()).map(
       (l: string) => parseGenomicLocation(l)
     )
 

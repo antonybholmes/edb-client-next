@@ -32,12 +32,12 @@ export function HomeToolbar() {
           onClick={() => {
             openFilesDialog({
               onFileChange: (files) => {
-                onTextFileChange(files, ({ success, files }) => {
+                onTextFileChange(files, async ({ success, files }) => {
                   if (!success) {
                     return
                   }
 
-                  setText(files[0].text)
+                  setText(await files[0].text())
                 })
               },
             })

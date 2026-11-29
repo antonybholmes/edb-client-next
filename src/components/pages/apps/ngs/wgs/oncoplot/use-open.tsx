@@ -2,7 +2,6 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 import {
   filesToDataFrames,
   IParseOptions,
-  ITextFileOpen,
   onTextFileChange,
   openFilesDialog,
 } from '@/components/pages/open-files'
@@ -21,7 +20,7 @@ export function useOpen() {
   const { open: openDialog } = useDialogs()
   const { displayProps, setDisplayProps } = useOncoplotSettings()
 
-  function openFiles(files: ITextFileOpen[], options: IParseOptions) {
+  function openFiles(files: File[], options: IParseOptions) {
     //filesToDataFrames(files, historyDispatch, options)
 
     filesToDataFrames(files, {
@@ -66,14 +65,14 @@ export function useOpen() {
     })
   }
 
-  function parseFiles(message: string, files: ITextFileOpen[]) {
+  async function parseFiles(message: string, files: File[]) {
     if (files.length === 0) {
       return
     }
 
     const file = files[0]!
     const name = file.name
-    const text = file.text
+    const text = await file.text()
 
     if (message.includes('clinical')) {
       const lines = textToLines(text)
@@ -96,16 +95,13 @@ export function useOpen() {
       //  { name: "Variants", text, ext: name.split(".").pop() || "" },
       //])
 
-      openFiles(
-        [{ name: 'Variants', text, ext: name.split('.').pop() || '' }],
-        {
-          colNames: 1,
-          indexCols: 0,
-          delimiter: '\t',
-          keepDefaultNA: false,
-          skipRows: 0,
-        }
-      )
+      openFiles([file], {
+        colNames: 1,
+        indexCols: 0,
+        delimiter: '\t',
+        keepDefaultNA: false,
+        skipRows: 0,
+      })
     }
   }
 

@@ -33,9 +33,9 @@ import { DownloadIcon } from '@/components/icons/computer/download-icon'
 import { UploadIcon } from '@/components/icons/upload-icon'
 import { BaseCol } from '@/components/layout/base-col'
 import {
+  getFileExt,
   onTextFileChange,
   openFilesDialog,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 import { Checkbox } from '@/components/shadcn/ui/themed/baseui/checkbox/check-box'
 import { LineSeparator } from '@/components/shadcn/ui/themed/baseui/dropdown-menu'
@@ -312,14 +312,14 @@ export function DomainPropsPanel({ ref }: IDivProps) {
   //   })
   // )
 
-  function openFeatureFiles(files: ITextFileOpen[]) {
+  async function openFeatureFiles(files: File[]) {
     if (files.length === 0) {
       return
     }
     const file = files[0]!
-
-    if (file.ext === 'json') {
-      const features = JSON.parse(file.text)
+    const ext = getFileExt(files[0]!)
+    if (ext === 'json') {
+      const features = JSON.parse(await file.text())
 
       if (Array.isArray(features)) {
         setFeatures(features as IDomain[])

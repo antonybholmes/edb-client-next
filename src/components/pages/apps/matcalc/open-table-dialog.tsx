@@ -13,7 +13,6 @@ import {
   parseHumanReadableDelimiter,
   type HumanReadableDelimiter,
   type IParseOptions,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 import { Input } from '@/components/shadcn/ui/themed/baseui/input'
 import { VCenterRow } from '@/layout/v-center-row'
@@ -29,8 +28,8 @@ import { produce } from 'immer'
 import { useMatcalcSettings } from './settings/matcalc-settings'
 
 export interface IProps {
-  files: ITextFileOpen[]
-  openFiles: (files: ITextFileOpen[], options: IParseOptions) => void
+  files: File[]
+  openFiles: (files: File[], options: IParseOptions) => void
   onCancel: () => void
 }
 

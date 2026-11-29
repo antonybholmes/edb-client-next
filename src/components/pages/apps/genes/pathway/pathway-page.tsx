@@ -13,9 +13,9 @@ import { DataFrameReader } from '@/lib/dataframe/dataframe-reader'
 import {
   DEFAULT_PARSE_OPTS,
   filesToDataFrames,
+  getFileExt,
   onTextFileChange,
   openFilesDialog,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 
 import { OpenIcon } from '@/components/icons/computer/open-icon'
@@ -144,15 +144,16 @@ export function PathwayPage() {
     })
   }
 
-  function openFiles(files: ITextFileOpen[]) {
+  function openFiles(files: File[]) {
     if (files.length > 0) {
+      const ext = getFileExt(files[0])
       filesToDataFrames(files, {
         parseOpts: {
           ...DEFAULT_PARSE_OPTS,
           indexCols: 0,
           colNames: files[0]!.name.includes('gmx') ? 0 : 1,
           skipRows: files[0]!.name.includes('gmx') ? 1 : 0,
-          delimiter: files[0]!.ext === 'csv' ? ',' : '\t',
+          delimiter: ext === 'csv' ? ',' : '\t',
         },
         onSuccess: (tables) => {
           if (tables.length > 0) {

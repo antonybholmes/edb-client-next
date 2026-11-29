@@ -1,9 +1,5 @@
 import { useDialogs } from '@/components/dialogs/dialogs'
-import {
-  filesToDataFrames,
-  IParseOptions,
-  ITextFileOpen,
-} from '@/components/pages/open-files'
+import { filesToDataFrames, IParseOptions } from '@/components/pages/open-files'
 import { produce } from 'immer'
 import { AppendMode } from '../history/history-provider/history-types'
 
@@ -19,7 +15,7 @@ export function useOpenFiles(opts: { mode?: AppendMode } = {}) {
 
   const { settings, updateSettings } = useMatcalcSettings()
 
-  function openDataFrames(files: ITextFileOpen[], options: IParseOptions = {}) {
+  function openDataFrames(files: File[], options: IParseOptions = {}) {
     filesToDataFrames(files, {
       parseOpts: options,
       onSuccess: (tables) => {

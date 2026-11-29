@@ -12,7 +12,6 @@ import {
   filesToDataFrames,
   onTextFileChange,
   type IParseOptions,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 import { replaceFileExt } from '@/lib/path'
 import {
@@ -105,7 +104,7 @@ export function DataPanel() {
     }
   }, [messages])
 
-  function openFiles(files: ITextFileOpen[], options: IParseOptions) {
+  function openFiles(files: File[], options: IParseOptions) {
     filesToDataFrames(files, {
       parseOpts: options,
       onSuccess: (tables) => {

@@ -1,7 +1,7 @@
 import { DoubleNumericalInput } from '@/components/double-numerical-input'
 import { DownloadIcon } from '@/components/icons/computer/download-icon'
 import {
-  onBinaryFileChange,
+  onTextFileChange,
   openFilesDialog,
 } from '@/components/pages/open-files'
 import { NumericalInput } from '@/components/shadcn/ui/themed/numerical-input'
@@ -27,7 +27,7 @@ export function HomeToolbar() {
             openFilesDialog({
               message: TEXT_OPEN_FILE,
               onFileChange: (files) => {
-                onBinaryFileChange(files, ({ success, files }) => {
+                onTextFileChange(files, ({ success, files }) => {
                   if (!success) {
                     return
                   }

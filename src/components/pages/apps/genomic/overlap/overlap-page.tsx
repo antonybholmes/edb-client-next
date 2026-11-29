@@ -17,7 +17,6 @@ import {
 import {
   onTextFileChange,
   openFilesDialog,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 
 import { OpenIcon } from '@/components/icons/computer/open-icon'
@@ -120,7 +119,7 @@ function OverlapPage() {
     ])
   }, [setSideTabs])
 
-  function openFiles(files: ITextFileOpen[]) {
+  function openFiles(files: File[]) {
     openOverlapFiles(files)
 
     setShowFileMenu(false)

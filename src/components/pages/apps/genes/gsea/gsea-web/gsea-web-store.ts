@@ -1,4 +1,3 @@
-import type { IBinaryFileOpen } from '@/components/pages/open-files'
 import { newUuid } from '@/lib/id'
 import { textToTokens } from '@/lib/text/lines'
 import { unzipSync } from 'fflate'
@@ -24,7 +23,7 @@ export interface IGseaWebStore {
   setDatasetsForUse: (datasetsForUse: Record<string, boolean>) => void
   setAllowSelectAll: (allowSelectAll: boolean) => void
   setReports: (reports: IGseaTableResult[]) => void
-  loadGseaZip: (files: IBinaryFileOpen[]) => void
+  loadGseaZip: (files: File[]) => void
 }
 
 export const useGseaWebStore = create<IGseaWebStore>()((set) => ({
@@ -44,7 +43,7 @@ export const useGseaWebStore = create<IGseaWebStore>()((set) => ({
 
   setAllowSelectAll: (allowSelectAll: boolean) => set({ allowSelectAll }),
 
-  loadGseaZip: async (files: IBinaryFileOpen[]) => {
+  loadGseaZip: async (files: File[]) => {
     if (files.length === 0) {
       return
     }
@@ -58,7 +57,9 @@ export const useGseaWebStore = create<IGseaWebStore>()((set) => ({
 
     const file = files[0]!
 
-    const entries = unzipSync(file.data)
+    const arrayBuffer = await file.arrayBuffer()
+
+    const entries = unzipSync(new Uint8Array(arrayBuffer))
 
     for (const [filename, content] of Object.entries(entries)) {
       const text = new TextDecoder().decode(content)

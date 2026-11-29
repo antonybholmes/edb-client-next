@@ -1,8 +1,4 @@
-import {
-  onTextFileChange,
-  readFile,
-  type ITextFileOpen,
-} from '@/components/pages/open-files'
+import { onTextFileChange, readFile } from '@/components/pages/open-files'
 import { VScrollPanel } from '@/components/v-scroll-panel'
 import { TEXT_OK } from '@/consts'
 import { VCenterRow } from '@/layout/v-center-row'
@@ -131,13 +127,13 @@ export function TracksPropsPanel() {
 
   const { open: openDialog } = useDialogs()
 
-  function openTrackFiles(files: ITextFileOpen[]) {
+  async function openTrackFiles(files: File[]) {
     if (files.length === 0) {
       return
     }
     const file = files[0]!
 
-    const tracks: ITrackGroup[] = JSON.parse(file.text)
+    const tracks: ITrackGroup[] = JSON.parse(await file.text())
 
     if (Array.isArray(tracks)) {
       dispatch({ type: 'set', tracks })

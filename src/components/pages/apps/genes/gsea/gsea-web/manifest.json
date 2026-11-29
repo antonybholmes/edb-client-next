@@ -2,9 +2,9 @@
   "name": "GSEA Web",
   "description": "GSEA in a web app.",
   "color": "#4169E1",
-  "version": "26.11.26.154",
+  "version": "26.11.28.156",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-11-26T17:19:29.145Z",
-  "hash": "66657b88a4afe591e1485f974ced2de64bb68074f1f0663c41bb3f9eed122b31",
-  "build": 154
+  "modified": "2026-11-29T04:17:38.612Z",
+  "hash": "c1f43223633cfef75a8a2a1ea846b820dd9b0a846d0d0e4d00d10b5d057ebb3f",
+  "build": 156
 }

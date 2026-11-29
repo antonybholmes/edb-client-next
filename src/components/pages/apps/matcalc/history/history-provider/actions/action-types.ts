@@ -1,6 +1,5 @@
-import { ITextFileOpen } from '@/components/pages/open-files'
-
 import type { IGeneSet } from '@/components/pages/apps/genes/gsea/gsea-plot/geneset'
+import { ITextFile } from '@/components/pages/open-files'
 import { AxisRecord } from '@/components/plot/axes/svg-axis-props'
 import { IDBEntity } from '@/interfaces/database'
 import { IClusterGroup, IClusterGroupRow } from '@/lib/cluster-group'
@@ -44,7 +43,7 @@ export type HistoryAction =
   | { type: 'clearGroups'; opts: IGroupOps }
   | { type: 'updateGroup'; group: IClusterGroup; opts: IGroupOps }
   | { type: 'removeGroups'; ids: string[]; opts: IGroupOps }
-  | { type: 'openGroupFiles'; files: ITextFileOpen[]; opts: IGroupOps }
+  | { type: 'openGroupFiles'; files: ITextFile[]; opts: IGroupOps }
   | { type: 'addGenesets'; genesets: IGeneSet[]; opts: IGroupOps }
   | { type: 'clearGenesets'; opts: IGroupOps }
   | { type: 'updateGeneset'; geneset: IGeneSet; opts: IGroupOps }

@@ -7,9 +7,9 @@ import { DownloadIcon } from '@/components/icons/computer/download-icon'
 import { UploadIcon } from '@/components/icons/upload-icon'
 import { BaseCol } from '@/components/layout/base-col'
 import {
+  getFileExt,
   onTextFileChange,
   openFilesDialog,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 import { SIMPLE_COLOR_EXT_CLS } from '@/components/plot/color-picker-popover'
 import { FillButton } from '@/components/plot/fill-dropdown-menu'
@@ -61,14 +61,15 @@ export function LabelPropsPanel({ ref }: IDivProps) {
   //   })
   // )
 
-  function openLabelFiles(files: ITextFileOpen[]) {
+  async function openLabelFiles(files: File[]) {
     if (files.length === 0) {
       return
     }
     const file = files[0]!
 
-    if (file.ext === 'json') {
-      const labels = JSON.parse(file.text)
+    const ext = getFileExt(file)
+    if (ext === 'json') {
+      const labels = JSON.parse(await file.text())
 
       if (Array.isArray(labels)) {
         setLabels(labels as IProteinLabel[])

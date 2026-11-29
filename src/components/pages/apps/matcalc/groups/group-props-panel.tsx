@@ -1,4 +1,5 @@
 import {
+  fileToTextFile,
   onTextFileChange,
   openFilesDialog,
 } from '@/components/pages/open-files'
@@ -444,11 +445,16 @@ export function GroupPropsPanel() {
                 openFilesDialog({
                   fileTypes: ['json', 'cls'],
                   onFileChange: (files) => {
-                    onTextFileChange(files, ({ success, files }) => {
+                    onTextFileChange(files, async ({ success, files }) => {
                       if (!success) {
                         return
                       }
-                      openGroupFiles(files)
+
+                      const textFiles = await Promise.all(
+                        files.map(async (file) => await fileToTextFile(file))
+                      )
+
+                      openGroupFiles(textFiles)
                     })
                   },
                 })
@@ -530,11 +536,16 @@ export function GroupPropsPanel() {
           className="grow h-full"
           onFileDrop={(files) => {
             if (files.length > 0) {
-              onTextFileChange(files, ({ success, files }) => {
+              onTextFileChange(files, async ({ success, files }) => {
                 if (!success) {
                   return
                 }
-                openGroupFiles(files)
+
+                const textFiles = await Promise.all(
+                  files.map(async (file) => await fileToTextFile(file))
+                )
+
+                openGroupFiles(textFiles)
               })
             }
           }}

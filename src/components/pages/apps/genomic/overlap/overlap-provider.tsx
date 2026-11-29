@@ -1,6 +1,5 @@
 import { type IChildrenProps } from '@/interfaces/children-props'
 
-import type { ITextFileOpen } from '@/components/pages/open-files'
 import type { BaseDataFrame } from '@/lib/dataframe/base-dataframe'
 import { DataFrameReader } from '@/lib/dataframe/dataframe-reader'
 
@@ -16,7 +15,7 @@ export const OverlapContext = createContext<{
   setDfs: (dfs: BaseDataFrame[]) => void
   selected: string
   setSelected: (selected: string) => void
-  openOverlapFiles: (files: ITextFileOpen[]) => void
+  openOverlapFiles: (files: File[]) => void
 }>({
   //order: [],
   //setOrder: () => {},
@@ -58,7 +57,7 @@ export function OverlapProvider({ children }: IChildrenProps) {
   //   [order]
   // )
 
-  function openOverlapFiles(files: ITextFileOpen[]) {
+  async function openOverlapFiles(files: File[]) {
     if (files.length === 0) {
       return
     }
@@ -72,7 +71,7 @@ export function OverlapProvider({ children }: IChildrenProps) {
 
         // regular text so we can do that in browser
 
-        const lines = textToLines(file.text)
+        const lines = textToLines(await file.text())
 
         const sep = name.endsWith('csv') ? ',' : '\t'
 

@@ -39,6 +39,12 @@ class HttpFetch implements IHttpRequest {
     return this._backend.getJson(url, options)
   }
 
+  /**
+   * Sends a POST request and expects a JSON response.
+   * @param url
+   * @param options
+   * @returns
+   */
   postJson<T = unknown>(url: string, options: IFetchOptions = {}): Promise<T> {
     return this._backend.postJson<T>(url, options)
   }

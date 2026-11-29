@@ -10,7 +10,7 @@ import type { BaseDataFrame } from '@/lib/dataframe/base-dataframe'
 import { newUuid } from '@/lib/id'
 import type { ISelectionRange } from '@/providers/selection-range-provider'
 import { create } from 'zustand'
-import type { IParseOptions, ITextFileOpen } from '../../open-files'
+import type { IParseOptions } from '../../open-files'
 import { DotPlotDialog } from '../heatmap/dot-plot-dialog'
 import { HeatMapDialog } from '../heatmap/heatmap-dialog'
 import { AnnotateDialog } from './apps/annotate/annotate-dialog'
@@ -33,8 +33,8 @@ import { SortRowDialog } from './sort-row-dialog'
 
 type DialogTypeMap = {
   'open-table-file': {
-    callback: (files: ITextFileOpen[], options: IParseOptions) => void
-    files: ITextFileOpen[]
+    callback: (files: File[], options: IParseOptions) => void
+    files: File[]
   }
   heatmap: {
     sheet?: DataFrameType

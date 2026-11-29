@@ -2,19 +2,19 @@ import { BaseDataFrame } from '@/lib/dataframe/base-dataframe'
 import { DataFrameReader } from '@/lib/dataframe/dataframe-reader'
 import { rangeMap } from '@/lib/math/range'
 import { textToLines } from '@/lib/text/lines'
-import { ITextFileOpen } from '../../open-files'
+
 import { makeVennList, useVenn } from './venn-store'
 
 export function useOpen() {
   const { setVennLists } = useVenn()
 
-  function openFiles(files: ITextFileOpen[]) {
+  async function openFiles(files: File[]) {
     const file = files[0]!
     const name = file.name
 
     console.log('name', name)
 
-    const lines = textToLines(file.text)
+    const lines = textToLines(await file.text())
 
     const sep = name.endsWith('csv') ? ',' : '\t'
 

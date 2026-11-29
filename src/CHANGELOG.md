@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.11.28 (Nov, 2026)
+
+### Changed
+
+- Simplified file opening to standardize on File objects rather than custom json objs.
+
+
 ## 26.11.27 (Nov, 2026)
 
 ### Changed

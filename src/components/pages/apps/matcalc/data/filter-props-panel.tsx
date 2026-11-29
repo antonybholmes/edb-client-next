@@ -149,12 +149,12 @@ export function FilterPropsPanel() {
             onClick={() =>
               openFilesDialog({
                 onFileChange: (files) => {
-                  onTextFileChange(files, ({ success, files }) => {
+                  onTextFileChange(files, async ({ success, files }) => {
                     if (!success) {
                       return
                     }
                     if (files.length > 0) {
-                      setText(files[0]!.text)
+                      setText(await files[0]!.text())
                     }
                   })
                 },
@@ -206,12 +206,12 @@ export function FilterPropsPanel() {
             className="grow h-full"
             onFileDrop={(files) => {
               if (files.length > 0) {
-                onTextFileChange(files, ({ success, files }) => {
+                onTextFileChange(files, async ({ success, files }) => {
                   if (!success) {
                     return
                   }
                   if (files.length > 0) {
-                    setText(files[0]!.text)
+                    setText(await files[0]!.text())
                   }
                 })
               }

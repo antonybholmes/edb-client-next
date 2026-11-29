@@ -1,7 +1,7 @@
 import {
+  getFileExt,
   onTextFileChange,
   openFilesDialog,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 
 import { TEXT_OK } from '@/consts'
@@ -170,30 +170,31 @@ export function GenesetPropsPanel() {
     IGenesetCallback | undefined
   >(undefined)
 
-  function openGenesetFiles(files: ITextFileOpen[]) {
+  async function openGenesetFiles(files: File[]) {
     if (files.length === 0) {
       return
     }
     const file = files[0]!
+    const ext = getFileExt(file)
 
-    if (file.ext === 'json') {
-      const g = JSON.parse(file.text)
+    if (ext === 'json') {
+      const g = JSON.parse(await file.text())
 
       if (Array.isArray(g)) {
         addGenesets(g, { mode: 'set' }) //({ type: 'set', genesets: g })
       }
     } else {
       // open txt
-      const lines = textToLines(file.text)
+      const lines = textToLines(await file.text())
 
       const df = new DataFrameReader()
         .keepDefaultNA(false)
-        .skipRows(file.ext === 'gmx' ? 1 : 0)
+        .skipRows(ext === 'gmx' ? 1 : 0)
         .read(lines)
 
       const genesets: IGeneSet[] = []
 
-      const startIndex = file.ext === 'gmt' ? 1 : 0
+      const startIndex = ext === 'gmt' ? 1 : 0
 
       for (const i of range(startIndex, df.shape[1])) {
         const name = df.columns[i]

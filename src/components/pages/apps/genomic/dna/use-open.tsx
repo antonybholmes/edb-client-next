@@ -2,7 +2,6 @@ import {
   DEFAULT_PARSE_OPTS,
   filesToDataFrames,
   IParseOptions,
-  ITextFileOpen,
 } from '@/components/pages/open-files'
 import { useHistory } from '../../matcalc/history/history-provider/history-provider'
 
@@ -10,7 +9,7 @@ export function useOpen() {
   const { openFile } = useHistory()
 
   function openFiles(
-    files: ITextFileOpen[],
+    files: File[],
     parseOpts: IParseOptions = { ...DEFAULT_PARSE_OPTS }
   ) {
     filesToDataFrames(files, {

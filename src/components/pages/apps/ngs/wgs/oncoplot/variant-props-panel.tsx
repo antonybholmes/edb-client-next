@@ -24,7 +24,6 @@ import { UploadIcon } from '@/components/icons/upload-icon'
 import {
   onTextFileChange,
   openFilesDialog,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 import { FillButton } from '@/components/plot/fill-dropdown-menu'
 import { VScrollPanel } from '@/components/v-scroll-panel'
@@ -101,14 +100,15 @@ export function VariantPropsPanel({ ref }: IDivProps) {
 
   const { mutations, setMutations } = useOncoplotSettings()
 
-  function openFeatureFiles(files: ITextFileOpen[]) {
+  async function openFeatureFiles(files: File[]) {
     if (files.length === 0) {
       return
     }
     const file = files[0]!
 
-    if (file.ext === 'json') {
-      const mutations = JSON.parse(file.text)
+    if (file.name.endsWith('.json')) {
+      const text = await file.text()
+      const mutations = JSON.parse(text)
 
       if (Array.isArray(mutations)) {
         setMutations(mutations as IMutation[])

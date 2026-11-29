@@ -13,30 +13,35 @@ import { vfill } from '@/lib/fill'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { range } from '@/lib/math/range'
 import { textToLines } from '@/lib/text/lines'
-import { Buffer } from 'buffer'
 
 export const XLSX_EXT = 'xlsx'
 
-export interface ITextFileOpen {
-  name: string
-  // Either the text of a text file, or the base64 encoded string of an xlsx file
-  text: string
-  ext: string
+export interface ITable {
+  data: string[][]
+  indexNames: string[]
+  index: string[][]
+  columns: string[][]
 }
 
-export interface IBinaryFileOpen {
+export interface ITextFile {
   name: string
-  // Either the text of a text file, or the base64 encoded string of an xlsx file
-  data: Uint8Array
   ext: string
+  content: Uint8Array
+}
+
+export function getFileExt(file: File | null): string {
+  if (!file) {
+    return ''
+  }
+  return file.name.split('.').pop() || ''
 }
 
 export type HumanReadableDelimiter = '<tab>' | '<comma>' | '<space>'
 
 export function getHumanReadableDelimiter(
-  file: ITextFileOpen | null
+  file: File | null
 ): HumanReadableDelimiter {
-  if (file && file.ext === 'csv') {
+  if (file && getFileExt(file) === 'csv') {
     return '<comma>'
   } else {
     return '<tab>'
@@ -97,15 +102,29 @@ export function arrayBufferToBytes(buffer: ArrayBuffer): Uint8Array {
   return new Uint8Array(buffer)
 }
 
-export function arrayBufferToBase64(buffer: ArrayBuffer): string {
-  // let binaryString = ''
-  // const bytes = new Uint8Array(buffer)
+export async function fileToBase64(file: File): Promise<string> {
+  return arrayBufferToBase64(await file.arrayBuffer()) //Buffer.from(buffer).toString('base64') //btoa(binaryString)
+}
 
-  // for (const b of bytes) {
-  //   binaryString += String.fromCharCode(b)
-  // }
+export async function arrayBufferToBase64(
+  buffer: ArrayBuffer
+): Promise<string> {
+  return new Uint8Array(buffer).toBase64() //Buffer.from(buffer).toString('base64') //btoa(binaryString)
+}
 
-  return Buffer.from(buffer).toString('base64') //btoa(binaryString)
+// export function arrayBufferToBase64Url(buffer: ArrayBuffer): string {
+//   return arrayBufferToBase64(buffer)
+//     .replace(/\+/g, '-')
+//     .replace(/\//g, '_')
+//     .replace(/=+$/, '')
+// }
+
+export async function fileToTextFile(file: File): Promise<ITextFile> {
+  return {
+    name: file.name,
+    ext: getFileExt(file),
+    content: await file.bytes(),
+  }
 }
 
 interface IProps {
@@ -210,7 +229,7 @@ export function openFilesDialog({
 
 export async function readFile(file: File): Promise<string> {
   if (file.name.includes('xlsx')) {
-    return arrayBufferToBase64(await file.arrayBuffer())
+    return await fileToBase64(file) //arrayBufferToBase64(await file.arrayBuffer())
   } else {
     return await file.text()
   }
@@ -269,7 +288,7 @@ export async function readFiles(files: FileList | File[]): Promise<string[]> {
 type TextFileResult = {
   success: boolean
   message?: string
-  files: ITextFileOpen[]
+  files: File[]
 }
 
 export async function onTextFileChange(
@@ -284,15 +303,19 @@ export async function onTextFileChange(
   // force into a list of files since FileList is kinda useless
   const fileList = [...files]
 
-  const textFiles = await readFiles(fileList)
+  //const textFiles = await readFiles(fileList)
 
-  const ret = fileList.map((file, fi) => ({
-    name: file.name,
-    text: textFiles[fi]!,
-    ext: file.name.split('.').pop() || '',
-  }))
+  // const ret: IBinaryFileOpen[] = []
 
-  result({ success: true, message: '', files: ret })
+  // for (const file of files) {
+  //   ret.push({
+  //     name: file.name,
+  //     content: await file.bytes(),
+  //     ext: file.name.split('.').pop() || '',
+  //   })
+  // }
+
+  result({ success: true, message: '', files: fileList })
 }
 
 /**
@@ -313,67 +336,71 @@ export async function pasteTextAsFiles(
     return
   }
 
-  const file = {
-    name: 'pasted.txt',
-    text,
-    ext: 'txt',
-  }
+  // const file: File = {
+  //   name: 'pasted.txt',
+  //   content: new TextEncoder().encode(text),
+  //   type: 'txt',
+  // }
 
-  result({ success: true, message: '', files: [file] })
+  result({
+    success: true,
+    message: '',
+    files: [new File([text], 'pasted.txt', { type: 'text/plain' })],
+  })
 }
 
-type BinaryFileResult = {
-  success: boolean
-  message?: string
-  files: IBinaryFileOpen[]
-}
+// type BinaryFileResult = {
+//   success: boolean
+//   message?: string
+//   files: File[]
+// }
 
-export function onBinaryFileChange(
-  files: File[] | FileList | null,
-  result: (res: BinaryFileResult) => void
-) {
-  if (!files || files.length === 0) {
-    result({ success: false, message: 'no files', files: [] })
-    return
-  }
+// export function onBinaryFileChange(
+//   files: File[] | FileList | null,
+//   result: (res: BinaryFileResult) => void
+// ) {
+//   if (!files || files.length === 0) {
+//     result({ success: false, message: 'no files', files: [] })
+//     return
+//   }
 
-  const file = files[0]!
-  const name = file.name
+//   const file = files[0]!
+//   const name = file.name
 
-  try {
-    const fileReader = new FileReader()
+//   try {
+//     const fileReader = new FileReader()
 
-    fileReader.onload = (e) => {
-      const bufferRes = e.target?.result
+//     fileReader.onload = (e) => {
+//       const bufferRes = e.target?.result
 
-      if (bufferRes) {
-        // since this seems to block rendering, delay by a second so that the
-        // animation has time to start to indicate something is happening and
-        // then finish processing the file
+//       if (bufferRes) {
+//         // since this seems to block rendering, delay by a second so that the
+//         // animation has time to start to indicate something is happening and
+//         // then finish processing the file
 
-        const buffer: ArrayBuffer = bufferRes as ArrayBuffer
+//         const buffer: ArrayBuffer = bufferRes as ArrayBuffer
 
-        const data = arrayBufferToBytes(buffer)
+//         const data = arrayBufferToBytes(buffer)
 
-        result({
-          success: true,
-          files: [{ name, data, ext: name.split('.').pop() || '' }],
-        })
-      }
-    }
+//         result({
+//           success: true,
+//           files: [{ name, content: data, ext: name.split('.').pop() || '' }],
+//         })
+//       }
+//     }
 
-    fileReader.readAsArrayBuffer(file)
-  } catch (err) {
-    if (err instanceof Error) {
-      result({ success: false, message: err.message, files: [] })
-    }
-  }
-}
+//     fileReader.readAsArrayBuffer(file)
+//   } catch (err) {
+//     if (err instanceof Error) {
+//       result({ success: false, message: err.message, files: [] })
+//     }
+//   }
+// }
 
 interface IFilesToDataFrameProps {
   parseOpts?: IParseOptions
   onSuccess?: (tables: AnnotationDataFrame[]) => void
-  onError?: (message: string, files: ITextFileOpen[]) => void
+  onError?: (message: string, files: File[]) => void
 }
 /**
  * Convert text files to dataframes.
@@ -384,7 +411,7 @@ interface IFilesToDataFrameProps {
  * @returns
  */
 export async function filesToDataFrames(
-  files: ITextFileOpen[],
+  files: File[],
   options: IFilesToDataFrameProps = {}
 ) {
   const { parseOpts, onSuccess, onError } = options
@@ -415,28 +442,30 @@ export async function filesToDataFrames(
   try {
     for (const file of files) {
       const name = file.name
+      const ext = getFileExt(file)
       const isBed = name.endsWith('bed')
 
       let table: AnnotationDataFrame | null = null
 
-      if (file.ext.includes(XLSX_EXT) || file.name.includes(XLSX_EXT)) {
-        const res = await httpFetch.postJson<{
-          data: {
-            table: {
-              data: string[][]
-              indexNames: string[]
-              index: string[][]
-              columns: string[][]
-            }
-          }
-        }>(API_XLSX_TO_JSON_URL, {
-          body: {
-            b64xlsx: file.text,
+      if (ext.includes(XLSX_EXT) || file.name.includes(XLSX_EXT)) {
+        const form = new FormData()
+        form.append('file', file)
+        form.append(
+          'metadata',
+          JSON.stringify({
             indexes: indexCols,
             headers: colNames,
             skipRows,
             trimWhitespace,
-          },
+          })
+        )
+
+        const res = await httpFetch.postJson<{
+          data: {
+            table: ITable
+          }
+        }>(API_XLSX_TO_JSON_URL, {
+          body: form,
         })
 
         const t = res.data.table
@@ -482,7 +511,9 @@ export async function filesToDataFrames(
       } else {
         // regular text so we can parse in browser
 
-        const lines = textToLines(file.text)
+        const text = await file.text()
+
+        const lines = textToLines(text)
 
         const sep = name.endsWith('csv') ? ',' : '\t'
 

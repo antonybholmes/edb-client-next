@@ -1,5 +1,5 @@
 import { useDialogs } from '@/components/dialogs/dialogs'
-import type { IBinaryFileOpen } from '@/components/pages/open-files'
+
 import { newUuid } from '@/lib/id'
 import { textToTokens } from '@/lib/text/lines'
 import { unzipSync } from 'fflate'
@@ -63,7 +63,7 @@ export interface IGseaStore {
   setAllowSelectAll: (allowSelectAll: boolean) => void
   setPhenotypesFilter: (phenotypesFilter: Record<string, boolean>) => void
   setReportOrder: (reportOrder: string[]) => void
-  loadGseaZip: (files: IBinaryFileOpen[]) => Promise<void>
+  loadGseaZip: (files: File[]) => Promise<void>
 }
 
 /**
@@ -104,7 +104,7 @@ export const useGseaStore = create<IGseaStore>()((set) => ({
 
   setReportOrder: (reportOrder: string[]) => set({ reportOrder }),
 
-  loadGseaZip: async (files: IBinaryFileOpen[]) => {
+  loadGseaZip: async (files: File[]) => {
     console.log('load zip', files)
 
     if (files.length === 0) {
@@ -120,7 +120,7 @@ export const useGseaStore = create<IGseaStore>()((set) => ({
 
     const file = files[0]!
 
-    const entries = unzipSync(file.data)
+    const entries = unzipSync(new Uint8Array(await file.arrayBuffer()))
 
     for (const [filename, content] of Object.entries(entries)) {
       const lcfilename = filename.toLowerCase()
@@ -292,7 +292,7 @@ export function useGsea(): Omit<
   inUsePhenotypes: string[]
   setPhenotypesFilter: (filter: Record<string, boolean>) => void
   setFilteredReports: (reports: IGseaTableResult[]) => void
-  loadGseaZipWithErrorHandling: (files: IBinaryFileOpen[]) => void
+  loadGseaZipWithErrorHandling: (files: File[]) => void
 } {
   const phenotypes = useGseaStore((state) => state.phenotypes)
   const scores = useGseaStore((state) => state.scores)
@@ -315,7 +315,7 @@ export function useGsea(): Omit<
 
   const { open: openDialog } = useDialogs()
 
-  async function loadGseaZipWithErrorHandling(files: IBinaryFileOpen[]) {
+  async function loadGseaZipWithErrorHandling(files: File[]) {
     console.log('Loading GSEA zip with files:', files)
     try {
       await loadGseaZip(files)

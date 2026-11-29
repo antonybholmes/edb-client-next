@@ -36,7 +36,6 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderSlotPortal } from '@/components/header/header-portal'
-import { useStableId } from '@/hooks/stable-id'
 import { HeaderButton } from '@/layouts/header-button'
 import { DataFrameReader } from '@/lib/dataframe/dataframe-reader'
 
@@ -51,10 +50,6 @@ import {
 
 import { useToolbarTabs } from '@/components/tabs/tab-provider'
 import { useFooter } from '@/providers/footer-provider'
-import {
-  useCurrentSheets,
-  useFiles,
-} from '../../matcalc/history/history-provider/history-contexts'
 import { useHistory } from '../../matcalc/history/history-provider/history-provider'
 import { UndoShortcuts } from '../../matcalc/history/undo-shortcuts'
 import { useOpenFiles } from '../../matcalc/hooks/open'
@@ -63,12 +58,12 @@ import APP_INFO from './manifest.json'
 import { HomeToolbar } from './toolbars/home-toolbar'
 
 export function GeneConvPage() {
-  const _id = useStableId('gene-convert-page')
+  // const _id = useStableId('gene-convert-page')
 
-  const { openFile, goto } = useHistory()
+  const { openFile } = useHistory()
 
-  const { file } = useFiles()
-  const { sheets } = useCurrentSheets()
+  //const { file } = useFiles()
+  //const { sheets } = useCurrentSheets()
 
   const { setAppInfo } = useAppInfo()
 
@@ -90,29 +85,6 @@ export function GeneConvPage() {
   useEffect(() => {
     setAppInfo(APP_INFO)
   }, [setAppInfo])
-
-  // function openFiles(
-  //   files: ITextFileOpen[],
-  //   options: IParseOptions = DEFAULT_PARSE_OPTS
-  // ) {
-  //   //filesToDataFrames(files, historyDispatch, options)
-
-  //   filesToDataFrames(files, {
-  //     parseOpts: options,
-  //     onSuccess: (tables) => {
-  //       if (tables.length > 0) {
-  //         openFile(tables[0]!.name, { sheets: tables })
-  //       }
-  //     },
-  //   })
-
-  //   setShowFileMenu(false)
-  // }
-
-  // Load a default sheet
-  // useEffect(() => {
-  //   loadDefaultSheet(historyDispatch)
-  // }, [])
 
   async function loadTestData() {
     try {

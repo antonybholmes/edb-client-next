@@ -14,8 +14,7 @@ import {
 
 enablePatches()
 
-import { ITextFileOpen } from '@/components/pages/open-files'
-
+import { ITextFile } from '@/components/pages/open-files'
 import { AxisRecord } from '@/components/plot/axes/svg-axis-props'
 import { historyReducer } from './history-actions'
 import {
@@ -197,7 +196,7 @@ export function HistoryProvider({ children }: IChildrenProps) {
   )
 
   const openGroupFiles = useCallback(
-    (files: ITextFileOpen[], opts: IGroupOps = {}) => {
+    (files: ITextFile[], opts: IGroupOps = {}) => {
       dispatch({ type: 'openGroupFiles', files, opts })
     },
     [dispatch]

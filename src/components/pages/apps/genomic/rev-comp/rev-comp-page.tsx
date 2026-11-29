@@ -136,13 +136,16 @@ function RevCompPage() {
             openFilesDialog({
               fileTypes: ['fasta'],
               onFileChange: (files) => {
-                onTextFileChange(files, ({ success, files }) => {
+                onTextFileChange(files, async ({ success, files }) => {
                   if (!success) {
                     return
                   }
+
+                  const text = await files[0].text()
+
                   updateSettings(
                     produce(settings, (draft) => {
-                      draft.text = files[0]!.text
+                      draft.text = text
                     })
                   )
                 })

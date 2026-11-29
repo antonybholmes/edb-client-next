@@ -18,9 +18,9 @@ import { DownloadIcon } from '@/components/icons/computer/download-icon'
 import { TrashIcon } from '@/components/icons/trash-icon'
 import { UploadIcon } from '@/components/icons/upload-icon'
 import {
+  getFileExt,
   onTextFileChange,
   openFilesDialog,
-  type ITextFileOpen,
 } from '@/components/pages/open-files'
 import { FillButton } from '@/components/plot/fill-dropdown-menu'
 import { Checkbox } from '@/components/shadcn/ui/themed/baseui/checkbox/check-box'
@@ -145,14 +145,15 @@ export function GenePropsPanel({ ref }: IDivProps) {
   //   })
   // )
 
-  function openFeatureFiles(files: ITextFileOpen[]) {
+  async function openFeatureFiles(files: File[]) {
     if (files.length === 0) {
       return
     }
     const file = files[0]!
+    const ext = getFileExt(file)
 
-    if (file.ext === 'json') {
-      const mutations = JSON.parse(file.text)
+    if (ext === 'json') {
+      const mutations = JSON.parse(await file.text())
 
       if (Array.isArray(mutations)) {
         setGenes(mutations as IOncoGene[])

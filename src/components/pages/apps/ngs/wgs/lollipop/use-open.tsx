@@ -1,7 +1,6 @@
 import {
   filesToDataFrames,
   IParseOptions,
-  ITextFileOpen,
   onTextFileChange,
   openFilesDialog,
 } from '@/components/pages/open-files'
@@ -12,7 +11,7 @@ import { useHistory } from '../../../matcalc/history/history-provider/history-pr
 export function useOpen() {
   const { openFile, addSheets } = useHistory()
 
-  function openFiles(files: ITextFileOpen[], options: IParseOptions) {
+  function openFiles(files: File[], options: IParseOptions) {
     filesToDataFrames(files, {
       parseOpts: options,
       onSuccess: (tables) => {
@@ -25,14 +24,14 @@ export function useOpen() {
     //setShowFileMenu(false)
   }
 
-  function parseFiles(message: string, files: ITextFileOpen[]) {
+  async function parseFiles(message: string, files: File[]) {
     if (files.length === 0) {
       return
     }
 
     const file = files[0]!
     const name = file.name
-    const text = file.text
+    const text = await file.text()
 
     if (message.includes('locations')) {
       const lines = textToLines(text)
@@ -47,22 +46,13 @@ export function useOpen() {
       //  { name: "Variants", text, ext: name.split(".").pop() || "" },
       //])
 
-      openFiles(
-        [
-          {
-            name: 'Variants',
-            text,
-            ext: name.split('.').pop() || '',
-          },
-        ],
-        {
-          colNames: 1,
-          indexCols: 0,
-          delimiter: '\t',
-          keepDefaultNA: false,
-          skipRows: 0,
-        }
-      )
+      openFiles(files, {
+        colNames: 1,
+        indexCols: 0,
+        delimiter: '\t',
+        keepDefaultNA: false,
+        skipRows: 0,
+      })
     }
     // historyState.current = {
     //   step: 0,
