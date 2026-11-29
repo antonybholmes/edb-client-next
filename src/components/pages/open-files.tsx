@@ -124,6 +124,12 @@ function getFileTypes(fileTypes: string[]) {
 //     .replace(/=+$/, '')
 // }
 
+/**
+ * Convert a File object to an ITextFile object containing its name, extension, and content as a string.
+ * This is for use when files need to be passed into functions or components that do not support async.
+ * @param file
+ * @returns
+ */
 export async function fileToTextFile(file: File): Promise<ITextFile> {
   return {
     name: file.name,
@@ -132,9 +138,23 @@ export async function fileToTextFile(file: File): Promise<ITextFile> {
   }
 }
 
+/**
+ * Convert an array of File objects to an array of ITextFile objects.
+ * @param files
+ * @returns
+ */
+export async function fileToTextFiles(files: File[]): Promise<ITextFile[]> {
+  const ret: ITextFile[] = []
+
+  for (const file of files) {
+    ret.push(await fileToTextFile(file))
+  }
+
+  return ret
+}
+
 interface IProps {
   message?: string
-  //onOpenChange?: (message: string) => void
   onFileChange?: (files: FileList | [], message: string) => void
   dirMode?: boolean
   multiple?: boolean

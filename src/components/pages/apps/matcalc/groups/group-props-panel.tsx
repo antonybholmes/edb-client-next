@@ -1,5 +1,5 @@
 import {
-  fileToTextFile,
+  fileToTextFiles,
   onTextFileChange,
   openFilesDialog,
 } from '@/components/pages/open-files'
@@ -450,9 +450,7 @@ export function GroupPropsPanel() {
                         return
                       }
 
-                      const textFiles = await Promise.all(
-                        files.map(async (file) => await fileToTextFile(file))
-                      )
+                      const textFiles = await fileToTextFiles(files)
 
                       openGroupFiles(textFiles)
                     })
@@ -541,9 +539,7 @@ export function GroupPropsPanel() {
                   return
                 }
 
-                const textFiles = await Promise.all(
-                  files.map(async (file) => await fileToTextFile(file))
-                )
+                const textFiles = await fileToTextFiles(files)
 
                 openGroupFiles(textFiles)
               })
