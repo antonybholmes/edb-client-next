@@ -253,7 +253,7 @@ export const API_UPDATE_EMAIL_URL = `${API_AUTH_URL}/email/update`
 
 export const API_UTILS_URL = `${EDB_API_URL}/utils`
 export const API_XLSX_URL = `${API_UTILS_URL}/xlsx`
-export const API_XLSX_TO_JSON_URL = `${API_XLSX_URL}/to/json`
+export const API_XLSX_PARSE_URL = `${API_XLSX_URL}/parse`
 
 export const API_MODULES_URL = `${EDB_API_URL}/modules`
 export const API_DNA_URL = `${API_MODULES_URL}/dna`

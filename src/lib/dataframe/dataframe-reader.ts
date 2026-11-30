@@ -12,22 +12,22 @@ export type Delimiter = '\t' | ',' | ' '
 
 export interface IDataFrameReaderOpts {
   colNames?: number
-  skipRows?: number
+  skip?: number
   indexCols?: number
   ignoreRows?: Set<number> | number
   delimiter?: Delimiter
   keepDefaultNA?: boolean
-  trimWhitespace?: boolean
+  trim?: boolean
 }
 
 export class DataFrameReader {
   private _colNames: number
-  private _skipRows: number
+  private _skip: number
   private _indexCols: number
   private _ignoreRows: Set<number>
   private _delimiter: Delimiter
   private _keepDefaultNA: boolean
-  private _trimWhitespace: boolean
+  private _trim: boolean
 
   /**
    *
@@ -35,20 +35,20 @@ export class DataFrameReader {
   constructor(options?: IDataFrameReaderOpts) {
     const {
       colNames = 1,
-      skipRows = 0,
+      skip = 0,
       indexCols = 0,
       ignoreRows = new Set<number>(),
       delimiter = '\t' as Delimiter,
       keepDefaultNA = true,
-      trimWhitespace = true,
+      trim = true,
     } = options ?? {}
 
     this._colNames = colNames
-    this._skipRows = skipRows
+    this._skip = skip
     this._indexCols = indexCols
     this._delimiter = delimiter
     this._keepDefaultNA = keepDefaultNA
-    this._trimWhitespace = trimWhitespace
+    this._trim = trim
 
     if (typeof ignoreRows === 'number') {
       this._ignoreRows = new Set<number>([...range(ignoreRows)])
@@ -60,7 +60,7 @@ export class DataFrameReader {
   copy(): DataFrameReader {
     const ret = new DataFrameReader()
     ret._colNames = this._colNames
-    ret._skipRows = this._skipRows
+    ret._skip = this._skip
     ret._indexCols = this._indexCols
     ret._ignoreRows = this._ignoreRows
     ret._delimiter = this._delimiter
@@ -75,9 +75,9 @@ export class DataFrameReader {
     return ret
   }
 
-  skipRows(skipRows: number): DataFrameReader {
+  skip(skip: number): DataFrameReader {
     const ret = this.copy()
-    ret._skipRows = skipRows
+    ret._skip = skip
     return ret
   }
 
@@ -105,9 +105,15 @@ export class DataFrameReader {
     return ret
   }
 
-  trimWhitespace(trimWhitespace: boolean): DataFrameReader {
+  /**
+   * Set whether to trim whitespace from the parsed values.
+   *
+   * @param trim Whether to trim whitespace from the parsed values
+   * @returns
+   */
+  trim(trim: boolean): DataFrameReader {
     const ret = this.copy()
-    ret._trimWhitespace = trimWhitespace
+    ret._trim = trim
     return ret
   }
 
@@ -126,7 +132,7 @@ export class DataFrameReader {
 
     let tokens = value.split(this._delimiter)
 
-    if (this._trimWhitespace) {
+    if (this._trim) {
       tokens = tokens.map((t) => t.trim())
     }
 
@@ -140,7 +146,7 @@ export class DataFrameReader {
 
     let colNames: string[] = []
 
-    tokens = this._parseLine(lines[this._skipRows])
+    tokens = this._parseLine(lines[this._skip])
 
     // how many columns are in the file
     const columns = tokens.length - this._indexCols
@@ -155,18 +161,18 @@ export class DataFrameReader {
 
     let indexNames =
       this._colNames > 0
-        ? this._parseLine(lines[this._skipRows + this._colNames - 1]!).slice(
+        ? this._parseLine(lines[this._skip + this._colNames - 1]!).slice(
             0,
             this._indexCols
           )
         : []
 
-    if (this._trimWhitespace) {
+    if (this._trim) {
       indexNames = indexNames.map((t) => t.trim())
     }
 
     for (const [li, line] of lines
-      .slice(this._skipRows + this._colNames)
+      .slice(this._skip + this._colNames)
       .entries()) {
       // only parse rows we are not ignoring
       if (!this._ignoreRows.has(li)) {

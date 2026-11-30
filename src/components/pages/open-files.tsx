@@ -1,4 +1,4 @@
-import { API_XLSX_TO_JSON_URL } from '@/components/edb/edb'
+import { API_XLSX_PARSE_URL } from '@/components/edb/edb'
 import { AnnotationDataFrame } from '@/lib/dataframe/annotation-dataframe'
 import { BaseDataFrame } from '@/lib/dataframe/base-dataframe'
 import { DEFAULT_COLUMN_NAMES } from '@/lib/dataframe/base-table'
@@ -82,19 +82,20 @@ export function humanReadableDelimiterToDelimiter(
 export interface IParseOptions {
   colNames?: number
   indexCols?: number
-  skipRows?: number
+  skip?: number
   delimiter?: Delimiter
   keepDefaultNA?: boolean
-  trimWhitespace?: boolean
+  // Whether to trim whitespace from the parsed values
+  trim?: boolean
 }
 
 export const DEFAULT_PARSE_OPTS: IParseOptions = {
   colNames: 1,
   indexCols: 1,
-  skipRows: 0,
+  skip: 0,
   delimiter: '\t',
   keepDefaultNA: false,
-  trimWhitespace: true,
+  trim: true,
 }
 
 function getFileTypes(fileTypes: string[]) {
@@ -324,15 +325,15 @@ export async function filesToDataFrames(
     indexCols = 1,
     colNames = 1,
     keepDefaultNA = false,
-    skipRows = 0,
-    trimWhitespace = true,
+    skip = 0,
+    trim = true,
   } = {
     ...parseOpts,
   }
 
   // colNames: 1,
   // indexCols: 1,
-  // skipRows: 0,
+  // skip: 0,
   // delimiter: '\t',
   // keepDefaultNA: false,
 
@@ -353,11 +354,11 @@ export async function filesToDataFrames(
         const params = new QueryBuilder({
           indexes: indexCols,
           headers: colNames,
-          skipRows: skipRows,
-          trimWhitespace: trimWhitespace,
+          skip: skip,
+          trim: trim,
         })
 
-        const url = `${API_XLSX_TO_JSON_URL}${params.toURL()}`
+        const url = `${API_XLSX_PARSE_URL}${params.toURL()}`
 
         const res = await httpFetch.postJson<{
           data: {
@@ -419,7 +420,7 @@ export async function filesToDataFrames(
         table = new DataFrameReader()
           .delimiter(sep)
           .keepDefaultNA(keepDefaultNA)
-          .trimWhitespace(trimWhitespace)
+          .trim(trim)
           .colNames(isBed ? 0 : colNames)
           .indexCols(isBed ? 0 : indexCols)
           .read(lines)

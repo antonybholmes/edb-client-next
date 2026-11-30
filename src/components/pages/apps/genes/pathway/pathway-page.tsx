@@ -152,7 +152,7 @@ export function PathwayPage() {
           ...DEFAULT_PARSE_OPTS,
           indexCols: 0,
           colNames: files[0]!.name.includes('gmx') ? 0 : 1,
-          skipRows: files[0]!.name.includes('gmx') ? 1 : 0,
+          skip: files[0]!.name.includes('gmx') ? 1 : 0,
           delimiter: ext === 'csv' ? ',' : '\t',
         },
         onSuccess: (tables) => {

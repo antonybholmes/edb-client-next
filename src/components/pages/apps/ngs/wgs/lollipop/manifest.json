@@ -3,9 +3,9 @@
   "abbr": "Lp",
   "description": "Create lollipop plots.",
   "color": "#DA70D6",
-  "version": "26.11.28.1178",
+  "version": "26.11.30.1180",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-11-29T04:17:38.636Z",
-  "hash": "86965dee96b58d6ea7658d3633edbb43c4d9534b7e96d502e6f577314cd3729f",
-  "build": 1178
+  "modified": "2026-11-30T21:16:07.799Z",
+  "hash": "595a00d8e45aeba6c54070784ade6b6a5571e41a6a4cc27fc59f539284279703",
+  "build": 1180
 }

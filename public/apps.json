@@ -152,22 +152,22 @@
     "abbr": "Lp",
     "description": "Create lollipop plots.",
     "color": "#DA70D6",
-    "version": "26.11.28.1178",
+    "version": "26.11.30.1180",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.636Z",
-    "hash": "86965dee96b58d6ea7658d3633edbb43c4d9534b7e96d502e6f577314cd3729f",
-    "build": 1178
+    "modified": "2026-11-30T21:16:07.799Z",
+    "hash": "595a00d8e45aeba6c54070784ade6b6a5571e41a6a4cc27fc59f539284279703",
+    "build": 1180
   },
   {
     "name": "Matcalc",
     "abbr": "Mc",
     "description": "Scientific graphing and statistics.",
     "color": "#40bf80",
-    "version": "26.11.29.2238",
+    "version": "26.11.30.2240",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-11-29T17:19:49.092Z",
-    "hash": "e7983ce7b50e58409e91384c29be45472bb73efe438532177ee8520c3cd7d19a",
-    "build": 2238
+    "modified": "2026-11-30T21:16:07.796Z",
+    "hash": "6bc994b57d52384dee8120726f7dca06124102d8530f275173dd479d308f0aec",
+    "build": 2240
   },
   {
     "name": "Motifs",
@@ -195,11 +195,11 @@
     "abbr": "Op",
     "description": "Create oncoplots.",
     "color": "#ff99cc",
-    "version": "26.11.28.1192",
+    "version": "26.11.30.1194",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.637Z",
-    "hash": "a12e8f900335c544bb6aa13b3713c9537e47b44bf82b8ffea9d4f2906b3a8450",
-    "build": 1192
+    "modified": "2026-11-30T21:16:07.799Z",
+    "hash": "282e3a9ff97b79e3e35eb8e3f1552e1f36f906e830acd7f1ee58e4f540ef1f5e",
+    "build": 1194
   },
   {
     "name": "Overlap",
@@ -215,11 +215,11 @@
     "name": "Pathway",
     "description": "Pathway enrichment",
     "color": "#6495ED",
-    "version": "26.11.28.930",
+    "version": "26.11.30.932",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.614Z",
-    "hash": "f508ec288ef34f666e51e7383d92c2326010df41eaacad372c6ede0a22fd062c",
-    "build": 930
+    "modified": "2026-11-30T21:16:07.794Z",
+    "hash": "8eb36b2d714ac2f4c6bfdf5dda3afb71f0a53f3104ae24b46a40404fd95341b0",
+    "build": 932
   },
   {
     "name": "Rev Comp",

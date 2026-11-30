@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.11.30 (Nov, 2026)
+
+### Changed
+
+- Xlsx conversion refined.
+
+
 ## 26.11.29 (Nov, 2026)
 
 ### Changed

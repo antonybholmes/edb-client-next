@@ -20,7 +20,7 @@ export function useOpen() {
           parseOpts: {
             ...DEFAULT_PARSE_OPTS,
             colNames: files[0]!.name.includes('gmx') ? 0 : 1,
-            skipRows: files[0]!.name.includes('gmx') ? 1 : 0,
+            skip: files[0]!.name.includes('gmx') ? 1 : 0,
           },
           onSuccess: (tables) => {
             if (tables.length > 0) {

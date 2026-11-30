@@ -100,7 +100,7 @@ export function useOpen() {
         indexCols: 0,
         delimiter: '\t',
         keepDefaultNA: false,
-        skipRows: 0,
+        skip: 0,
       })
     }
   }

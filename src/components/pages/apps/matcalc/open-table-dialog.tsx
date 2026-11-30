@@ -60,11 +60,11 @@ export function OpenTableDialog({ files, openFiles, onCancel }: IProps) {
             indexCols: settings.files.open.index.hasIndex
               ? settings.files.open.index.cols
               : 0,
-            skipRows: settings.files.open.skipRows,
+            skip: settings.files.open.skip,
             delimiter: humanReadableDelimiterToDelimiter(
               parseHumanReadableDelimiter(settings.files.open.delimiter)
             ),
-            trimWhitespace: settings.files.open.trimWhitespace,
+            trim: settings.files.open.trim,
             keepDefaultNA: settings.files.open.keepDefaultNA,
           })
         } else {
@@ -117,13 +117,13 @@ export function OpenTableDialog({ files, openFiles, onCancel }: IProps) {
         <ActionDialogRow className="gap-x-2" title="Skip">
           <VCenterRow className="w-28 gap-x-2">
             <NumericalInput
-              value={settings.files.open.skipRows}
+              value={settings.files.open.skip}
               limit={[0, 1000]}
               placeholder="Rows..."
               className="w-16 rounded-theme"
               onNumChange={(v) => {
                 const newSettings = produce(settings, (draft) => {
-                  draft.files.open.skipRows = v
+                  draft.files.open.skip = v
                 })
 
                 updateSettings(newSettings)
@@ -171,10 +171,10 @@ export function OpenTableDialog({ files, openFiles, onCancel }: IProps) {
         <ActionCheckRow
           title="Trim spaces"
           tooltip="If enabled, leading and trailing whitespace will be removed from each cell."
-          checked={settings.files.open.trimWhitespace}
+          checked={settings.files.open.trim}
           onCheckedChange={(v) => {
             const newSettings = produce(settings, (draft) => {
-              draft.files.open.trimWhitespace = v
+              draft.files.open.trim = v
             })
             updateSettings(newSettings)
           }}

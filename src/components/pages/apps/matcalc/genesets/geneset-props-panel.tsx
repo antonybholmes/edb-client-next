@@ -189,7 +189,7 @@ export function GenesetPropsPanel() {
 
       const df = new DataFrameReader()
         .keepDefaultNA(false)
-        .skipRows(ext === 'gmx' ? 1 : 0)
+        .skip(ext === 'gmx' ? 1 : 0)
         .read(lines)
 
       const genesets: IGeneSet[] = []

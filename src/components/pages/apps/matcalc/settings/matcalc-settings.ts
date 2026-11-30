@@ -7,7 +7,7 @@ import APP_INFO from '../manifest.json'
 import type { Species } from '@/lib/gene/geneconv'
 import { createJSONStorage, persist } from 'zustand/middleware'
 
-const SETTINGS_KEY = `${config.appId}:app:${getAppName(APP_INFO.name)}:settings:v72`
+const SETTINGS_KEY = `${config.appId}:app:${getAppName(APP_INFO.name)}:settings:v74`
 
 export interface IMatcalcSettings {
   dot: { size: { useOriginalValuesForSizes: boolean } }
@@ -78,8 +78,8 @@ export interface IMatcalcSettings {
 
   files: {
     open: {
-      trimWhitespace: boolean
-      skipRows: number
+      trim: boolean
+      skip: number
       firstRowIsHeader: boolean
 
       index: {
@@ -159,9 +159,9 @@ export const DEFAULT_SETTINGS: IMatcalcSettings = {
         hasIndex: true,
         cols: 1,
       },
-      skipRows: 0,
+      skip: 0,
       multiFileView: true,
-      trimWhitespace: true,
+      trim: true,
     },
   },
 
