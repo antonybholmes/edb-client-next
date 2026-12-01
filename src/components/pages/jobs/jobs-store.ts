@@ -3,15 +3,19 @@ import {
   API_JOB_COUNT_URL,
   API_LIST_JOB_FILES_URL,
   API_LIST_JOBS_URL,
+  API_SUBMIT_TEST_JOBS,
 } from '@/components/edb/edb'
 import { IRecordStats } from '@/interfaces/database'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { bearerHeaders } from '@/lib/http/urls'
 import { useQuery } from '@tanstack/react-query'
 
+export type JobFileRole = 'input' | 'output'
+
 export interface IJobFile {
   id: string
-  type: string
+  // whether the file is an input or output
+  role: JobFileRole
   filename: string
   objectKey?: string
   createdAt: string
@@ -20,6 +24,7 @@ export interface IJobFile {
 
 export interface IJob {
   id: string
+  name?: string
   type: string
   bucket?: string
   files?: IJobFile[]
@@ -90,8 +95,8 @@ export function useJobs() {
     })
   }
 
-  const { data: jobCount } = useJobCountQuery()
-  const { data: jobs } = useJobsQuery()
+  const { data: jobCount, refetch: refetchJobCount } = useJobCountQuery()
+  const { data: jobs, refetch: refetchJobs } = useJobsQuery()
 
   async function getJobFileUrl(
     file: IJobFile
@@ -112,5 +117,27 @@ export function useJobs() {
     return downloadUrl
   }
 
-  return { jobCount, jobs, getJobFileUrl }
+  async function submitTestJob(name: string, file: File): Promise<IJob> {
+    const formData = new FormData()
+    formData.append('name', name)
+    formData.append('file', file)
+
+    const accessToken = await fetchAccessToken()
+
+    const res = await httpFetch.postJson<{ data: IJob }>(API_SUBMIT_TEST_JOBS, {
+      headers: bearerHeaders(accessToken),
+      body: formData,
+    })
+
+    return res.data
+  }
+
+  return {
+    jobCount,
+    refetchJobCount,
+    jobs,
+    refetchJobs,
+    getJobFileUrl,
+    submitTestJob,
+  }
 }

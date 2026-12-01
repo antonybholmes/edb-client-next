@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Added jobs listing.
 - Bug fixes and updates.
 - Job file download works.
 

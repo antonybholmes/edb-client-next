@@ -100,6 +100,7 @@ export const TEXT_SAVE_TABLE = 'Save Table'
 export const TEXT_REMOVE_FROM_CART = 'Remove from Cart'
 export const TEXT_SORT_BY = 'Sort By'
 export const TEXT_PLOT = 'Plot'
+export const TEXT_SUBMIT = 'Submit'
 
 export const ID_DEFAULT = 'default'
 

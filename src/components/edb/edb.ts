@@ -285,6 +285,8 @@ export const API_JOBS_URL = `${EDB_API_URL}/jobs`
 export const API_LIST_JOB_FILES_URL = `${API_JOBS_URL}/files`
 export const API_LIST_JOBS_URL = `${API_JOBS_URL}/list`
 export const API_JOB_COUNT_URL = `${API_JOBS_URL}/count`
+export const API_TEST_JOBS = `${API_JOBS_URL}/test`
+export const API_SUBMIT_TEST_JOBS = `${API_TEST_JOBS}/submit`
 
 export const API_SCRNA_URL = `${EDB_API_URL}/modules/scrna`
 export const API_SCRNA_ASSEMBLIES_URL = `${API_SCRNA_URL}/assemblies`
@@ -470,16 +472,30 @@ export function flattenGroups(groups: IRBACGroup[]): string[] {
   return flattened
 }
 
-export function flattenRoles(groups: IRBACGroup[]): string[] {
+export function flattenRoles(
+  groups: IRBACGroup[],
+  opts: { groupPermissions?: boolean } = {}
+): string[] {
+  const { groupPermissions = true } = opts
+
   const flattened: Set<string> = new Set<string>()
 
   for (let group of groups) {
     for (let role of group.roles) {
-      for (let perm of role.permissions) {
-        flattened.add(`${role.name}::${perm.name}`)
-        //fattened.push(
-        //  `group=${group.name},role=${role.name},perm=${perm.resource}:${perm.action}`
-        //)
+      if (groupPermissions) {
+        const perms = [
+          ...new Set<string>(role.permissions.map((perm) => perm.name)),
+        ]
+          .sort()
+          .join(',')
+        flattened.add(`${role.name}::${perms}`)
+      } else {
+        for (let perm of role.permissions) {
+          flattened.add(`${role.name}::${perm.name}`)
+          //fattened.push(
+          //  `group=${group.name},role=${role.name},perm=${perm.resource}:${perm.action}`
+          //)
+        }
       }
     }
   }

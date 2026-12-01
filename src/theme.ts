@@ -131,7 +131,7 @@ export const BASE_THEME_BUTTON_CLS =
 export const CORE_THEME_BUTTON_CLS = cn(BASE_THEME_BUTTON_CLS, FOCUS_RING_CLS)
 
 export const BASE_APP_ACCENT_BUTTON_CLS =
-  'text-primary-foreground bg-app-theme/90 hover:bg-app-theme data-[checked=true]:bg-app-theme data-[state=open]:bg-app-theme'
+  'text-primary-foreground bg-app-theme/80 hover:bg-app-theme data-[checked=true]:bg-app-theme data-[state=open]:bg-app-theme'
 
 export const CORE_APP_ACCENT_BUTTON_CLS = cn(
   BASE_APP_ACCENT_BUTTON_CLS,

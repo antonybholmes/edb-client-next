@@ -28,6 +28,7 @@ import type { VariantProps } from 'class-variance-authority'
 import { X } from 'lucide-react'
 import { osName } from 'react-device-detect'
 import { ErrorIcon } from '../icons/error-icon'
+import { SuccessIcon } from '../icons/success-icon'
 import { WarningIcon } from '../icons/warning-icon'
 import { HCenterCol } from '../layout/h-center-col'
 // Try to determine the operating system
@@ -39,7 +40,7 @@ interface IOSButtonRowProps extends IChildrenProps {
   buttonOrder?: ButtonOrder
 }
 
-export type ModalType = 'default' | 'warning' | 'error'
+export type ModalType = 'default' | 'success' | 'warning' | 'error'
 export type ModalResponse<T = unknown> = (
   response: string,
   data?: T | undefined
@@ -241,6 +242,13 @@ export function OKCancelDialog({
             </DialogFloatingToolbar>
           )}
         </DialogToolbar>
+
+        {modalType === 'success' && (
+          <VCenterRow className={cn('gap-x-4 grow')}>
+            <SuccessIcon />
+            <BaseCol className={cn('grow', bodyCls)}>{children}</BaseCol>
+          </VCenterRow>
+        )}
 
         {modalType === 'error' && (
           <VCenterRow className={cn('gap-x-4 grow')}>

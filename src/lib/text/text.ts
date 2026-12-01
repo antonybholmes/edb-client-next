@@ -97,6 +97,7 @@ interface IformatListOptions {
   finalDelimiter?: string | null | undefined
   useOxfordComma?: boolean
   useSpaces?: boolean
+  sort?: boolean
 }
 
 /**
@@ -122,6 +123,7 @@ export function textJoin(
     finalDelimiter = 'and',
     useOxfordComma: oxfordComma = true,
     useSpaces = true,
+    sort = false,
   } = options
 
   if (values.length === 0) {
@@ -130,6 +132,10 @@ export function textJoin(
 
   if (values.length === 1) {
     return values[0]!
+  }
+
+  if (sort) {
+    values = [...values].sort()
   }
 
   delimiter = delimiter.trim()
@@ -142,11 +148,12 @@ export function textJoin(
 
   delimiter = useSpaces ? delimiter + ' ' : delimiter
 
-  if (finalDelimiter === 'and') {
-    finalDelimiter = oxfordComma && values.length > 2 ? ', and ' : ' and '
-  } else {
-    finalDelimiter = useSpaces ? finalDelimiter + ' ' : finalDelimiter
-  }
+  //if (finalDelimiter === 'and') {
+  finalDelimiter =
+    oxfordComma && values.length > 2 ? `, ${finalDelimiter} ` : ' and '
+  //} else {
+  //   finalDelimiter = useSpaces ? finalDelimiter + ' ' : finalDelimiter
+  //}
 
   return (
     values.slice(0, values.length - 1).join(delimiter) +

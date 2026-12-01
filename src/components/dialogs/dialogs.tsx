@@ -1,4 +1,4 @@
-import { TEXT_CANCEL } from '@/consts'
+import { TEXT_CANCEL, TEXT_OK } from '@/consts'
 import type { ISaveAsFileType, ISaveAsResponse } from '@/dialogs/save-as-dialog'
 import { SaveImageDialog } from '@/dialogs/save-image-dialog'
 import { newUuid } from '@/lib/id'
@@ -53,6 +53,12 @@ type DialogTypeMap = {
     title?: string
     content?: ReactNode
     component?: ComponentType<{}>
+    type?: ModalType
+    callback?: (response: string) => void
+  }
+  success: {
+    title?: string
+    content?: ReactNode
     type?: ModalType
     callback?: (response: string) => void
   }
@@ -322,6 +328,28 @@ function dialogRenderer(dialog: BuiltInDialog, close: ApplyToDialog) {
         </BasicAlertDialog>
       )
     }
+    case 'success': {
+      const {
+        title,
+        content,
+
+        type = 'success',
+        callback,
+      } = dialog.payload
+
+      return (
+        <BasicAlertDialog
+          title={title}
+          modalType={type}
+          onResponse={(r) => {
+            close(dialog.id)
+            callback?.(r)
+          }}
+        >
+          {content && content}
+        </BasicAlertDialog>
+      )
+    }
     case 'ok-cancel': {
       const { title, content, type, buttons, showClose, callback } =
         dialog.payload
@@ -346,6 +374,7 @@ function dialogRenderer(dialog: BuiltInDialog, close: ApplyToDialog) {
       return (
         <OKCancelDialog
           title={title}
+          buttons={[TEXT_OK]}
           modalType="warning"
           onResponse={(response) => {
             close(dialog.id)
@@ -361,6 +390,7 @@ function dialogRenderer(dialog: BuiltInDialog, close: ApplyToDialog) {
       return (
         <OKCancelDialog
           title={title}
+          buttons={[TEXT_OK]}
           modalType="error"
           onResponse={(response) => {
             close(dialog.id)
