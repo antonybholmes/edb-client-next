@@ -2,9 +2,9 @@
   "name": "edb-client-astro",
   "description": "The EDB Client Astro is a web application built with the Astro framework. It serves as a client interface for the EDB (Example Database) system, providing users with access to various features and functionalities related to data management, visualization, and analysis. The application is designed to be user-friendly and responsive, allowing users to interact with their data efficiently. It includes features such as data browsing, querying, and visualization tools, making it a powerful tool for users who need to work with data stored in the EDB system.",
   "copyright": "Copyright (c) ${START_YEAR:2022} Antony Holmes. All rights reserved.",
-  "version": "26.11.30.4318",
-  "build": 4318,
-  "hash": "f8835dc2f68fa830dd94e8e84d97a28f4ce5ac6234db50636c4efc16ce56019d",
+  "version": "26.12.01.4320",
+  "build": 4320,
+  "hash": "ce39f14894cd564ebc00df449f05356835d86331e1b0b76020cf4dfd1be8a5ab",
   "updated": "Jun 17, 2026",
-  "modified": "2026-11-30T23:52:48.045Z"
+  "modified": "2026-12-01T19:00:46.244Z"
 }

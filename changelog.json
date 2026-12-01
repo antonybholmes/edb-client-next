@@ -3929,5 +3929,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-11-30T21:16:08.696Z"
+  },
+  {
+    "version": "26.12.01",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Job file download works",
+          "date": "2026-12-01T19:00:46.367Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-01T19:00:46.367Z"
   }
 ]

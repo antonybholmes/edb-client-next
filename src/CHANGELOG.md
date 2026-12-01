@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.01 (Dec, 2026)
+
+### Changed
+
+- Job file download works.
+
+
 ## 26.11.30 (Nov, 2026)
 
 ### Changed

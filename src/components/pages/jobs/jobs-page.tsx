@@ -168,7 +168,7 @@ export function JobsPage() {
                             'MMM d, yyyy HH:mm:ss'
                           )}
                         </span>
-                        {job.type === 'output' && (
+                        {file.type === 'output' && (
                           <button
                             onClick={async () => {
                               try {
@@ -183,7 +183,7 @@ export function JobsPage() {
                                 }>(
                                   API_LIST_JOB_FILES_URL +
                                     '/' +
-                                    job.id +
+                                    file.id +
                                     '/download',
                                   {
                                     headers: bearerHeaders(accessToken),
