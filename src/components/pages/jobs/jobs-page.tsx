@@ -1,92 +1,23 @@
 'use client'
 
-import {
-  API_JOB_COUNT_URL,
-  API_LIST_JOB_FILES_URL,
-  API_LIST_JOBS_URL,
-} from '@/components/edb/edb'
 import { format, parseISO } from 'date-fns'
-import { useEffect, useRef, useState } from 'react'
-
-import { useEdbAuth } from '@/components/edb/auth/edb-auth'
-import { httpFetch } from '@/lib/http/http-fetch'
-import { bearerHeaders } from '@/lib/http/urls'
+import { useEffect, useState } from 'react'
 
 import { ClientLayout } from '@/app/client-layout'
 
 import { CenterLayout } from '@/layouts/center-layout'
 
 import { TEXT_DOWNLOAD } from '@/consts'
-import { IRecordStats } from '@/interfaces/database'
 import { capitalCase } from '@/lib/text/capital-case'
-import { useQuery } from '@tanstack/react-query'
-import { IJob, IPreSignedUrl } from './jobs-store'
+import { IJob, useJobs } from './jobs-store'
 
 export function JobsPage() {
-  const btnRef = useRef<HTMLButtonElement>(null)
-
   const [jobMap, setJobMap] = useState<Map<string, IJob[]>>(new Map())
   //const [account, setAccount] = useState<IAccount>({...DEFAULT_ACCOUNT})
   //const { token: csrf, fetchToken } = useCSRF()
   //const { signinMethod } = useEdbSignIn()
-  const { fetchAccessToken } = useEdbAuth()
 
-  function useJobCountQuery() {
-    return useQuery({
-      queryKey: ['job-count'],
-      queryFn: async () => {
-        try {
-          const accessToken = await fetchAccessToken()
-
-          if (!accessToken) {
-            return undefined
-          }
-
-          const res = await httpFetch.getJson<{ data: IRecordStats }>(
-            API_JOB_COUNT_URL,
-            {
-              headers: bearerHeaders(accessToken),
-            }
-          )
-
-          return res.data
-        } catch (e) {
-          console.error('gene search error', e)
-          throw e
-        }
-      },
-    })
-  }
-
-  function useJobsQuery() {
-    return useQuery({
-      queryKey: ['jobs'],
-      queryFn: async () => {
-        try {
-          const accessToken = await fetchAccessToken()
-
-          if (!accessToken) {
-            return []
-          }
-
-          const res = await httpFetch.getJson<{ data: IJob[] }>(
-            API_LIST_JOBS_URL,
-            {
-              headers: bearerHeaders(accessToken),
-            }
-          )
-
-          return res.data
-        } catch (e) {
-          console.error('gene search error', e)
-          throw e
-        }
-      },
-    })
-  }
-
-  const { data: jobCount } = useJobCountQuery()
-  const { data: jobs } = useJobsQuery()
+  const { jobCount, jobs, getJobFileUrl } = useJobs()
 
   useEffect(() => {
     if (!jobs) {
@@ -172,25 +103,7 @@ export function JobsPage() {
                           <button
                             onClick={async () => {
                               try {
-                                const accessToken = await fetchAccessToken()
-
-                                if (!accessToken) {
-                                  return []
-                                }
-
-                                const res = await httpFetch.getJson<{
-                                  data: IPreSignedUrl
-                                }>(
-                                  API_LIST_JOB_FILES_URL +
-                                    '/' +
-                                    file.id +
-                                    '/download',
-                                  {
-                                    headers: bearerHeaders(accessToken),
-                                  }
-                                )
-
-                                const downloadUrl = res.data
+                                const downloadUrl = await getJobFileUrl(file)
 
                                 // force download
                                 const link = document.createElement('a')
