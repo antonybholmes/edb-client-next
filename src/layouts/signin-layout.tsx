@@ -77,7 +77,7 @@ export function SignInRequired({ children }: ISignInLayoutProps) {
 
 export function SignInLayout({
   signInMode = 'auth0', //username-password',
-  signinRequired = true,
+  signInRequired = true,
   showAccountButton = true,
   redirectUrl = '',
   className,
@@ -87,11 +87,11 @@ export function SignInLayout({
 }: ISignInLayoutProps) {
   let elem: ReactNode
 
-  if (signinRequired) {
+  if (signInRequired) {
     elem = (
       <SignInRequired
         signInMode={signInMode}
-        signinRequired={signinRequired}
+        signInRequired={signInRequired}
         showAccountButton={showAccountButton}
         redirectUrl={redirectUrl}
         className={className}

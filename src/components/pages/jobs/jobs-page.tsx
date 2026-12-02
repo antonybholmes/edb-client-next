@@ -14,6 +14,7 @@ import { TEXT_DOWNLOAD } from '@/consts'
 import { capitalCase } from '@/lib/text/capital-case'
 import { File, FolderOpen, RotateCw } from 'lucide-react'
 import { IJob, useJobs } from './jobs-store'
+import { JobsTable } from './jobs-table'
 
 const REFRESH_INTERVAL_MS = 60000 * 5 // 5 minutes
 
@@ -72,7 +73,7 @@ export function JobsPage() {
   // },[accessToken])
 
   return (
-    <CenterLayout title="Jobs">
+    <CenterLayout title="Jobs" signInRequired={false}>
       <VCenterRow>
         <IconButton
           aria-label="Refresh"
@@ -190,6 +191,10 @@ export function JobsPage() {
           </li>
         ))}
       </ul>
+
+      <div className="border relative w-full">
+        <JobsTable />
+      </div>
     </CenterLayout>
   )
 }

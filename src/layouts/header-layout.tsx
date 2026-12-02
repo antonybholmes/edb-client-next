@@ -47,14 +47,14 @@ export interface IHeaderLayoutProps extends IHeaderChildrenProps, ILayoutProps {
   showHeader?: boolean
   signInMode?: SignInMode
   headerClassName?: string
-  signinRequired?: boolean
+  signInRequired?: boolean
   showAccountButton?: boolean
 }
 
 export function HeaderLayout({
   showHeader = true,
   signInMode = 'auth0',
-  signinRequired = true,
+  signInRequired = true,
   showAccountButton = true,
   leftHeaderChildren,
   headerCenterChildren,
@@ -88,7 +88,7 @@ export function HeaderLayout({
               leftHeaderChildren={leftHeaderChildren}
               headerRightChildren={
                 <>
-                  {(signinRequired || showAccountButton) && (
+                  {(signInRequired || showAccountButton) && (
                     <EDBSignIn signInMode={signInMode} />
                   )}
                   <SettingsButton />

@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Added resize jobs table.
 - Added jobs listing.
 - Bug fixes and updates.
 - Job file download works.
