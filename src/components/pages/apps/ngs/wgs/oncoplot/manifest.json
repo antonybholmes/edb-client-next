@@ -3,9 +3,9 @@
   "abbr": "Op",
   "description": "Create oncoplots.",
   "color": "#ff99cc",
-  "version": "26.11.30.1194",
+  "version": "26.12.02.1196",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-11-30T21:16:07.799Z",
-  "hash": "282e3a9ff97b79e3e35eb8e3f1552e1f36f906e830acd7f1ee58e4f540ef1f5e",
-  "build": 1194
+  "modified": "2026-12-02T18:28:56.753Z",
+  "hash": "9260f53b3a3203aff36b9097b4360c1789527cf0f83fda9955e21b41407c93fc",
+  "build": 1196
 }

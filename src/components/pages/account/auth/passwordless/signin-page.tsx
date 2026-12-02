@@ -66,7 +66,7 @@ export function SignInPage() {
   }, [])
 
   return (
-    <CenterLayout signinRequired={false}>
+    <CenterLayout signInRequired={false}>
       <SignIn />
     </CenterLayout>
   )

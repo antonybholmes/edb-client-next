@@ -16,7 +16,7 @@ import { TEXT_OK } from '@/consts'
 import { VCenterRow } from '@/layout/v-center-row'
 import { useSelectionRange } from '@/providers/selection-range-provider'
 
-import { download, downloadJson } from '@/lib/download-utils'
+import { downloadBlob, downloadJson } from '@/lib/download-utils'
 import { range } from '@/lib/math/range'
 import { useRef, useState } from 'react'
 import { GroupDialog } from './group-dialog'
@@ -432,7 +432,7 @@ export function GroupPropsPanel() {
       `${names.join(' ')}`,
     ].join('\n')
 
-    download(text, name)
+    downloadBlob(text, name)
   }
 
   return (

@@ -1,28 +1,45 @@
 'use client'
 
 import { format, parseISO } from 'date-fns'
-import { useEffect, useState } from 'react'
+import { ComponentProps, useEffect, useMemo, useState } from 'react'
 
 import { ClientLayout } from '@/app/client-layout'
 
-import { CenterLayout } from '@/layouts/center-layout'
-
+import { SpinningIcon } from '@/components/icons/spinning-icon'
+import { BaseCol } from '@/components/layout/base-col'
+import { HCenterCol } from '@/components/layout/h-center-col'
 import { VCenterRow } from '@/components/layout/v-center-row'
+import { BaseLink } from '@/components/link/base-link'
+import { SearchBox } from '@/components/search-box'
 import { Button } from '@/components/shadcn/ui/themed/baseui/button'
+import {
+  GroupToggle,
+  ToggleGroup,
+} from '@/components/shadcn/ui/themed/baseui/toggle-group'
 import { IconButton } from '@/components/shadcn/ui/themed/icon-button'
-import { TEXT_DOWNLOAD } from '@/consts'
+import { ShortcutLayout } from '@/layouts/shortcut-layout'
+import { download } from '@/lib/download-utils'
+import { cn } from '@/lib/shadcn-utils'
 import { capitalCase } from '@/lib/text/capital-case'
-import { File, FolderOpen, RotateCw } from 'lucide-react'
-import { IJob, useJobs } from './jobs-store'
-import { JobsTable } from './jobs-table'
+import { Check, Copy, RefreshCw, RotateCw } from 'lucide-react'
+import { IJob, IJobFile, JobStatus, useJobs } from './jobs-store'
 
-const REFRESH_INTERVAL_MS = 60000 * 5 // 5 minutes
+const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
+
+const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
+  submitted: { bg: 'bg-amber-100', text: 'text-amber-500' },
+  dispatched: { bg: 'bg-purple-500', text: 'text-white' },
+  running: { bg: 'bg-amber-100', text: 'text-amber-500' },
+  completed: { bg: 'bg-emerald-100', text: 'text-emerald-600' },
+  error: { bg: 'bg-destructive', text: 'text-white' },
+  canceled: { bg: 'bg-destructive', text: 'text-white' },
+}
 
 export function JobsPage() {
   const [jobMap, setJobMap] = useState<Map<string, IJob[]>>(new Map())
-  //const [account, setAccount] = useState<IAccount>({...DEFAULT_ACCOUNT})
-  //const { token: csrf, fetchToken } = useCSRF()
-  //const { signinMethod } = useEdbSignIn()
+  const [filteredJobs, setFilteredJobs] = useState<IJob[]>([])
+  const [search, setSearch] = useState<string>('')
+  const [statusFilter, setStatusFilter] = useState<string>('all')
 
   const { jobCount, jobs, refetchJobCount, refetchJobs, getJobFileUrl } =
     useJobs()
@@ -50,7 +67,19 @@ export function JobsPage() {
     }
 
     setJobMap(jobMap)
-  }, [jobs])
+
+    setFilteredJobs(
+      jobs.filter(
+        (job) =>
+          (statusFilter === 'all' || job.status === statusFilter) &&
+          (search === '' ||
+            job.id.toLowerCase().includes(search.toLowerCase()) ||
+            job.name.toLowerCase().includes(search.toLowerCase()) ||
+            job.type.toLowerCase().includes(search.toLowerCase()) ||
+            job.status.toLowerCase().includes(search.toLowerCase()))
+      )
+    )
+  }, [jobs, statusFilter, search])
 
   //logger.debug('form', csrfToken)
 
@@ -73,129 +102,312 @@ export function JobsPage() {
   // },[accessToken])
 
   return (
-    <CenterLayout title="Jobs" signInRequired={false}>
-      <VCenterRow>
-        <IconButton
-          aria-label="Refresh"
-          onClick={() => {
-            refetchJobCount()
-            refetchJobs()
-          }}
-        >
-          <RotateCw />
-        </IconButton>
-      </VCenterRow>
-      <p>
-        Total jobs: {jobCount?.count ?? 0}, Page size: {jobCount?.pageSize ?? 0}
-        , Pages: {jobCount?.pages ?? 0}
-      </p>
-      <ul className="flex flex-col gap-y-2 w-9/10">
-        {[...jobMap.entries()].sort().map(([type, jobs]) => (
-          <li key={type}>
-            <VCenterRow className="gap-x-1">
-              <FolderOpen />
-              <h2 className="text-lg font-bold">{capitalCase(type)}</h2>
+    <ShortcutLayout title="Jobs" signInRequired={false}>
+      <HCenterCol className=" gap-4">
+        <BaseCol className="gap-4 w-9/10">
+          <VCenterRow>
+            <IconButton
+              aria-label="Refresh"
+              onClick={() => {
+                refetchJobCount()
+                refetchJobs()
+              }}
+            >
+              <RotateCw />
+            </IconButton>
+          </VCenterRow>
+          <p>
+            Total jobs: {jobCount?.count ?? 0}, Page size:{' '}
+            {jobCount?.pageSize ?? 0}, Pages: {jobCount?.pages ?? 0}
+          </p>
+
+          <VCenterRow className="gap-x-2 justify-end">
+            <SearchBox
+              variant="alt"
+              placeholder="Find jobs..."
+              value={search}
+              onTextChange={setSearch}
+              className="text-xs w-80"
+              clear={() => setSearch('')}
+              w="none"
+            />
+
+            <ToggleGroup
+              value={[statusFilter]}
+              onValueChange={(v) => {
+                if (v) {
+                  setStatusFilter(v[0])
+                }
+              }}
+              size="toolbar"
+              className="font-medium text-xs"
+              //variant="app-theme"
+            >
+              <GroupToggle
+                value="all"
+                className="w-12"
+                aria-label="Probability view"
+              >
+                All
+              </GroupToggle>
+
+              <GroupToggle
+                value="running"
+                className="w-16"
+                aria-label="Running view"
+              >
+                Running
+              </GroupToggle>
+              <GroupToggle
+                value="completed"
+                className="w-18"
+                aria-label="Completed view"
+              >
+                Completed
+              </GroupToggle>
+            </ToggleGroup>
+          </VCenterRow>
+
+          <SummaryCards jobs={jobs ?? []} />
+          <ul className="flex flex-col gap-y-2">
+            {(filteredJobs ?? []).map((job) => (
+              <li key={job.id}>
+                <JobDetailsCard job={job} />
+              </li>
+            ))}
+          </ul>
+        </BaseCol>
+      </HCenterCol>
+    </ShortcutLayout>
+  )
+}
+
+function JobDetailsCard({ job }: { job: IJob }) {
+  const { getJobFileUrl } = useJobs()
+
+  const inputFiles = useMemo(
+    () => job.files.filter((file) => file.role === 'input'),
+    [job.files]
+  )
+
+  const outputFiles = useMemo(
+    () => job.files.filter((file) => file.role === 'output'),
+    [job.files]
+  )
+
+  const zipFiles = useMemo(
+    () => outputFiles.filter((file) => file.filename.endsWith('.zip')),
+    [outputFiles]
+  )
+
+  return (
+    <BaseCol className="rounded-xl bg-background border border-border/70 overflow-hidden">
+      <BaseCol className="p-3 gap-2">
+        <VCenterRow className="gap-2 justify-between">
+          <VCenterRow className="text-xs font-medium bg-muted/70 rounded-full px-3 h-7">
+            {capitalCase(job.type)}
+          </VCenterRow>
+
+          <VCenterRow
+            className={cn(
+              'px-2 h-7 rounded-full text-xs gap-1',
+              STATUS_COLOR[job.status].text,
+              STATUS_COLOR[job.status].bg
+            )}
+          >
+            {job.status === 'running' && (
+              <SpinningIcon>
+                <RefreshCw
+                  size={14}
+                  strokeWidth={2}
+                  className="text-amber-500"
+                />
+              </SpinningIcon>
+            )}
+
+            {job.status === 'completed' && (
+              <span className="aspect-square rounded-full bg-emerald-500 text-white p-0.5 ">
+                <Check size={12} strokeWidth={3} />
+              </span>
+            )}
+            {capitalCase(job.status)}
+          </VCenterRow>
+        </VCenterRow>
+        <div className="grid grid-cols-3 gap-2">
+          <BaseCol>
+            <VCenterRow className="gap-2">
+              <span className="font-medium">{job.id}</span>
+              <button onClick={() => navigator.clipboard.writeText(job.id)}>
+                <Copy className="text-foreground/50" size={16} />
+              </button>
             </VCenterRow>
-            <ul className="flex flex-col gap-y-2 ml-6">
-              {jobs.map((job) => (
-                <li
-                  key={job.id}
-                  className="flex flex-col border-b border-border pb-2"
-                >
-                  <VCenterRow className="gap-x-1">
-                    <FolderOpen />
-                    <span className="grow">
-                      {job.name ? job.name + ' (' + job.id + ')' : job.id}
-                    </span>
-                    <span>
-                      {capitalCase(job.status)}{' '}
-                      {format(parseISO(job.updatedAt), 'MMM d, yyyy HH:mm:ss')}
-                    </span>
-                  </VCenterRow>
-
-                  <VCenterRow className="gap-x-1 ml-6">
-                    <FolderOpen /> Files
-                  </VCenterRow>
-                  <VCenterRow className="gap-x-1 ml-12">
-                    <FolderOpen /> Inputs
-                  </VCenterRow>
-
-                  <ul className="flex flex-col gap-y-1 ml-18">
-                    {job.files
-                      ?.filter((file) => file.role === 'input')
-                      .map((file) => (
-                        <li key={file.id} className="flex flex-col">
-                          <VCenterRow className="gap-x-1">
-                            <File />
-                            <span className="grow">{file.filename}</span>
-                            <span>
-                              {format(
-                                parseISO(file.createdAt),
-                                'MMM d, yyyy HH:mm:ss'
-                              )}
-                            </span>
-                          </VCenterRow>
-                        </li>
-                      ))}
-                  </ul>
-
-                  <VCenterRow className="gap-x-1 ml-12">
-                    <FolderOpen /> Outputs
-                  </VCenterRow>
-                  {/* <span>Files: {job.files?.length ?? 0}</span> */}
-                  <ul className="flex flex-col gap-y-1 ml-18">
-                    {job.files
-                      ?.filter((file) => file.role === 'output')
-                      .map((file) => (
-                        <li key={file.id} className="flex flex-col">
-                          <VCenterRow className="gap-x-1">
-                            <File />
-                            <VCenterRow className="gap-x-1 grow">
-                              <span>{file.filename}</span>
-                              <Button
-                                variant="secondary"
-                                onClick={async () => {
-                                  try {
-                                    const downloadUrl =
-                                      await getJobFileUrl(file)
-
-                                    // force download
-                                    const link = document.createElement('a')
-                                    link.href = downloadUrl.url
-                                    link.download = file.filename
-                                    document.body.appendChild(link)
-                                    link.click()
-                                    document.body.removeChild(link)
-                                  } catch (e) {
-                                    console.error('gene search error', e)
-                                    throw e
-                                  }
-                                }}
-                              >
-                                {TEXT_DOWNLOAD}
-                              </Button>
-                            </VCenterRow>
-                            <span>
-                              {format(
-                                parseISO(file.createdAt),
-                                'MMM d, yyyy HH:mm:ss'
-                              )}
-                            </span>
-                          </VCenterRow>
-                        </li>
-                      ))}
-                  </ul>
-                </li>
+            <span className="text-sm">{job.name}</span>
+            <span className="text-sm text-foreground/50 tracking-tight">
+              {format(parseISO(job.createdAt), 'MMM d, yyyy HH:mm a')}
+            </span>
+          </BaseCol>
+          <BaseCol>
+            <span className="uppercase text-xs font-semibold text-foreground/50">
+              Inputs{inputFiles.length > 0 ? ` (${inputFiles.length})` : ''}
+            </span>
+            <span className="text-sm">
+              {inputFiles.map((file) => file.filename).join(', ')}
+            </span>
+          </BaseCol>
+          <BaseCol>
+            <span className="uppercase text-xs font-semibold text-foreground/50">
+              Outputs{outputFiles.length > 0 ? ` (${outputFiles.length})` : ''}
+            </span>
+            <span className="text-sm">
+              {outputFiles.map((file) => (
+                <PreFetchedLink key={file.filename} file={file} />
               ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
+            </span>
+          </BaseCol>
+        </div>
+      </BaseCol>
+      {job.status === 'completed' && (
+        <VCenterRow className="bg-foreground/5 p-2 justify-end text-xs">
+          {zipFiles.length > 0 && (
+            <Button
+              className="font-medium"
+              variant="secondary"
+              onClick={async () => {
+                const file = zipFiles[0]
+                try {
+                  const downloadUrl = await getJobFileUrl(file)
 
-      <div className="border relative w-full">
-        <JobsTable />
-      </div>
-    </CenterLayout>
+                  download(downloadUrl.url, file.filename)
+                } catch (e) {
+                  console.error('gene search error', e)
+                  throw e
+                }
+              }}
+            >
+              Download Output (.zip)
+            </Button>
+          )}
+        </VCenterRow>
+      )}
+    </BaseCol>
+  )
+}
+
+function PreFetchedLink({ file }: { file: IJobFile }) {
+  const { getJobFileUrl } = useJobs()
+
+  const [href, setHref] = useState<string | null>(null)
+
+  useEffect(() => {
+    async function getLink() {
+      try {
+        const downloadUrl = await getJobFileUrl(file)
+        setHref(downloadUrl.url)
+      } catch (e) {
+        console.error('error fetching file URL', e)
+      }
+    }
+    getLink()
+  }, [file])
+
+  if (!href) {
+    return <span>{file.filename} </span>
+  }
+
+  return (
+    <BaseLink
+      href={href}
+
+      rel="noopener noreferrer"
+      data-underline="hover"
+    >
+      {file.filename}
+    </BaseLink>
+  )
+}
+
+function SummaryCards({ jobs }: { jobs: IJob[] }) {
+  return (
+    <div className="grid grid-cols-3 gap-4 w-full">
+      <RunningCard jobs={jobs} />
+      <CompletedTodayCard jobs={jobs} />
+      <FilesProcessedCard jobs={jobs} />
+    </div>
+  )
+}
+
+function RunningCard({ jobs }: { jobs: IJob[] }) {
+  const runningJobs = useMemo(
+    () => jobs.filter((job) => job.status === 'running'),
+    [jobs]
+  )
+  return (
+    <JobCard>
+      <h3 className="text-sm tracking-tight">Active Running</h3>
+      <span className="text-2xl font-semibold">{runningJobs.length}</span>
+    </JobCard>
+  )
+}
+
+function FilesProcessedCard({ jobs }: { jobs: IJob[] }) {
+  const filesProcessed = useMemo(
+    () =>
+      jobs.reduce((acc, job) => {
+        if (job.status === 'completed') {
+          acc += job.files.length
+        }
+        return acc
+      }, 0),
+    [jobs]
+  )
+  return (
+    <JobCard>
+      <h3 className="text-sm tracking-tight">Files Processed</h3>
+      <span className="text-2xl font-semibold">{filesProcessed}</span>
+    </JobCard>
+  )
+}
+
+function CompletedTodayCard({ jobs }: { jobs: IJob[] }) {
+  const completedTodayJobs = useMemo(
+    () =>
+      jobs.filter((job) => {
+        const today = new Date()
+        const createdAt = new Date(job.createdAt)
+        return (
+          job.status === 'completed' &&
+          createdAt.getFullYear() === today.getFullYear() &&
+          createdAt.getMonth() === today.getMonth() &&
+          createdAt.getDate() === today.getDate()
+        )
+      }),
+    [jobs]
+  )
+  return (
+    <JobCard>
+      <h3 className="text-sm tracking-tight">Completed Today</h3>
+      <span className="text-2xl font-semibold">
+        {completedTodayJobs.length}
+      </span>
+    </JobCard>
+  )
+}
+
+export function JobCard({
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof BaseCol>) {
+  return (
+    <BaseCol
+      {...props}
+      className={cn(
+        'p-3 border border-border/70 rounded-xl bg-background',
+        className
+      )}
+    >
+      {children}
+    </BaseCol>
   )
 }
 

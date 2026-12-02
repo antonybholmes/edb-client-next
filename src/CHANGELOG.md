@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.02 (Dec, 2026)
+
+### Changed
+
+- Elegant jobs dashboard.
+
+
 ## 26.12.01 (Dec, 2026)
 
 ### Changed

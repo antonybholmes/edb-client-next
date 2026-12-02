@@ -1,9 +1,9 @@
 {
   "name": "Get DNA",
   "description": "Get DNA for genomic locations.",
-  "version": "26.11.28.714",
+  "version": "26.12.02.716",
   "copyright": "(C) ${START_YEAR:2022} Antony Holmes",
-  "modified": "2026-11-29T04:17:38.617Z",
-  "hash": "3fb5ff940f8ba03c221c1a2125c2d4cba9fd65a201be47bc2f589c08a434f499",
-  "build": 714
+  "modified": "2026-12-02T18:28:56.748Z",
+  "hash": "a9461fa79e97e81b603bbf9262351ca2f49f277ad6cc1b63ec2369daa0d07611",
+  "build": 716
 }

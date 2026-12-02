@@ -8,9 +8,9 @@
     "#FC8961",
     "#FCFDBF"
   ],
-  "version": "26.11.26.58",
+  "version": "26.12.02.60",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-11-26T17:19:29.170Z",
-  "hash": "69de942f590bc09ba0e4aa422778d08d3f89d9335bd1b213438416403910df24",
-  "build": 58
+  "modified": "2026-12-02T18:28:56.754Z",
+  "hash": "04ef5427b19a5e62418d70641c99d8afe27311b574ce522941d73e8ce0922ebb",
+  "build": 60
 }

@@ -1,10 +1,10 @@
 'use client'
 
+import { ClientLayout } from '@/app/client-layout'
 import { useEdbSession } from '@/components/edb/auth/session'
 import { ThemeIndexLink } from '@/components/link/theme-index-link'
 import { config } from '@/config'
 import { CenterLayout } from '@/layouts/center-layout'
-import { ClientLayout } from '@/app/client-layout'
 import { AuthModal } from './auth-modal'
 
 function SignedOutPage() {
@@ -18,7 +18,7 @@ function SignedOutPage() {
   // }, [state])
 
   return (
-    <CenterLayout signinRequired={false} innerCls="gap-y-8">
+    <CenterLayout signInRequired={false} innerCls="gap-y-8">
       <AuthModal title={`You are signed out of ${config.name}`}>
         <p>It's a good idea to close all browser windows.</p>
 

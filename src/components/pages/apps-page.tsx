@@ -53,7 +53,7 @@ export function AppsPage({ title = 'Index' }: { title?: string }) {
   const [tab] = useState('grid')
 
   return (
-    <CenterLayout signinRequired={false} title={title}>
+    <CenterLayout signInRequired={false} title={title}>
       <GridView view={tab} />
     </CenterLayout>
   )

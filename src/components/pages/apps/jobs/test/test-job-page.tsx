@@ -134,7 +134,7 @@ export function TestJobPage() {
 
       <MatcalcDialogsRoot />
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

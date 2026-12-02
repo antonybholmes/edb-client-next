@@ -7,7 +7,7 @@ import { range } from '@/lib/math/range'
 import { populationStd } from '@/lib/math/stats'
 import { BaseDataFrame } from '../base-dataframe'
 
-import { download } from '@/lib/download-utils'
+import { downloadBlob } from '@/lib/download-utils'
 import type { IClusterGroup } from '../../cluster-group'
 import { cellNum, cellStr } from '../cell'
 
@@ -601,7 +601,7 @@ export function downloadDataFrame(
     return
   }
 
-  download(f, file)
+  downloadBlob(f, file)
 }
 
 /**

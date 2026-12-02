@@ -235,7 +235,7 @@ export function HubsPage() {
   const institutions = [...searchTechnologyMap.keys()].sort()
 
   return (
-    <ShortcutLayout signinRequired={false}>
+    <ShortcutLayout signInRequired={false}>
       <HeaderPortal>
         <>
           <AppHeaderIcon />

@@ -2,9 +2,9 @@
   "name": "Annotate",
   "description": "Annotate genomic coordinates.",
   "color": "#FA8072",
-  "version": "26.11.26.886",
+  "version": "26.12.02.888",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-11-26T17:19:29.149Z",
-  "hash": "1adf8289a59985e42ac3ffa1250b92ad9e3d1caeb630a090b5ed139a6624e065",
-  "build": 886
+  "modified": "2026-12-02T18:28:56.748Z",
+  "hash": "fd05c54362cacaa1e644ae0e2b674f73d8ce93e50dc5e215eb60e555cae1ceb4",
+  "build": 888
 }

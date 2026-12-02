@@ -1,4 +1,4 @@
-import { download } from '@/lib/download-utils'
+import { downloadBlob } from '@/lib/download-utils'
 import { dnaToJson } from '@/lib/genomic/dna'
 import { useDNA } from './dna-store'
 
@@ -12,10 +12,10 @@ export function useSave() {
 
     switch (format) {
       case 'json':
-        download(dnaToJson(settings.outputSeqs), 'dna.json')
+        downloadBlob(dnaToJson(settings.outputSeqs), 'dna.json')
         break
       default:
-        download(
+        downloadBlob(
           settings.outputSeqs
             .map((seq) => `>${seq.location.toString()}\n${seq.seq}`)
             .join('\n'),

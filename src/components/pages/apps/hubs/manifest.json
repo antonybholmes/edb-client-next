@@ -2,9 +2,9 @@
   "name": "Hubs",
   "description": "Load UCSC Genome Browser hubs.",
   "color": "#0000ff",
-  "version": "26.11.29.522",
+  "version": "26.12.02.524",
   "copyright": "(C) ${START_YEAR:2025} Antony Holmes",
-  "modified": "2026-11-29T17:35:41.819Z",
-  "hash": "a08117cc9d40622ce72fb4acd48c4e6f5e73b19dbb202c85a1f9d3918169620c",
-  "build": 522
+  "modified": "2026-12-02T18:28:56.749Z",
+  "hash": "f4ba9797b3b8cd5cc5920dd131084f472972a7abb70a6c160c470bc51ee2ec63",
+  "build": 524
 }

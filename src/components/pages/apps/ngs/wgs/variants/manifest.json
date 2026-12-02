@@ -2,9 +2,9 @@
   "name": "Variants",
   "description": "WGS variant data explorer.",
   "color": "#FA8072",
-  "version": "26.11.28.1072",
+  "version": "26.12.02.1074",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-11-29T04:17:38.638Z",
-  "hash": "58b3b414eefe64fd01a6ed21722421605f496a1dbecea8d8ccd00b7eaae6ffd2",
-  "build": 1072
+  "modified": "2026-12-02T18:28:56.753Z",
+  "hash": "87e482349545081c8afc2fa392ddc734bdb984a507168a1db644d5891cf8f71c",
+  "build": 1074
 }

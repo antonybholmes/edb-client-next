@@ -3,31 +3,31 @@
     "name": "Annotate",
     "description": "Annotate genomic coordinates.",
     "color": "#FA8072",
-    "version": "26.11.26.886",
+    "version": "26.12.02.888",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-26T17:19:29.149Z",
-    "hash": "1adf8289a59985e42ac3ffa1250b92ad9e3d1caeb630a090b5ed139a6624e065",
-    "build": 886
+    "modified": "2026-12-02T18:28:56.748Z",
+    "hash": "fd05c54362cacaa1e644ae0e2b674f73d8ce93e50dc5e215eb60e555cae1ceb4",
+    "build": 888
   },
   {
     "name": "Bio Draw",
     "description": "Biological diagrams",
-    "version": "26.10.28.572",
+    "version": "26.12.02.574",
     "copyright": "© 2025-2026 Antony Holmes",
-    "modified": "2026-10-29T01:14:54.122Z",
-    "hash": "d71ee21ac8ae7aabc75ea635656fe64ce93cca44edae873210c0d4b7a3b17cf6",
-    "build": 572,
+    "modified": "2026-12-02T18:28:56.745Z",
+    "hash": "ec60e29085809265c83a03e32121ecfe96abaeeebdcf88bc2d639941a88ffdad",
+    "build": 574,
     "color": "#000000"
   },
   {
     "name": "Convert",
     "description": "Convert gene symbols.",
     "color": "#20B2AA",
-    "version": "26.11.28.828",
+    "version": "26.12.02.830",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.604Z",
-    "hash": "6106ed27b64c9ac5e2481d72fc0c6851fcb9727205a15fab6c842b4da6034d1d",
-    "build": 828
+    "modified": "2026-12-02T18:28:56.746Z",
+    "hash": "53054786a2f2eaccf70eef6d9c6cdf834a73db7f769f40a7a33e65fee373c6ac",
+    "build": 830
   },
   {
     "name": "Crispr",
@@ -38,72 +38,72 @@
       "#FC8961",
       "#FCFDBF"
     ],
-    "version": "26.12.01.10",
+    "version": "26.12.02.12",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-01T23:35:55.019Z",
-    "hash": "3b93322f7160ab8375d15db3a194f15f66b81a47967435064280055592fd2a45",
-    "build": 10
+    "modified": "2026-12-02T18:28:56.749Z",
+    "hash": "542cccc93bad7229c18eaab4a5873db0c132f4e728d13461bcfbd252b8dec7d4",
+    "build": 12
   },
   {
     "name": "DNA",
     "abbr": "Dna",
     "description": "Get DNA sequences",
     "color": "#FF4500",
-    "version": "26.11.28.838",
+    "version": "26.12.02.840",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.616Z",
-    "hash": "085a3b236bbad8c09385c9eda5bc28cf748ad61cbd0c681c40dc672a0d78af25",
-    "build": 838
+    "modified": "2026-12-02T18:28:56.748Z",
+    "hash": "b2bd3fc301532c93b5724e06c08339ac78f839ba037b857057f9ec1b8665278f",
+    "build": 840
   },
   {
     "name": "Ext GSEA",
     "description": "Extended GSEA.",
     "abbr": "ExG",
     "color": "#006666",
-    "version": "26.11.26.1088",
+    "version": "26.12.02.1090",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-11-26T17:19:29.140Z",
-    "hash": "fd0291c00e979fc3b264f6ead2a1f44c081c99ab4c61da200b1e67449789cc86",
-    "build": 1088
+    "modified": "2026-12-02T18:28:56.746Z",
+    "hash": "0dd50c450e41322e14324dd50b3518e107e5a9421e759180668018d263b8aca6",
+    "build": 1090
   },
   {
     "name": "Get DNA",
     "description": "Get DNA for genomic locations.",
-    "version": "26.11.28.714",
+    "version": "26.12.02.716",
     "copyright": "© 2022-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.617Z",
-    "hash": "3fb5ff940f8ba03c221c1a2125c2d4cba9fd65a201be47bc2f589c08a434f499",
-    "build": 714
+    "modified": "2026-12-02T18:28:56.748Z",
+    "hash": "a9461fa79e97e81b603bbf9262351ca2f49f277ad6cc1b63ec2369daa0d07611",
+    "build": 716
   },
   {
     "name": "GSEA Bubble",
     "description": "GSEA bubble plots.",
     "color": "#4169E1",
-    "version": "26.11.26.118",
+    "version": "26.12.02.120",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-11-26T17:19:29.137Z",
-    "hash": "69850b2d9a7b8bd2c8147c943dc4b09e2a013bde9d490ba299ff01a5704e19da",
-    "build": 118
+    "modified": "2026-12-02T18:28:56.746Z",
+    "hash": "c24d8e3b56a49ab09f43a10eeadeeaba4de84698bec1d0675e99c7b6f59b6b1f",
+    "build": 120
   },
   {
     "name": "GSEA Plot",
     "description": "Beautiful GSEA plots.",
     "color": "#ffb366",
-    "version": "26.11.28.1100",
+    "version": "26.12.02.1102",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.610Z",
-    "hash": "b5f7129c2751d2cf84d0c3a99c246927baf55fc10577db7cc5958a7ab3f7704d",
-    "build": 1100
+    "modified": "2026-12-02T18:28:56.747Z",
+    "hash": "0aebd2a36397ed74111b6152399981d7e16c51189f34fdf3f6cf21005d3875aa",
+    "build": 1102
   },
   {
     "name": "GSEA Web",
     "description": "GSEA in a web app.",
     "color": "#4169E1",
-    "version": "26.11.28.156",
+    "version": "26.12.02.158",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.612Z",
-    "hash": "c1f43223633cfef75a8a2a1ea846b820dd9b0a846d0d0e4d00d10b5d057ebb3f",
-    "build": 156
+    "modified": "2026-12-02T18:28:56.747Z",
+    "hash": "306c713d44762653866018de785b3450bfab16637d82b04bf23a2405f1efa47a",
+    "build": 158
   },
   {
     "name": "Heatmap",
@@ -113,11 +113,11 @@
       "#0000ff",
       "#ff5050"
     ],
-    "version": "26.11.26.40",
+    "version": "26.12.02.42",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-11-26T17:19:29.155Z",
-    "hash": "3aaf9226ef15aef1a0322f6b524667576eea5e7602121ba7b547f21690290dd3",
-    "build": 40
+    "modified": "2026-12-02T18:28:56.748Z",
+    "hash": "23f19b0b69d647cb71c9508556cec73c74604c96a81d9e2b20bdb9bbba43a25f",
+    "build": 42
   },
   {
     "name": "History Viewer",
@@ -132,145 +132,145 @@
     "name": "Hubs",
     "description": "Load UCSC Genome Browser hubs.",
     "color": "#0000ff",
-    "version": "26.11.29.522",
+    "version": "26.12.02.524",
     "copyright": "© 2025-2026 Antony Holmes",
-    "modified": "2026-11-29T17:35:41.819Z",
-    "hash": "a08117cc9d40622ce72fb4acd48c4e6f5e73b19dbb202c85a1f9d3918169620c",
-    "build": 522
+    "modified": "2026-12-02T18:28:56.749Z",
+    "hash": "f4ba9797b3b8cd5cc5920dd131084f472972a7abb70a6c160c470bc51ee2ec63",
+    "build": 524
   },
   {
     "name": "Info",
     "description": "Information about Experiments web client.",
-    "version": "26.11.01.108",
+    "version": "26.12.02.110",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-11-01T23:23:43.004Z",
-    "hash": "4ba7f650011f8968aecafc7fe75b958501eca45598e2ed6d041a73e47601ddc6",
-    "build": 108
+    "modified": "2026-12-02T18:28:56.749Z",
+    "hash": "6e61e3ff5e36dfeecf78f07ac9cb213320da8c9b7ddbba44ece626e563adb232",
+    "build": 110
   },
   {
     "name": "Lollipop",
     "abbr": "Lp",
     "description": "Create lollipop plots.",
     "color": "#DA70D6",
-    "version": "26.11.30.1180",
+    "version": "26.12.02.1182",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-30T21:16:07.799Z",
-    "hash": "595a00d8e45aeba6c54070784ade6b6a5571e41a6a4cc27fc59f539284279703",
-    "build": 1180
+    "modified": "2026-12-02T18:28:56.753Z",
+    "hash": "f6d1f4622248ef0fedf249d9c72bbcb3b04c9dc1121ace71a8c69d07cbfc845e",
+    "build": 1182
   },
   {
     "name": "Matcalc",
     "abbr": "Mc",
     "description": "Scientific graphing and statistics.",
     "color": "#40bf80",
-    "version": "26.11.30.2240",
+    "version": "26.12.02.2242",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-11-30T21:16:07.796Z",
-    "hash": "6bc994b57d52384dee8120726f7dca06124102d8530f275173dd479d308f0aec",
-    "build": 2240
+    "modified": "2026-12-02T18:28:56.750Z",
+    "hash": "03af93cc758250d0b03770c485f0176a7cdab618fbe845aabcf8ea642b003713",
+    "build": 2242
   },
   {
     "name": "Motifs",
     "description": "View motif logo plots.",
     "color": "#009933",
-    "version": "26.11.26.1044",
+    "version": "26.12.02.1046",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-26T17:19:29.147Z",
-    "hash": "40886991fd6349ceedc370064814f55536172e40452526e2c5b66cb2f9b7ec3c",
-    "build": 1044
+    "modified": "2026-12-02T18:28:56.747Z",
+    "hash": "f02fe8f3d93939fcdbfb86aca17d2912c1256f40b317059ddb06ca817f48b228",
+    "build": 1046
   },
   {
     "name": "Network",
     "abbr": "Nw",
     "description": "Beautiful network graphs.",
     "color": "#4169E1",
-    "version": "26.11.26.196",
+    "version": "26.12.02.198",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-11-26T17:19:29.163Z",
-    "hash": "74d1f66b63370c029e205f5f70151e126648555e90353598f79d6650b8d12513",
-    "build": 196
+    "modified": "2026-12-02T18:28:56.751Z",
+    "hash": "301907e664cb7025f83174c6c7f6a6df5bc839f20cca2ed3928b6c8037906a49",
+    "build": 198
   },
   {
     "name": "Oncoplot",
     "abbr": "Op",
     "description": "Create oncoplots.",
     "color": "#ff99cc",
-    "version": "26.11.30.1194",
+    "version": "26.12.02.1196",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-30T21:16:07.799Z",
-    "hash": "282e3a9ff97b79e3e35eb8e3f1552e1f36f906e830acd7f1ee58e4f540ef1f5e",
-    "build": 1194
+    "modified": "2026-12-02T18:28:56.753Z",
+    "hash": "9260f53b3a3203aff36b9097b4360c1789527cf0f83fda9955e21b41407c93fc",
+    "build": 1196
   },
   {
     "name": "Overlap",
     "description": "Overlap sets of genomic coordinates.",
     "color": "#008080",
-    "version": "26.11.28.572",
+    "version": "26.12.02.574",
     "copyright": "© 2025-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.618Z",
-    "hash": "06fe1fc0749f7f8debc18cdf34b1095d1a03bead6dc35bd40c077a1027932786",
-    "build": 572
+    "modified": "2026-12-02T18:28:56.748Z",
+    "hash": "31594802b8f5e9bc66bd764b10336c9eff48f99d60c37ee1ddc87dbcbc8963c8",
+    "build": 574
   },
   {
     "name": "Pathway",
     "description": "Pathway enrichment",
     "color": "#6495ED",
-    "version": "26.11.30.932",
+    "version": "26.12.02.934",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-30T21:16:07.794Z",
-    "hash": "8eb36b2d714ac2f4c6bfdf5dda3afb71f0a53f3104ae24b46a40404fd95341b0",
-    "build": 932
+    "modified": "2026-12-02T18:28:56.747Z",
+    "hash": "0d2a6e0aa626c7191e70a49d440e9c9a6b34b53fd73d7e6d842807a9419cf4ef",
+    "build": 934
   },
   {
     "name": "Rev Comp",
     "description": "Reverse Complement DNA.",
     "color": "#808080",
-    "version": "26.11.28.636",
+    "version": "26.12.02.638",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.619Z",
-    "hash": "0615e83716a4e9a7232a07864d6ec675e81e3185158f70cd6fc93a789733d77b",
-    "build": 636
+    "modified": "2026-12-02T18:28:56.748Z",
+    "hash": "6f2cd857929c34d085fb8033d818ad466dc14a70897ce632f59b768a892a0f68",
+    "build": 638
   },
   {
     "name": "Sankey",
     "abbr": "Sk",
     "description": "Create Sankey plots.",
     "color": "#ff9900",
-    "version": "26.11.25.112",
+    "version": "26.12.02.114",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-25T19:38:36.479Z",
-    "hash": "b4a8df6e6f954d9e667661e297bb9d4bfaa8e29eae41f57b26906444dd71f961",
-    "build": 112
+    "modified": "2026-12-02T18:28:56.754Z",
+    "hash": "1f02398cb1abdfb273f63bbac7be6be42491004b9a7e2d11dea2cb19ea18dde1",
+    "build": 114
   },
   {
     "name": "Seq Browser",
     "description": "Plot Next Generation Sequencing Data.",
     "color": "#FF0000",
-    "version": "26.11.29.1218",
+    "version": "26.12.02.1220",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-29T05:02:13.579Z",
-    "hash": "462de0102181c1e4951bcff4cfcebbd99b8b01bca09fa1decabb1ef1fb9c96d7",
-    "build": 1218
+    "modified": "2026-12-02T18:28:56.752Z",
+    "hash": "d730b9cebacd23e58291dd3e16b30197701b440b75374c8f5c1c07938cafd1a1",
+    "build": 1220
   },
   {
     "name": "Single Cell",
     "description": "Explore Single Cell data.",
     "color": "#9966ff",
-    "version": "26.11.26.916",
+    "version": "26.12.02.918",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-26T17:19:29.166Z",
-    "hash": "43b4e6b700f325245824128e38310e911be897122aeaddd80b8c520bbbb12afe",
-    "build": 916
+    "modified": "2026-12-02T18:28:56.752Z",
+    "hash": "58be0f39e700071393ad58e7095d1fdaec6c714a17ea93781aaa7ba12595be6d",
+    "build": 918
   },
   {
     "name": "Table",
     "description": "A basic viewer for tabular data.",
-    "version": "26.10.28.496",
+    "version": "26.12.02.498",
     "color": "#000000",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-10-29T01:14:54.149Z",
-    "hash": "36558d5bd60c8199d6cba77d7402f86f294f75e025a62bb52f2bace62869e6b5",
-    "build": 496
+    "modified": "2026-12-02T18:28:56.754Z",
+    "hash": "c04b4c13b1be09ce43391729e8575e31b0b34bfe0343e144f96ac09bca03976e",
+    "build": 498
   },
   {
     "name": "Test Job",
@@ -279,21 +279,21 @@
       "#000000",
       "#FFFFFF"
     ],
-    "version": "26.12.01.4",
+    "version": "26.12.02.6",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-01T23:35:55.020Z",
-    "hash": "3f052e54f0e7950d7c5203e537dcfb252f5b797bb06fcfda633d11473c75505d",
-    "build": 4
+    "modified": "2026-12-02T18:28:56.749Z",
+    "hash": "810c4663ea6ad6263ffcfdbd4c6af97079efc8ae12cbacbd17076b4db732aeee",
+    "build": 6
   },
   {
     "name": "Text",
     "description": "A basic text editor.",
-    "version": "26.11.28.24",
+    "version": "26.12.02.26",
     "color": "#000000",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.639Z",
-    "hash": "c397f27cff74ff055cf29f7c77223ba18a6530078bb85eabcfa20b8967cc8b4b",
-    "build": 24
+    "modified": "2026-12-02T18:28:56.754Z",
+    "hash": "3216b817eafee9a22eb983afa9b521e25de64ab06e8d29aca2e7fe579d07317d",
+    "build": 26
   },
   {
     "name": "Users",
@@ -309,21 +309,21 @@
     "name": "Variants",
     "description": "WGS variant data explorer.",
     "color": "#FA8072",
-    "version": "26.11.28.1072",
+    "version": "26.12.02.1074",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.638Z",
-    "hash": "58b3b414eefe64fd01a6ed21722421605f496a1dbecea8d8ccd00b7eaae6ffd2",
-    "build": 1072
+    "modified": "2026-12-02T18:28:56.753Z",
+    "hash": "87e482349545081c8afc2fa392ddc734bdb984a507168a1db644d5891cf8f71c",
+    "build": 1074
   },
   {
     "name": "Venn",
     "description": "Venn diagrams and overlap heatmaps.",
     "color": "#00008B",
-    "version": "26.11.28.1016",
+    "version": "26.12.02.1018",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-11-29T04:17:38.639Z",
-    "hash": "a7f9e488d02e5a76579159415cd32745598007a1f6d50128c96688b0ecc25288",
-    "build": 1016
+    "modified": "2026-12-02T18:28:56.754Z",
+    "hash": "41452472f1bdb9be8736440b75a51d9a6b515b21255dec5d1149e3460a174725",
+    "build": 1018
   },
   {
     "name": "Volcano",
@@ -335,10 +335,10 @@
       "#FC8961",
       "#FCFDBF"
     ],
-    "version": "26.11.26.58",
+    "version": "26.12.02.60",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-11-26T17:19:29.170Z",
-    "hash": "69de942f590bc09ba0e4aa422778d08d3f89d9335bd1b213438416403910df24",
-    "build": 58
+    "modified": "2026-12-02T18:28:56.754Z",
+    "hash": "04ef5427b19a5e62418d70641c99d8afe27311b574ce522941d73e8ce0922ebb",
+    "build": 60
   }
 ]

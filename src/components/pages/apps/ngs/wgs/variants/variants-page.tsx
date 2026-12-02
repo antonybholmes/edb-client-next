@@ -382,7 +382,7 @@ export function VariantsPage() {
         <AssemblySelect />
       </HeaderPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

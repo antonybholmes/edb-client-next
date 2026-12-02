@@ -178,7 +178,7 @@ export function SignInPage() {
   return (
     <CenterLayout
       title={TEXT_SIGN_IN}
-      signinRequired={false}
+      signInRequired={false}
       //
       innerCls="gap-y-8"
     >

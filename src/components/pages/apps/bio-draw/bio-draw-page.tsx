@@ -359,7 +359,7 @@ export function BioDrawPage() {
         </>
       </HeaderPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         {/* <TabProvider
           value={selectedTab}
           //onTabChange={selectedTab => setSelectedTab(selectedTab.tab.name)}

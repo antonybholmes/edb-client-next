@@ -3,9 +3,9 @@
   "abbr": "Sk",
   "description": "Create Sankey plots.",
   "color": "#ff9900",
-  "version": "26.11.25.112",
+  "version": "26.12.02.114",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-11-25T19:38:36.479Z",
-  "hash": "b4a8df6e6f954d9e667661e297bb9d4bfaa8e29eae41f57b26906444dd71f961",
-  "build": 112
+  "modified": "2026-12-02T18:28:56.754Z",
+  "hash": "1f02398cb1abdfb273f63bbac7be6be42491004b9a7e2d11dea2cb19ea18dde1",
+  "build": 114
 }

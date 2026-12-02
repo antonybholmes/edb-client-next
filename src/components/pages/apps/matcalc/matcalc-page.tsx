@@ -571,7 +571,7 @@ export function MatcalcPage() {
         </DropdownMenu>
       </HeaderSlotPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={settings.view.menus.file.show}

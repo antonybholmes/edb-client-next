@@ -1,3 +1,4 @@
+import { ClientLayout } from '@/app/client-layout'
 import { useEdbAuth, useEdbSignIn } from '@/components/edb/auth/edb-auth'
 import {
   addRedirectStateToUrl,
@@ -19,7 +20,6 @@ import {
 import { ThemeLink } from '@/components/link/theme-link'
 import { CenterLayout } from '@/layouts/center-layout'
 import { redirect } from '@/lib/http/urls'
-import { ClientLayout } from '@/app/client-layout'
 import { useEffect, useState } from 'react'
 import { AuthModal } from './auth-modal'
 
@@ -42,7 +42,7 @@ export function BaseSignOutPage({
   }, [_target, allowRedirect])
 
   return (
-    <CenterLayout signinRequired={false}>
+    <CenterLayout signInRequired={false}>
       <AuthModal title="Signing out...">
         {_target && (
           <p>

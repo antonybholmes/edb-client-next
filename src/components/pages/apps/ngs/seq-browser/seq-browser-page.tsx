@@ -234,7 +234,7 @@ function SeqBrowserPage() {
     <>
       <SeqbrowserDialogsRoot />
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <HeaderPortal>
           <>
             <AppHeaderIcon />

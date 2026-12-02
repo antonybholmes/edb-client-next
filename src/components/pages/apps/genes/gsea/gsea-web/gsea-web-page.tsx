@@ -300,7 +300,7 @@ export function GseaWebPage() {
         </Autocomplete>
       </HeaderPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

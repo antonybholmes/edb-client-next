@@ -177,7 +177,7 @@ export function GeneConvPage() {
         </HeaderButton>
       </HeaderSlotPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

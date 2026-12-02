@@ -2,9 +2,9 @@
   "name": "Convert",
   "description": "Convert gene symbols.",
   "color": "#20B2AA",
-  "version": "26.11.28.828",
+  "version": "26.12.02.830",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-11-29T04:17:38.604Z",
-  "hash": "6106ed27b64c9ac5e2481d72fc0c6851fcb9727205a15fab6c842b4da6034d1d",
-  "build": 828
+  "modified": "2026-12-02T18:28:56.746Z",
+  "hash": "53054786a2f2eaccf70eef6d9c6cdf834a73db7f769f40a7a33e65fee373c6ac",
+  "build": 830
 }

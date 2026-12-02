@@ -2,7 +2,7 @@
 
 import { Toolbar, ToolbarMenu, ToolbarPanel } from '@/toolbar/toolbar'
 
-import { download } from '@/lib/download-utils'
+import { downloadBlob } from '@/lib/download-utils'
 
 import {
   onTextFileChange,
@@ -67,11 +67,11 @@ function RevCompPage() {
 
     switch (format) {
       case 'json':
-        download(JSON.stringify(settings.outputSeqs), name)
+        downloadBlob(JSON.stringify(settings.outputSeqs), name)
         break
       default:
         //fasta
-        download(
+        downloadBlob(
           settings.outputSeqs.map((seq) => `>${seq.id}\n${seq.rev}`).join('\n'),
           name
         )
@@ -200,7 +200,7 @@ function RevCompPage() {
         </HeaderButton>
       </HeaderSlotPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

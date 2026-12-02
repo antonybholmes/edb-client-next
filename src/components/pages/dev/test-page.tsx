@@ -5,7 +5,7 @@ import { CenterLayout } from '@/layouts/center-layout'
 
 export function TestPage({ title = 'Test' }: { title?: string }) {
   return (
-    <CenterLayout signinRequired={false} title={title}>
+    <CenterLayout signInRequired={false} title={title}>
       <nav className="tabs-nav">
         <a href="#" className="tab-item">
           Home

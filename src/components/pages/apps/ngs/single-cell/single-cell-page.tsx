@@ -329,7 +329,7 @@ export function SingleCellPage() {
       <SingleCellDialogsRoot />
 
       <ShortcutLayout
-        signinRequired={false}
+        signInRequired={false}
 
         // shortcuts={
         //   <Shortcuts

@@ -68,7 +68,7 @@ export function HeaderLayout({
   return (
     <>
       {/* <HeaderSlotPortal slot="right">
-        {(signinRequired || showAccountButton) && (
+        {(signInRequired || showAccountButton) && (
           <EDBSignIn signInMode={signInMode} />
         )}
         <SettingsButton />

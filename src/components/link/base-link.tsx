@@ -33,9 +33,9 @@ export function BaseLink({
   // External links open in new windows, app urls do not.
   const isExt = href.startsWith('http') || href.startsWith('www')
 
-  if (isExt && !target) {
-    target = BLANK_TARGET
-  }
+  // if (isExt && !target) {
+  //   target = BLANK_TARGET
+  // }
 
   if (isExt) {
     return (

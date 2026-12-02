@@ -11,6 +11,8 @@ import { bearerHeaders } from '@/lib/http/urls'
 import { useQuery } from '@tanstack/react-query'
 
 export type JobFileRole = 'input' | 'output'
+export type JobStatus =
+  'submitted' | 'dispatched' | 'running' | 'completed' | 'error' | 'canceled'
 
 export interface IJobFile {
   id: string
@@ -28,7 +30,7 @@ export interface IJob {
   type: string
   bucket?: string
   files?: IJobFile[]
-  status: string
+  status: JobStatus
   createdAt: string
   updatedAt: string
 }

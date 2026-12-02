@@ -415,7 +415,7 @@ export function MotifsPage() {
         </>
       </HeaderPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

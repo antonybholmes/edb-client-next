@@ -104,7 +104,7 @@ export function TextPage() {
           <AppInfoButton />
         </>
       </HeaderPortal>
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

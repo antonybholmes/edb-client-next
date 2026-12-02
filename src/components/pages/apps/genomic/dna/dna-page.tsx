@@ -205,7 +205,7 @@ export function DNAPage() {
         <AssemblySelect />
       </HeaderPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <HeaderSlotPortal slot="header-right"></HeaderSlotPortal>
 
         <Toolbar>

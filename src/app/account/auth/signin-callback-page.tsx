@@ -2,6 +2,7 @@
 
 import { ThemeLink } from '@/components/link/theme-link'
 
+import { ClientLayout } from '@/app/client-layout'
 import {
   getRedirectStateFromURI,
   safeRedirect,
@@ -14,7 +15,6 @@ import {
 } from '@/components/edb/auth/session'
 import { config } from '@/config'
 import { CenterLayout } from '@/layouts/center-layout'
-import { ClientLayout } from '@/app/client-layout'
 import { useEffect } from 'react'
 import { AuthModal } from './auth-modal'
 
@@ -47,7 +47,7 @@ export function BaseSignInCallbackPage({
   }, [_target, allowRedirect, error])
 
   return (
-    <CenterLayout signinRequired={false} innerCls="gap-y-2">
+    <CenterLayout signInRequired={false} innerCls="gap-y-2">
       {error ? (
         <p className="text-red-500">{error}</p>
       ) : (

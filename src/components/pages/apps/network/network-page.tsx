@@ -232,7 +232,7 @@ export function NetworkPage() {
 
       <MatcalcDialogsRoot />
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

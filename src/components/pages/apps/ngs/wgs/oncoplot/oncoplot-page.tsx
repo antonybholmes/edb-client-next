@@ -385,7 +385,7 @@ function OncoplotPage() {
 
       <OncoplotDialogsRoot />
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

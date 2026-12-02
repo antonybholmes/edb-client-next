@@ -56,7 +56,7 @@ export function InfoPage({ children }: IChildrenProps) {
         <AppInfoButton />
       </HeaderSlotPortal> */}
 
-      <SignInLayout title="Info" signinRequired={false}>
+      <SignInLayout title="Info" signInRequired={false}>
         <HCenterCol
           ref={ref}
 

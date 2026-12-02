@@ -1,7 +1,7 @@
+import { ClientLayout } from '@/app/client-layout'
 import { MYACCOUNT_PATH } from '@/components/edb/edb'
 import { TEXT_SIGN_IN } from '@/consts'
 import { CenterLayout } from '@/layouts/center-layout'
-import { ClientLayout } from '@/app/client-layout'
 import { SupabaseSignIn } from './supabase-signin'
 
 export function SignInPage({
@@ -12,7 +12,7 @@ export function SignInPage({
   return (
     <CenterLayout
       title={TEXT_SIGN_IN}
-      signinRequired={false}
+      signInRequired={false}
       //
     >
       <SupabaseSignIn />

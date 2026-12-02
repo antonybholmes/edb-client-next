@@ -471,7 +471,7 @@ function VennPage() {
         <IosTabs id="venn" />
       </HeaderSlotPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

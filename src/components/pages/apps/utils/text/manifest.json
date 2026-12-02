@@ -1,10 +1,10 @@
 {
   "name": "Text",
   "description": "A basic text editor.",
-  "version": "26.11.28.24",
+  "version": "26.12.02.26",
   "color": "#000000",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-11-29T04:17:38.639Z",
-  "hash": "c397f27cff74ff055cf29f7c77223ba18a6530078bb85eabcfa20b8967cc8b4b",
-  "build": 24
+  "modified": "2026-12-02T18:28:56.754Z",
+  "hash": "3216b817eafee9a22eb983afa9b521e25de64ab06e8d29aca2e7fe579d07317d",
+  "build": 26
 }

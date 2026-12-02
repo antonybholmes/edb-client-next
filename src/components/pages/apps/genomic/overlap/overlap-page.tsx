@@ -182,7 +182,7 @@ function OverlapPage() {
         <AppInfoButton />
       </HeaderSlotPortal>
 
-      <ShortcutLayout signinRequired={false}>
+      <ShortcutLayout signInRequired={false}>
         <Toolbar>
           <ToolbarMenu
             open={showFileMenu}

@@ -42,7 +42,7 @@ export function BaseSignInCallbackPage({
   }, [_target, allowRedirect, error])
 
   return (
-    <CenterLayout signinRequired={false} innerCls="gap-y-2">
+    <CenterLayout signInRequired={false} innerCls="gap-y-2">
       {error ? (
         <p className="text-destructive">{error}</p>
       ) : (
