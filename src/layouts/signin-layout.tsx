@@ -52,7 +52,7 @@ export interface ISignInLayoutProps extends IHeaderLayoutProps {
   redirectUrl?: string
 }
 
-export function signInRequired({ children }: ISignInLayoutProps) {
+export function SignInRequired({ children }: ISignInLayoutProps) {
   //const pathname = usePathname()
   //const [_redirectUrl, setRedirectUrl] = useState('')
 
@@ -89,7 +89,7 @@ export function SignInLayout({
 
   if (signInRequired) {
     elem = (
-      <signInRequired
+      <SignInRequired
         signInMode={signInMode}
         signInRequired={signInRequired}
         showAccountButton={showAccountButton}
@@ -97,7 +97,7 @@ export function SignInLayout({
         className={className}
       >
         {children}
-      </signInRequired>
+      </SignInRequired>
     )
   } else {
     elem = children

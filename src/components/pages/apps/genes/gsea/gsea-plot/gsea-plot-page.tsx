@@ -293,27 +293,6 @@ export function GseaPlotPage() {
             )
           })}
         </Autocomplete>
-
-        {/* <ToggleGroup
-          className="text-xs"
-          size="lg"
-          value={[settings.view.tab]}
-          onValueChange={(v) => {
-            updateSettings(
-              produce(settings, (draft) => {
-                draft.view.tab = v[0] as 'graph' | 'bubble'
-              })
-            )
-          }}
-        >
-          <GroupToggle value="graph" className="px-2">
-            Graph
-          </GroupToggle>
-
-          <GroupToggle value="bubble" className="px-2">
-            Bubble
-          </GroupToggle>
-        </ToggleGroup> */}
       </HeaderPortal>
 
       <ShortcutLayout signInRequired={false}>
@@ -361,29 +340,6 @@ export function GseaPlotPage() {
                   }}
                 >
                   <HCenterRow className="pb-2">
-                    {/* <ToggleGroup
-                      className="text-xs bg-muted/50 p-0.5 rounded-full"
-                      value={[settings.view.tab]}
-                      onValueChange={(v) => {
-                        updateSettings(
-                          produce(settings, (draft) => {
-                            draft.view.tab = v[0] as 'graph' | 'bubble'
-                          })
-                        )
-                      }}
-                      rounded="full"
-                      variant="flat"
-                      size="sm"
-                    >
-                      <GroupToggle value="graph" className="w-18">
-                        Graph
-                      </GroupToggle>
-
-                      <GroupToggle value="bubble" className="w-18">
-                        Bubble
-                      </GroupToggle>
-                    </ToggleGroup> */}
-
                     <IosTabs id="gsea-tabs" />
                   </HCenterRow>
                   <ExtScrollCard className="grow px-2 pb-2">
