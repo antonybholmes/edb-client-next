@@ -47,40 +47,14 @@ export interface IJobSearchResults {
   stats: IRecordStats
 }
 
-export interface IPreSignedUrl {
+export interface ISignedUrl {
   url: string
-  expiresAt: string
+  expiresAt?: string
+  text?: string
 }
 
 export function useJobs() {
   const { fetchAccessToken } = useEdbAuth()
-
-  // function useJobCountQuery() {
-  //   return useQuery({
-  //     queryKey: ['job-count'],
-  //     queryFn: async () => {
-  //       try {
-  //         const accessToken = await fetchAccessToken()
-
-  //         if (!accessToken) {
-  //           return undefined
-  //         }
-
-  //         const res = await httpFetch.getJson<{ data: IRecordStats }>(
-  //           API_JOB_COUNT_URL,
-  //           {
-  //             headers: bearerHeaders(accessToken),
-  //           }
-  //         )
-
-  //         return res.data
-  //       } catch (e) {
-  //         console.error('gene search error', e)
-  //         throw e
-  //       }
-  //     },
-  //   })
-  // }
 
   function useJobsQuery() {
     return useQuery({
@@ -114,7 +88,7 @@ export function useJobs() {
 
   async function getJobFileUrl(
     file: IJobFile
-  ): Promise<IPreSignedUrl | undefined> {
+  ): Promise<ISignedUrl | undefined> {
     const accessToken = await fetchAccessToken()
 
     if (!accessToken) {
@@ -122,7 +96,7 @@ export function useJobs() {
     }
 
     const res = await httpFetch.getJson<{
-      data: IPreSignedUrl
+      data: ISignedUrl
     }>(API_LIST_JOB_FILES_URL + '/' + file.id + '/download', {
       headers: bearerHeaders(accessToken),
     })

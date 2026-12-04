@@ -2,9 +2,9 @@
   "name": "Jobs",
   "description": "Jobs Dashboard",
   "color": "#3cb371",
-  "version": "26.12.04.10",
+  "version": "26.12.04.12",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-12-04T20:19:19.597Z",
-  "hash": "fe7d3b54b79eb5df998432b609a8ae3d3457d97e2e47715a4c0e01391dbe00e4",
-  "build": 10
+  "modified": "2026-12-04T23:24:13.901Z",
+  "hash": "5120381408e3b00e252d6ddb6b534834df67b5da9078fc196c6f41eee48169fe",
+  "build": 12
 }

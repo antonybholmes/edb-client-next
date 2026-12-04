@@ -1,7 +1,14 @@
 'use client'
 
 import { format, parseISO } from 'date-fns'
-import { ComponentProps, useEffect, useMemo, useState } from 'react'
+import {
+  ComponentProps,
+  MouseEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
 import { ClientLayout } from '@/app/client-layout'
 
@@ -29,6 +36,7 @@ import { Check, Copy, RefreshCw, RotateCw } from 'lucide-react'
 import {
   IJob,
   IJobFile,
+  ISignedUrl,
   JOB_TYPE_COLORS,
   JobStatus,
   useJobs,
@@ -117,7 +125,7 @@ export function JobsDashboardPage() {
 
       <ShortcutLayout title="Jobs" signInRequired={false}>
         <HCenterCol className=" gap-4">
-          <BaseCol className="gap-4 2xl:w-7/10">
+          <BaseCol className="gap-4 w-9/10 lg:w-8/10 2xl:w-7/10">
             {/* <p>
               Total jobs: {jobCount?.count ?? 0}, Page size:{' '}
               {jobCount?.pageSize ?? 0}, Pages: {jobCount?.pages ?? 0}
@@ -199,7 +207,7 @@ export function JobsDashboardPage() {
   )
 }
 
-function JobDetailsCard({ job }: { job: IJob }) {
+export function JobDetailsCard({ job }: { job: IJob }) {
   const { getJobFileUrl } = useJobs()
 
   const inputFiles = useMemo(
@@ -223,7 +231,7 @@ function JobDetailsCard({ job }: { job: IJob }) {
         <VCenterRow className="gap-2 justify-between">
           <VCenterRow
             className={cn(
-              'text-xs font-medium  rounded-full px-3 h-7',
+              'text-xs font-medium rounded-full px-3 h-7',
               JOB_TYPE_COLORS[job.type]
             )}
           >
@@ -255,7 +263,7 @@ function JobDetailsCard({ job }: { job: IJob }) {
             {capitalCase(job.status)}
           </VCenterRow>
         </VCenterRow>
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-1 xl:grid-cols-5 gap-2">
           <BaseCol className="col-span-2">
             <VCenterRow className="gap-2">
               <span className="text-sm">{job.id}</span>
@@ -263,12 +271,12 @@ function JobDetailsCard({ job }: { job: IJob }) {
                 <Copy className="text-foreground/50" size={16} />
               </button>
             </VCenterRow>
-            <span className="font-medium">{job.name}</span>
+            <span className="font-semibold">{job.name}</span>
             <span className="text-sm text-foreground/50 tracking-tight">
               {format(parseISO(job.createdAt), 'MMM d, yyyy HH:mm a')}
             </span>
           </BaseCol>
-          <div className="col-span-3 grid grid-cols-2 gap-4">
+          <div className="col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
             <BaseCol>
               <span className="uppercase text-xs font-semibold text-foreground/50">
                 Inputs{inputFiles.length > 0 ? ` (${inputFiles.length})` : ''}
@@ -318,30 +326,67 @@ function JobDetailsCard({ job }: { job: IJob }) {
   )
 }
 
-function PreFetchedLink({ file }: { file: IJobFile }) {
+export function PreFetchedLink({ file }: { file: IJobFile }) {
   const { getJobFileUrl } = useJobs()
 
-  const [href, setHref] = useState<string | null>(null)
+  const [url, setUrl] = useState<ISignedUrl | null>(null)
 
-  useEffect(() => {
-    async function getLink() {
-      try {
-        const downloadUrl = await getJobFileUrl(file)
-        setHref(downloadUrl.url)
-      } catch (e) {
-        console.error('error fetching file URL', e)
-      }
+  // Track expiration and in-flight promises without triggering re-renders
+
+  const fetchPromiseRef = useRef(null)
+
+  // Clean async/await function for the network request
+  async function fetchPresignedUrl() {
+    //setIsLoading(true)
+    try {
+      const url = await getJobFileUrl(file)
+      setUrl(url)
+
+      return url
+    } finally {
+      //setIsLoading(false)
+      fetchPromiseRef.current = null
     }
-    getLink()
-  }, [file])
 
-  if (!href) {
-    return <span>{file.filename} </span>
+    return null
+  }
+
+  // Deduplicates concurrent hover + click calls
+  async function getValidUrl() {
+    const isStillValid =
+      url !== null && Date.now() < new Date(url.expiresAt).getTime()
+
+    if (isStillValid) {
+      return url
+    }
+
+    if (!fetchPromiseRef.current) {
+      fetchPromiseRef.current = fetchPresignedUrl()
+    }
+
+    return await fetchPromiseRef.current
+  }
+
+  async function handleClick(e: MouseEvent<HTMLAnchorElement>) {
+    const isStillValid =
+      url !== null && Date.now() < new Date(url.expiresAt).getTime()
+    if (isStillValid) {
+      return
+    }
+
+    e.preventDefault()
+    try {
+      const freshUrl = await getValidUrl()
+      window.location.href = freshUrl.url
+    } catch (err) {
+      console.error('Error opening presigned link:', err)
+    }
   }
 
   return (
     <BaseLink
-      href={href}
+      href={url?.url ?? '#'}
+      onClick={handleClick}
 
       rel="noopener noreferrer"
       data-underline="hover"
@@ -351,7 +396,7 @@ function PreFetchedLink({ file }: { file: IJobFile }) {
   )
 }
 
-function SummaryCards({ jobs }: { jobs: IJob[] }) {
+export function SummaryCards({ jobs }: { jobs: IJob[] }) {
   return (
     <div className="grid grid-cols-3 gap-4 w-full">
       <RunningCard jobs={jobs} />
@@ -361,7 +406,7 @@ function SummaryCards({ jobs }: { jobs: IJob[] }) {
   )
 }
 
-function RunningCard({ jobs }: { jobs: IJob[] }) {
+export function RunningCard({ jobs }: { jobs: IJob[] }) {
   const runningJobs = useMemo(
     () => jobs.filter((job) => job.status === 'running'),
     [jobs]
@@ -374,7 +419,7 @@ function RunningCard({ jobs }: { jobs: IJob[] }) {
   )
 }
 
-function FilesProcessedCard({ jobs }: { jobs: IJob[] }) {
+export function FilesProcessedCard({ jobs }: { jobs: IJob[] }) {
   const filesProcessed = useMemo(
     () =>
       jobs.reduce((acc, job) => {
@@ -393,7 +438,7 @@ function FilesProcessedCard({ jobs }: { jobs: IJob[] }) {
   )
 }
 
-function CompletedTodayCard({ jobs }: { jobs: IJob[] }) {
+export function CompletedTodayCard({ jobs }: { jobs: IJob[] }) {
   const completedTodayJobs = useMemo(
     () =>
       jobs.filter((job) => {

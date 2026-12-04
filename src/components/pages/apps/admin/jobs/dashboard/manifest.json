@@ -1,0 +1,10 @@
+{
+  "name": "Admin Jobs",
+  "description": "Admin Jobs Dashboard",
+  "color": "#3cb371",
+  "version": "26.12.04.12",
+  "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
+  "modified": "2026-12-04T23:24:13.898Z",
+  "hash": "496ee668dfe2dfb0647cbdd5e0667e53623d0803c2145b550471cb18e9f97c14",
+  "build": 12
+}

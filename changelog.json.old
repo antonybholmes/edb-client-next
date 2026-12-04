@@ -3984,5 +3984,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-12-04T00:11:22.449Z"
+  },
+  {
+    "version": "26.12.04",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Added job colors to differentiate different job types",
+          "date": "2026-12-04T20:19:20.568Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-04T20:19:20.568Z"
   }
 ]

@@ -181,6 +181,7 @@ export const AUTH0_TOOLKIT_LOGIN_ROUTE = '/auth/login'
 export const AUTH0_TOOLKIT_LOGOUT_ROUTE = '/auth/logout'
 
 export const APP_ADMIN_USERS_ROUTE = `${APPS_ROUTE}/admin/users`
+export const APP_ADMIN_JOBS_ROUTE = `${APPS_ROUTE}/admin/jobs/dashboard`
 
 //export const EDB_REFRESH_TOKEN_COOKIE = "edb-refresh-token"
 
@@ -272,6 +273,7 @@ export const API_ADMIN_ADD_USER_URL = `${API_ADMIN_USERS_URL}/add`
 export const API_ADMIN_UPDATE_USER_URL = `${API_ADMIN_USERS_URL}/update`
 //export const API_ADMIN_DELETE_USER_URL = `${API_ADMIN_USERS_URL}/delete`
 export const API_ADMIN_USER_STATS_URL = `${API_ADMIN_USERS_URL}/stats`
+export const API_ADMIN_JOBS_URL = `${API_ADMIN_URL}/jobs`
 
 export const API_HUBS_URL = `${EDB_API_URL}/modules/hubs`
 

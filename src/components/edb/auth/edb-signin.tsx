@@ -44,6 +44,7 @@ import { VCenterRow } from '@/components/layout/v-center-row'
 import { AuthProvider } from '@/providers/auth-provider'
 import {
   APP_ACCOUNT_AUTH_SIGNED_OUT_URL,
+  APP_ADMIN_JOBS_ROUTE,
   APP_ADMIN_USERS_ROUTE,
   DEFAULT_BASIC_EDB_USER,
   hasAdminPermission,
@@ -464,9 +465,15 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
                 //   Users
                 // </DropdownMenuItem>
 
-                <ThemeLink href={APP_ADMIN_USERS_ROUTE} aria-label="Users">
-                  Admin
-                </ThemeLink>
+                <>
+                  <ThemeLink href={APP_ADMIN_USERS_ROUTE} aria-label="Users">
+                    Admin Users
+                  </ThemeLink>
+
+                  <ThemeLink href={APP_ADMIN_JOBS_ROUTE} aria-label="Jobs">
+                    Admin Jobs
+                  </ThemeLink>
+                </>
               )}
             </BaseCol>
           </BaseRow>
