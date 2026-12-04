@@ -42,7 +42,6 @@ const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
 export function JobsDashboardPage() {
   const { setAppInfo } = useAppInfo()
 
-  const [jobMap, setJobMap] = useState<Map<string, IJob[]>>(new Map())
   const [filteredJobs, setFilteredJobs] = useState<IJob[]>([])
   const [search, setSearch] = useState<string>('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
@@ -67,15 +66,6 @@ export function JobsDashboardPage() {
     if (!jobSearchResults) {
       return
     }
-
-    const jobMap = new Map<string, IJob[]>()
-
-    for (const job of jobSearchResults.jobs) {
-      const existingJobs = jobMap.get(job.type) ?? []
-      jobMap.set(job.type, [...existingJobs, job])
-    }
-
-    setJobMap(jobMap)
 
     setFilteredJobs(
       jobSearchResults.jobs.filter(
@@ -121,7 +111,7 @@ export function JobsDashboardPage() {
 
       <ShortcutLayout title="Jobs" signInRequired={false}>
         <HCenterCol className=" gap-4">
-          <BaseCol className="gap-4 w-9/10">
+          <BaseCol className="gap-4 2xl:w-7/10">
             {/* <p>
               Total jobs: {jobCount?.count ?? 0}, Page size:{' '}
               {jobCount?.pageSize ?? 0}, Pages: {jobCount?.pages ?? 0}
@@ -254,37 +244,40 @@ function JobDetailsCard({ job }: { job: IJob }) {
             {capitalCase(job.status)}
           </VCenterRow>
         </VCenterRow>
-        <div className="grid grid-cols-3 gap-2">
-          <BaseCol>
+        <div className="grid grid-cols-5 gap-2">
+          <BaseCol className="col-span-2">
             <VCenterRow className="gap-2">
-              <span className="font-medium">{job.id}</span>
+              <span className="text-sm">{job.id}</span>
               <button onClick={() => navigator.clipboard.writeText(job.id)}>
                 <Copy className="text-foreground/50" size={16} />
               </button>
             </VCenterRow>
-            <span className="text-sm">{job.name}</span>
+            <span className="font-medium">{job.name}</span>
             <span className="text-sm text-foreground/50 tracking-tight">
               {format(parseISO(job.createdAt), 'MMM d, yyyy HH:mm a')}
             </span>
           </BaseCol>
-          <BaseCol>
-            <span className="uppercase text-xs font-semibold text-foreground/50">
-              Inputs{inputFiles.length > 0 ? ` (${inputFiles.length})` : ''}
-            </span>
-            <span className="text-sm">
-              {inputFiles.map((file) => file.filename).join(', ')}
-            </span>
-          </BaseCol>
-          <BaseCol>
-            <span className="uppercase text-xs font-semibold text-foreground/50">
-              Outputs{outputFiles.length > 0 ? ` (${outputFiles.length})` : ''}
-            </span>
-            <span className="text-sm">
-              {outputFiles.map((file) => (
-                <PreFetchedLink key={file.filename} file={file} />
-              ))}
-            </span>
-          </BaseCol>
+          <div className="col-span-3 grid grid-cols-2 gap-4">
+            <BaseCol>
+              <span className="uppercase text-xs font-semibold text-foreground/50">
+                Inputs{inputFiles.length > 0 ? ` (${inputFiles.length})` : ''}
+              </span>
+              <span className="text-sm">
+                {inputFiles.map((file) => file.filename).join(', ')}
+              </span>
+            </BaseCol>
+            <BaseCol>
+              <span className="uppercase text-xs font-semibold text-foreground/50">
+                Outputs
+                {outputFiles.length > 0 ? ` (${outputFiles.length})` : ''}
+              </span>
+              <span className="text-sm">
+                {outputFiles.map((file) => (
+                  <PreFetchedLink key={file.filename} file={file} />
+                ))}
+              </span>
+            </BaseCol>
+          </div>
         </div>
       </BaseCol>
       {job.status === 'completed' && (

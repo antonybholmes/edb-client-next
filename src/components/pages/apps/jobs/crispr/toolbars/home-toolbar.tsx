@@ -11,13 +11,9 @@ import { useSVG } from '@/providers/svg-provider'
 
 import { DownloadImageIcon } from '@/components/icons/computer/download-image-icon'
 
-import { useVolcanoSettings } from '../crispr-settings'
-
 export function HomeToolbar() {
   const { openDataFrames } = useOpenFiles({ mode: 'set' })
   const { saveAs } = useSVG()
-
-  const { settings, updateSettings } = useVolcanoSettings()
 
   return (
     <>

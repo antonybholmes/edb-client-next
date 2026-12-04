@@ -1,8 +1,9 @@
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
 import {
+  API_CRISPR_JOBS,
   API_LIST_JOB_FILES_URL,
   API_LIST_JOBS_URL,
-  API_SUBMIT_TEST_JOBS,
+  API_TEST_JOBS,
 } from '@/components/edb/edb'
 import { IRecordStats } from '@/interfaces/database'
 import { httpFetch } from '@/lib/http/http-fetch'
@@ -130,7 +131,22 @@ export function useJobs() {
 
     const accessToken = await fetchAccessToken()
 
-    const res = await httpFetch.postJson<{ data: IJob }>(API_SUBMIT_TEST_JOBS, {
+    const res = await httpFetch.postJson<{ data: IJob }>(API_TEST_JOBS, {
+      headers: bearerHeaders(accessToken),
+      body: formData,
+    })
+
+    return res.data
+  }
+
+  async function submitCrisprJob(name: string, file: File): Promise<IJob> {
+    const formData = new FormData()
+    formData.append('name', name)
+    formData.append('file', file)
+
+    const accessToken = await fetchAccessToken()
+
+    const res = await httpFetch.postJson<{ data: IJob }>(API_CRISPR_JOBS, {
       headers: bearerHeaders(accessToken),
       body: formData,
     })
@@ -145,5 +161,6 @@ export function useJobs() {
     refetchJobs,
     getJobFileUrl,
     submitTestJob,
+    submitCrisprJob,
   }
 }

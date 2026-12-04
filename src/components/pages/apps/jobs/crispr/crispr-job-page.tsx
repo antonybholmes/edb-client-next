@@ -16,6 +16,7 @@ import {
   TEXT_DOWNLOAD_AS_PNG,
   TEXT_DOWNLOAD_AS_SVG,
   TEXT_EXPORT,
+  TEXT_SUBMIT,
 } from '@/consts'
 
 import { FileImageIcon } from '@/components/icons/computer/file-image-icon'
@@ -31,7 +32,6 @@ import {
 
 import APP_INFO from './manifest.json'
 
-import { ExtScrollCard } from '@/components/ext-scroll-card/ext-scroll-card'
 import { AppHeaderIcon } from '@/components/header/app-header-icon'
 
 import { useAppInfo, useEdbSettings } from '@/components/edb/edb-settings'
@@ -41,13 +41,15 @@ import { useSVG } from '@/providers/svg-provider'
 
 import { ResizableSidebar } from '@/components/sidebar/resizable-sidebar'
 
-import { ToolbarButton } from '@/components/toolbar/toolbar-button'
-import { DataFrameReader } from '@/lib/dataframe/dataframe-reader'
-import { httpFetch } from '@/lib/http/http-fetch'
-import { textToLines } from '@/lib/text/lines'
-
+import { useDialogs } from '@/components/dialogs/dialogs'
+import { BaseCol } from '@/components/layout/base-col'
+import { VCenterRow } from '@/components/layout/v-center-row'
+import { CustomFileInput } from '@/components/pages/apps/jobs/dashboard/file-input'
+import { useJobs } from '@/components/pages/apps/jobs/dashboard/jobs-store'
+import { Button } from '@/components/shadcn/ui/themed/baseui/button'
+import { Input } from '@/components/shadcn/ui/themed/baseui/input'
+import { format } from 'date-fns'
 import { OptsSidebarMenu } from '../../matcalc/data/opts-sidebar-menu'
-import { useHistory } from '../../matcalc/history/history-provider/history-provider'
 import { MatcalcDialogsRoot } from '../../matcalc/matcalc-dialogs'
 import { HomeToolbar } from './toolbars/home-toolbar'
 import { ViewToolbar } from './toolbars/view-toolbar'
@@ -56,16 +58,20 @@ export function CrisprJobPage() {
   const { setAppInfo } = useAppInfo()
 
   const [showFileMenu, setShowFileMenu] = useState(false)
-
+  const [name, setName] = useState('My Test Job')
   const { settings: edbSettings } = useEdbSettings()
 
-  const { openFile } = useHistory()
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
 
   const { setTabs: setToolbarTabs } = useToolbarTabs()
 
   const { autoSave } = useSVG()
 
   const { addDFSize } = useFooter()
+
+  const { submitCrisprJob } = useJobs()
+
+  const { open: openDialog } = useDialogs()
 
   useEffect(() => {
     addDFSize()
@@ -117,18 +123,6 @@ export function CrisprJobPage() {
     },
   ]
 
-  async function loadTestData() {
-    const res = await httpFetch.getText('/data/test/deseq2.tsv')
-
-    const lines = textToLines(res)
-
-    const table = new DataFrameReader().indexCols(1).read(lines)
-
-    openFile(`Deseq Test`, {
-      sheets: [table.setName('Deseq Test')],
-    })
-  }
-
   return (
     <>
       <HeaderPortal>
@@ -146,16 +140,6 @@ export function CrisprJobPage() {
             open={showFileMenu}
             onOpenChange={setShowFileMenu}
             fileMenuTabs={fileMenuTabs}
-            rightShortcuts={
-              <>
-                <ToolbarButton
-                  onClick={() => loadTestData()}
-                  title="Load test data."
-                >
-                  Test data
-                </ToolbarButton>
-              </>
-            }
           />
           <ToolbarPanel
             tabShortcutMenu={
@@ -167,13 +151,86 @@ export function CrisprJobPage() {
         <ResizableSidebar side="right">
           <ResizablePanelGroup orientation="vertical" className="px-2 h-full">
             <ResizablePanel
-              id="chart"
+              id="submit"
               defaultSize="70%"
               minSize="0%"
               className="flex flex-col text-sm"
               collapsible={true}
             >
-              <ExtScrollCard></ExtScrollCard>
+              {/* <ExtScrollCard></ExtScrollCard> */}
+
+              <BaseCol className="gap-8">
+                <VCenterRow className="gap-2">
+                  <span className="w-24 grow-0">Job Name</span>
+                  <Input
+                    placeholder="Job Name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </VCenterRow>
+                <VCenterRow className="gap-2">
+                  <span className="w-24 grow-0">File</span>
+                  <CustomFileInput
+                    onFileSelect={(file) => {
+                      console.log(file)
+                      setSelectedFile(file)
+                    }}
+                  />
+                </VCenterRow>
+
+                <VCenterRow className="justify-end">
+                  <Button
+                    variant="app-theme"
+                    onClick={async () => {
+                      if (!selectedFile) {
+                        openDialog({
+                          type: 'error',
+                          payload: {
+                            title: APP_INFO.name,
+                            content: 'You must select an input file.',
+                          },
+                        })
+                        return
+                      }
+
+                      try {
+                        const job = await submitCrisprJob(name, selectedFile)
+
+                        openDialog({
+                          type: 'success',
+                          payload: {
+                            title: APP_INFO.name,
+                            content: (
+                              <>
+                                <p>
+                                  Your job <strong>"{name}"</strong> was
+                                  successfully submitted at{' '}
+                                  <strong>
+                                    {format(
+                                      new Date(job.createdAt),
+                                      'MMM, dd yyyy HH:mm:ss'
+                                    )}
+                                  </strong>
+                                  .
+                                </p>
+                                <p>
+                                  Check your email for updates or use the jobs
+                                  dashboard to track its progress using this ID:{' '}
+                                  <strong>{job.id}</strong>.
+                                </p>
+                              </>
+                            ),
+                          },
+                        })
+                      } catch (error) {
+                        console.error(error)
+                      }
+                    }}
+                  >
+                    {TEXT_SUBMIT}
+                  </Button>
+                </VCenterRow>
+              </BaseCol>
             </ResizablePanel>
             <ThinVResizeHandle />
             <ResizablePanel
@@ -185,6 +242,7 @@ export function CrisprJobPage() {
               <TabbedDataFrames className="relative grow overflow-hidden" />
             </ResizablePanel>
           </ResizablePanelGroup>
+          <BaseCol></BaseCol>
         </ResizableSidebar>
 
         <FooterSlotPortal slot="footer-right">
