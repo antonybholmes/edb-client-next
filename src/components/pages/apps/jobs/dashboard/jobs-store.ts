@@ -14,6 +14,13 @@ export type JobFileRole = 'input' | 'output'
 export type JobStatus =
   'submitted' | 'dispatched' | 'running' | 'completed' | 'error' | 'canceled'
 
+export type JobType = 'crispr' | 'test'
+
+export const JOB_TYPE_COLORS: Record<JobType, string> = {
+  crispr: 'bg-blue-200',
+  test: 'bg-gray-200',
+}
+
 export interface IJobFile {
   id: string
   // whether the file is an input or output
@@ -143,6 +150,7 @@ export function useJobs() {
     const formData = new FormData()
     formData.append('name', name)
     formData.append('file', file)
+    formData.append('type', 'crispr')
 
     const accessToken = await fetchAccessToken()
 

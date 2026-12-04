@@ -1,10 +1,13 @@
 {
   "name": "Crispr Job",
   "description": "Submit Crispr Jobs",
-  "color": ["#000000", "#FFFFFF"],
-  "version": "26.12.03.8",
+  "color": [
+    "#000000",
+    "#FFFFFF"
+  ],
+  "version": "26.12.04.10",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-12-04T00:11:21.501Z",
-  "hash": "1c94010f1c0f67c3f375e72785626792ad03206822b2849df5f6db0873fb18b8",
-  "build": 8
+  "modified": "2026-12-04T20:19:19.597Z",
+  "hash": "ea77afd20e23bb718c3f30f147f1e1a666a8f1dcf473dba1f946d4a58120a80b",
+  "build": 10
 }

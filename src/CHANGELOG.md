@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.04 (Dec, 2026)
+
+### Changed
+
+- Added job colors to differentiate different job types.
+
+
 ## 26.12.03 (Dec, 2026)
 
 ### Changed

@@ -26,7 +26,13 @@ import { download } from '@/lib/download-utils'
 import { cn } from '@/lib/shadcn-utils'
 import { capitalCase } from '@/lib/text/capital-case'
 import { Check, Copy, RefreshCw, RotateCw } from 'lucide-react'
-import { IJob, IJobFile, JobStatus, useJobs } from './jobs-store'
+import {
+  IJob,
+  IJobFile,
+  JOB_TYPE_COLORS,
+  JobStatus,
+  useJobs,
+} from './jobs-store'
 import APP_INFO from './manifest.json'
 const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
 
@@ -215,7 +221,12 @@ function JobDetailsCard({ job }: { job: IJob }) {
     <BaseCol className="rounded-xl bg-background border border-border/70 overflow-hidden hover:shadow-md trans-shadow">
       <BaseCol className="p-3 gap-2">
         <VCenterRow className="gap-2 justify-between">
-          <VCenterRow className="text-xs font-medium bg-muted/70 rounded-full px-3 h-7">
+          <VCenterRow
+            className={cn(
+              'text-xs font-medium  rounded-full px-3 h-7',
+              JOB_TYPE_COLORS[job.type]
+            )}
+          >
             {capitalCase(job.type)}
           </VCenterRow>
 

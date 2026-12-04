@@ -58,7 +58,7 @@ export function CrisprJobPage() {
   const { setAppInfo } = useAppInfo()
 
   const [showFileMenu, setShowFileMenu] = useState(false)
-  const [name, setName] = useState('My Test Job')
+  const [name, setName] = useState('My Crispr Job')
   const { settings: edbSettings } = useEdbSettings()
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null)

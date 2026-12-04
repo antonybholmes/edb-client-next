@@ -30,19 +30,17 @@
     "build": 830
   },
   {
-    "name": "Crispr",
-    "description": "Crispr Jobs",
+    "name": "Crispr Job",
+    "description": "Submit Crispr Jobs",
     "color": [
-      "#51127C",
-      "#B73779",
-      "#FC8961",
-      "#FCFDBF"
+      "#000000",
+      "#FFFFFF"
     ],
-    "version": "26.12.02.12",
+    "version": "26.12.04.10",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-02T18:28:56.749Z",
-    "hash": "542cccc93bad7229c18eaab4a5873db0c132f4e728d13461bcfbd252b8dec7d4",
-    "build": 12
+    "modified": "2026-12-04T20:19:19.597Z",
+    "hash": "ea77afd20e23bb718c3f30f147f1e1a666a8f1dcf473dba1f946d4a58120a80b",
+    "build": 10
   },
   {
     "name": "DNA",
@@ -151,11 +149,11 @@
     "name": "Jobs",
     "description": "Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.03.8",
+    "version": "26.12.04.10",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-04T00:11:21.501Z",
-    "hash": "235c2d69647bc6ca7eb94e60c26c3e4eb05862810f09d4040ca68770996295fb",
-    "build": 8
+    "modified": "2026-12-04T20:19:19.597Z",
+    "hash": "fe7d3b54b79eb5df998432b609a8ae3d3457d97e2e47715a4c0e01391dbe00e4",
+    "build": 10
   },
   {
     "name": "Lollipop",
