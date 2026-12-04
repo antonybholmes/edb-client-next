@@ -1,6 +1,5 @@
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
 import {
-  API_JOB_COUNT_URL,
   API_LIST_JOB_FILES_URL,
   API_LIST_JOBS_URL,
   API_SUBMIT_TEST_JOBS,
@@ -35,6 +34,11 @@ export interface IJob {
   updatedAt: string
 }
 
+export interface IJobSearchResults {
+  jobs: IJob[]
+  stats: IRecordStats
+}
+
 export interface IPreSignedUrl {
   url: string
   expiresAt: string
@@ -43,32 +47,32 @@ export interface IPreSignedUrl {
 export function useJobs() {
   const { fetchAccessToken } = useEdbAuth()
 
-  function useJobCountQuery() {
-    return useQuery({
-      queryKey: ['job-count'],
-      queryFn: async () => {
-        try {
-          const accessToken = await fetchAccessToken()
+  // function useJobCountQuery() {
+  //   return useQuery({
+  //     queryKey: ['job-count'],
+  //     queryFn: async () => {
+  //       try {
+  //         const accessToken = await fetchAccessToken()
 
-          if (!accessToken) {
-            return undefined
-          }
+  //         if (!accessToken) {
+  //           return undefined
+  //         }
 
-          const res = await httpFetch.getJson<{ data: IRecordStats }>(
-            API_JOB_COUNT_URL,
-            {
-              headers: bearerHeaders(accessToken),
-            }
-          )
+  //         const res = await httpFetch.getJson<{ data: IRecordStats }>(
+  //           API_JOB_COUNT_URL,
+  //           {
+  //             headers: bearerHeaders(accessToken),
+  //           }
+  //         )
 
-          return res.data
-        } catch (e) {
-          console.error('gene search error', e)
-          throw e
-        }
-      },
-    })
-  }
+  //         return res.data
+  //       } catch (e) {
+  //         console.error('gene search error', e)
+  //         throw e
+  //       }
+  //     },
+  //   })
+  // }
 
   function useJobsQuery() {
     return useQuery({
@@ -78,10 +82,10 @@ export function useJobs() {
           const accessToken = await fetchAccessToken()
 
           if (!accessToken) {
-            return []
+            return null
           }
 
-          const res = await httpFetch.getJson<{ data: IJob[] }>(
+          const res = await httpFetch.getJson<{ data: IJobSearchResults }>(
             API_LIST_JOBS_URL,
             {
               headers: bearerHeaders(accessToken),
@@ -97,8 +101,8 @@ export function useJobs() {
     })
   }
 
-  const { data: jobCount, refetch: refetchJobCount } = useJobCountQuery()
-  const { data: jobs, refetch: refetchJobs } = useJobsQuery()
+  //const { data: jobCount, refetch: refetchJobCount } = useJobCountQuery()
+  const { data: jobSearchResults, refetch: refetchJobs } = useJobsQuery()
 
   async function getJobFileUrl(
     file: IJobFile
@@ -135,9 +139,9 @@ export function useJobs() {
   }
 
   return {
-    jobCount,
-    refetchJobCount,
-    jobs,
+    //jobCount,
+    //refetchJobCount,
+    jobSearchResults,
     refetchJobs,
     getJobFileUrl,
     submitTestJob,

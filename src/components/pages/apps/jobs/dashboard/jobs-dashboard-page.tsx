@@ -5,6 +5,10 @@ import { ComponentProps, useEffect, useMemo, useState } from 'react'
 
 import { ClientLayout } from '@/app/client-layout'
 
+import { useAppInfo } from '@/components/edb/edb-settings'
+import { AppHeaderIcon } from '@/components/header/app-header-icon'
+import { AppInfoButton } from '@/components/header/app-info-button'
+import { HeaderPortal } from '@/components/header/header-portal'
 import { SpinningIcon } from '@/components/icons/spinning-icon'
 import { BaseCol } from '@/components/layout/base-col'
 import { HCenterCol } from '@/components/layout/h-center-col'
@@ -23,7 +27,7 @@ import { cn } from '@/lib/shadcn-utils'
 import { capitalCase } from '@/lib/text/capital-case'
 import { Check, Copy, RefreshCw, RotateCw } from 'lucide-react'
 import { IJob, IJobFile, JobStatus, useJobs } from './jobs-store'
-
+import APP_INFO from './manifest.json'
 const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
 
 const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
@@ -35,33 +39,38 @@ const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
   canceled: { bg: 'bg-destructive', text: 'text-white' },
 }
 
-export function JobsPage() {
+export function JobsDashboardPage() {
+  const { setAppInfo } = useAppInfo()
+
   const [jobMap, setJobMap] = useState<Map<string, IJob[]>>(new Map())
   const [filteredJobs, setFilteredJobs] = useState<IJob[]>([])
   const [search, setSearch] = useState<string>('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
 
-  const { jobCount, jobs, refetchJobCount, refetchJobs, getJobFileUrl } =
-    useJobs()
+  const { jobSearchResults, refetchJobs } = useJobs()
+
+  useEffect(() => {
+    setAppInfo(APP_INFO)
+  }, [setAppInfo])
 
   // start a timer to periodically refetch job count and jobs
   useEffect(() => {
     const interval = setInterval(() => {
-      refetchJobCount()
+      //refetchJobCount()
       refetchJobs()
     }, REFRESH_INTERVAL_MS) // every 60 seconds
 
     return () => clearInterval(interval)
-  }, [refetchJobCount, refetchJobs])
+  }, [refetchJobs])
 
   useEffect(() => {
-    if (!jobs) {
+    if (!jobSearchResults) {
       return
     }
 
     const jobMap = new Map<string, IJob[]>()
 
-    for (const job of jobs) {
+    for (const job of jobSearchResults.jobs) {
       const existingJobs = jobMap.get(job.type) ?? []
       jobMap.set(job.type, [...existingJobs, job])
     }
@@ -69,7 +78,7 @@ export function JobsPage() {
     setJobMap(jobMap)
 
     setFilteredJobs(
-      jobs.filter(
+      jobSearchResults.jobs.filter(
         (job) =>
           (statusFilter === 'all' || job.status === statusFilter) &&
           (search === '' ||
@@ -79,7 +88,7 @@ export function JobsPage() {
             job.status.toLowerCase().includes(search.toLowerCase()))
       )
     )
-  }, [jobs, statusFilter, search])
+  }, [jobSearchResults, statusFilter, search])
 
   //logger.debug('form', csrfToken)
 
@@ -102,83 +111,95 @@ export function JobsPage() {
   // },[accessToken])
 
   return (
-    <ShortcutLayout title="Jobs" signInRequired={false}>
-      <HCenterCol className=" gap-4">
-        <BaseCol className="gap-4 w-9/10">
-          <VCenterRow>
-            <IconButton
-              aria-label="Refresh"
-              onClick={() => {
-                refetchJobCount()
-                refetchJobs()
-              }}
-            >
-              <RotateCw />
-            </IconButton>
-          </VCenterRow>
-          <p>
-            Total jobs: {jobCount?.count ?? 0}, Page size:{' '}
-            {jobCount?.pageSize ?? 0}, Pages: {jobCount?.pages ?? 0}
-          </p>
+    <>
+      <HeaderPortal>
+        <>
+          <AppHeaderIcon />
+          <AppInfoButton />
+        </>
+      </HeaderPortal>
 
-          <VCenterRow className="gap-x-2 justify-end">
-            <SearchBox
-              variant="alt"
-              placeholder="Find jobs..."
-              value={search}
-              onTextChange={setSearch}
-              className="text-xs w-80"
-              clear={() => setSearch('')}
-              w="none"
-            />
+      <ShortcutLayout title="Jobs" signInRequired={false}>
+        <HCenterCol className=" gap-4">
+          <BaseCol className="gap-4 w-9/10">
+            {/* <p>
+              Total jobs: {jobCount?.count ?? 0}, Page size:{' '}
+              {jobCount?.pageSize ?? 0}, Pages: {jobCount?.pages ?? 0}
+            </p> */}
 
-            <ToggleGroup
-              value={[statusFilter]}
-              onValueChange={(v) => {
-                if (v) {
-                  setStatusFilter(v[0])
-                }
-              }}
-              size="toolbar"
-              className="font-medium text-xs"
-              //variant="app-theme"
-            >
-              <GroupToggle
-                value="all"
-                className="w-12"
-                aria-label="Probability view"
-              >
-                All
-              </GroupToggle>
+            <VCenterRow className="gap-x-2 justify-between">
+              <VCenterRow>
+                <IconButton
+                  aria-label="Refresh"
+                  onClick={() => {
+                    //refetchJobCount()
+                    refetchJobs()
+                  }}
+                  title="Refresh jobs"
+                >
+                  <RotateCw size={16} />
+                </IconButton>
+              </VCenterRow>
 
-              <GroupToggle
-                value="running"
-                className="w-16"
-                aria-label="Running view"
-              >
-                Running
-              </GroupToggle>
-              <GroupToggle
-                value="completed"
-                className="w-18"
-                aria-label="Completed view"
-              >
-                Completed
-              </GroupToggle>
-            </ToggleGroup>
-          </VCenterRow>
+              <VCenterRow className="gap-x-2 justify-end">
+                <SearchBox
+                  variant="alt"
+                  placeholder="Find jobs..."
+                  value={search}
+                  onTextChange={setSearch}
+                  className="text-xs w-80"
+                  clear={() => setSearch('')}
+                  w="none"
+                />
 
-          <SummaryCards jobs={jobs ?? []} />
-          <ul className="flex flex-col gap-y-2">
-            {(filteredJobs ?? []).map((job) => (
-              <li key={job.id}>
-                <JobDetailsCard job={job} />
-              </li>
-            ))}
-          </ul>
-        </BaseCol>
-      </HCenterCol>
-    </ShortcutLayout>
+                <ToggleGroup
+                  value={[statusFilter]}
+                  onValueChange={(v) => {
+                    if (v) {
+                      setStatusFilter(v[0])
+                    }
+                  }}
+                  size="toolbar"
+                  className="font-medium text-xs"
+                  //variant="app-theme"
+                >
+                  <GroupToggle
+                    value="all"
+                    className="w-12"
+                    aria-label="Probability view"
+                  >
+                    All
+                  </GroupToggle>
+
+                  <GroupToggle
+                    value="running"
+                    className="w-16"
+                    aria-label="Running view"
+                  >
+                    Running
+                  </GroupToggle>
+                  <GroupToggle
+                    value="completed"
+                    className="w-18"
+                    aria-label="Completed view"
+                  >
+                    Completed
+                  </GroupToggle>
+                </ToggleGroup>
+              </VCenterRow>
+            </VCenterRow>
+            <SummaryCards jobs={jobSearchResults?.jobs ?? []} />
+            <ul className="flex flex-col gap-y-2">
+              {(filteredJobs ?? []).map((job) => (
+                <li key={job.id}>
+                  <JobDetailsCard job={job} />
+                </li>
+              ))}
+            </ul>
+          </BaseCol>
+        </HCenterCol>
+      </ShortcutLayout>
+    </>
   )
 }
 
@@ -201,7 +222,7 @@ function JobDetailsCard({ job }: { job: IJob }) {
   )
 
   return (
-    <BaseCol className="rounded-xl bg-background border border-border/70 overflow-hidden">
+    <BaseCol className="rounded-xl bg-background border border-border/70 overflow-hidden hover:shadow-md trans-shadow">
       <BaseCol className="p-3 gap-2">
         <VCenterRow className="gap-2 justify-between">
           <VCenterRow className="text-xs font-medium bg-muted/70 rounded-full px-3 h-7">
@@ -402,7 +423,7 @@ export function JobCard({
     <BaseCol
       {...props}
       className={cn(
-        'p-3 border border-border/70 rounded-xl bg-background',
+        'p-3 border border-border/70 rounded-xl bg-background hover:shadow-md trans-shadow',
         className
       )}
     >
@@ -411,10 +432,10 @@ export function JobCard({
   )
 }
 
-export function JobsQueryPage() {
+export function JobsDashboardQueryPage() {
   return (
     <ClientLayout>
-      <JobsPage />
+      <JobsDashboardPage />
     </ClientLayout>
   )
 }

@@ -2,9 +2,9 @@
   "name": "GSEA Plot",
   "description": "Beautiful GSEA plots.",
   "color": "#ffb366",
-  "version": "26.12.02.1102",
+  "version": "26.12.03.1104",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-12-02T18:28:56.747Z",
-  "hash": "0aebd2a36397ed74111b6152399981d7e16c51189f34fdf3f6cf21005d3875aa",
-  "build": 1102
+  "modified": "2026-12-04T00:11:21.499Z",
+  "hash": "14b002e09def6370eda1e6d26399196c98125a134b0c545660a8dbc1db5d2922",
+  "build": 1104
 }

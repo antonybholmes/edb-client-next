@@ -89,11 +89,11 @@
     "name": "GSEA Plot",
     "description": "Beautiful GSEA plots.",
     "color": "#ffb366",
-    "version": "26.12.02.1102",
+    "version": "26.12.03.1104",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-02T18:28:56.747Z",
-    "hash": "0aebd2a36397ed74111b6152399981d7e16c51189f34fdf3f6cf21005d3875aa",
-    "build": 1102
+    "modified": "2026-12-04T00:11:21.499Z",
+    "hash": "14b002e09def6370eda1e6d26399196c98125a134b0c545660a8dbc1db5d2922",
+    "build": 1104
   },
   {
     "name": "GSEA Web",
@@ -146,6 +146,16 @@
     "modified": "2026-12-02T18:28:56.749Z",
     "hash": "6e61e3ff5e36dfeecf78f07ac9cb213320da8c9b7ddbba44ece626e563adb232",
     "build": 110
+  },
+  {
+    "name": "Jobs",
+    "description": "Jobs Dashboard",
+    "color": "#3cb371",
+    "version": "26.12.03.8",
+    "copyright": "© 2026 Antony Holmes",
+    "modified": "2026-12-04T00:11:21.501Z",
+    "hash": "235c2d69647bc6ca7eb94e60c26c3e4eb05862810f09d4040ca68770996295fb",
+    "build": 8
   },
   {
     "name": "Lollipop",
@@ -279,11 +289,11 @@
       "#000000",
       "#FFFFFF"
     ],
-    "version": "26.12.02.6",
+    "version": "26.12.03.8",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-02T18:28:56.749Z",
-    "hash": "810c4663ea6ad6263ffcfdbd4c6af97079efc8ae12cbacbd17076b4db732aeee",
-    "build": 6
+    "modified": "2026-12-04T00:11:21.501Z",
+    "hash": "1c94010f1c0f67c3f375e72785626792ad03206822b2849df5f6db0873fb18b8",
+    "build": 8
   },
   {
     "name": "Text",

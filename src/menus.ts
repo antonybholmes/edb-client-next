@@ -11,6 +11,7 @@ import OVERLAP_APP from './components/pages/apps/genomic/overlap/manifest.json'
 import REV_COMP_APP from './components/pages/apps/genomic/rev-comp/manifest.json'
 import HEATMAP_APP from './components/pages/apps/heatmap/manifest.json'
 import HUBS_APP from './components/pages/apps/hubs/manifest.json'
+import JOBS_DASHBOARD_APP from './components/pages/apps/jobs/dashboard/manifest.json'
 import MATCALC_APP from './components/pages/apps/matcalc/manifest.json'
 import NETWORK_APP from './components/pages/apps/network/manifest.json'
 import SEQBROWSER_APP from './components/pages/apps/ngs/seq-browser/manifest.json'
@@ -100,6 +101,11 @@ export const HEADER_LINKS: IHeaderLink[] = [
   {
     name: 'Jobs',
     apps: [
+      {
+        ...JOBS_DASHBOARD_APP,
+        slug: '/apps/jobs/dashboard',
+        mode: 'prod',
+      },
       {
         ...CRISPR_APP,
         slug: '/apps/jobs/crispr',

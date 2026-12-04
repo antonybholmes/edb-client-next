@@ -36,9 +36,13 @@ echo ${branch}
 
 ./base_commit.sh -t "${type}" -m "${msg}" -b dev
 
-git switch main
-git merge dev -m "${type}: ${msg}" -X theirs
+#git switch main
+#git merge dev -m "${type}: ${msg}" -X theirs
 #git checkout dev -- version.json
+
+# force main to match dev
+git reset --hard dev
+git push --force-with-lease origin main
 
 #git push -u origin main
 ./base_commit.sh -t "${type}" -m "${msg}" -b main
