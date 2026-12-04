@@ -286,7 +286,7 @@ export const API_LIST_JOB_FILES_URL = `${API_JOBS_URL}/files`
 export const API_LIST_JOBS_URL = `${EDB_API_URL}/jobs`
 //export const API_JOB_COUNT_URL = `${API_JOBS_URL}/count`
 export const API_TEST_JOBS = `${API_JOBS_URL}/test`
-export const API_SUBMIT_TEST_JOBS = `${API_TEST_JOBS}/submit`
+export const API_SUBMIT_TEST_JOBS = `${API_TEST_JOBS}`
 
 export const API_SCRNA_URL = `${EDB_API_URL}/modules/scrna`
 export const API_SCRNA_ASSEMBLIES_URL = `${API_SCRNA_URL}/assemblies`

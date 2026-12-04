@@ -104,7 +104,7 @@ export const HEADER_LINKS: IHeaderLink[] = [
       {
         ...JOBS_DASHBOARD_APP,
         slug: '/apps/jobs/dashboard',
-        mode: 'prod',
+        mode: 'dev',
       },
       {
         ...CRISPR_APP,
