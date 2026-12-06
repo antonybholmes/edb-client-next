@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Bug fixes and updates.
 - xlsx uses dataframe interface for conversion.
 
 
