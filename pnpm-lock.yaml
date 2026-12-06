@@ -34,7 +34,7 @@ importers:
         version: 12.2.0
       '@hookform/resolvers':
         specifier: ^7.0.12
-        version: 7.0.12(react-hook-form@7.92.0(@types/react@19.2.17)(react@19.3.1))(zod@4.6.7)
+        version: 7.0.12(react-hook-form@7.93.0(@types/react@19.2.17)(react@19.3.1))(zod@4.6.7)
       '@mdx-js/loader':
         specifier: ^3.1.1
         version: 3.1.1
@@ -126,8 +126,8 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       '@tanstack/react-query':
-        specifier: ^5.108.4
-        version: 5.108.4(@types/react@19.2.17)(react@19.3.1)
+        specifier: ^5.108.5
+        version: 5.108.5(@types/react@19.2.17)(react@19.3.1)
       '@tanstack/react-table':
         specifier: ^9.3.1
         version: 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -213,8 +213,8 @@ importers:
         specifier: ^1.9.2
         version: 1.9.2
       lucide-react:
-        specifier: ^1.87.0
-        version: 1.87.0(@types/react@19.2.17)(react@19.3.1)
+        specifier: ^1.88.0
+        version: 1.88.0(@types/react@19.2.17)(react@19.3.1)
       nanoid:
         specifier: ^6.0.2
         version: 6.0.2
@@ -237,8 +237,8 @@ importers:
         specifier: ^20.2.1
         version: 20.2.1(@types/react@19.2.17)(react@19.3.1)
       react-hook-form:
-        specifier: ^7.92.0
-        version: 7.92.0(@types/react@19.2.17)(react@19.3.1)
+        specifier: ^7.93.0
+        version: 7.93.0(@types/react@19.2.17)(react@19.3.1)
       react-resizable-panels:
         specifier: ^4.27.1
         version: 4.27.1(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2128,8 +2128,11 @@ packages:
   '@tanstack/query-core@5.108.4':
     resolution: {integrity: sha512-2Ks5dlLWz4eXJrthOyG0qW3SLt3xx0RrQmAmN0rnmogiaaOYuWiAe6HAm9KE2b2v8nig+vraNz8fsfZ6fF6zFg==}
 
-  '@tanstack/react-query@5.108.4':
-    resolution: {integrity: sha512-GlTa94kfEKTVsbzXe58rFA3GZ0ZE7N1aFtbZAfOS3XxMv8YNn4C+8rsz40LorHLazdm5PsqCroWaYAR+ZkMXMQ==}
+  '@tanstack/query-core@5.108.5':
+    resolution: {integrity: sha512-jdRxvdXnM+BnmwRtKUjeSeML/Tqi/Nwe4tzMe9OtnQAZNGDe3fi2W2OeC3Tj1v77o5BtOEJQgjMKXVz+OOxKFQ==}
+
+  '@tanstack/react-query@5.108.5':
+    resolution: {integrity: sha512-LdEDnALG7eaWKJ0qkkdU9RsT7DCsy4p4yepOsGbXETfiwI/mXQej3kwuFBQNDN5iJSC8gpmJB+JBI7nhCPooeg==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -4119,8 +4122,8 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lucide-react@1.87.0:
-    resolution: {integrity: sha512-SknCZh7z3kMrElgPqccejETuS8GQwm69UoISu9XyeyXZIXdVUmrBukvbfAsy81JwrrojoiyZmnYRo/uzABIpFw==}
+  lucide-react@1.88.0:
+    resolution: {integrity: sha512-kXYtoW6WrOopqyMdqOogyUb1LgTQp2RkXtvq3OyQz2owX895fkxaVwQO/eS63ToBCqrUa/BXyd4XM47dzLVs5Q==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -4622,8 +4625,8 @@ packages:
       '@types/react':
         optional: true
 
-  react-hook-form@7.92.0:
-    resolution: {integrity: sha512-O5ILyY5fYHN7N13Pfxpe55KboyNFsJdM03BHpshQkClJd8raugiAUGY7VjifITrfhVxyx81ko25azXCoayhf1w==}
+  react-hook-form@7.93.0:
+    resolution: {integrity: sha512-2SOCGeOwo6l9e9ztFj43WaqfxHYmum0hPtESqbfLxMJVdcDtHk6SU0Jp5ErBDNYilCO6hRJeMu79cqZuMQAhsA==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@types/react': '*'
@@ -5727,10 +5730,10 @@ snapshots:
 
   '@gmod/shared-read-cache@2.1.0': {}
 
-  '@hookform/resolvers@7.0.12(react-hook-form@7.92.0(@types/react@19.2.17)(react@19.3.1))(zod@4.6.7)':
+  '@hookform/resolvers@7.0.12(react-hook-form@7.93.0(@types/react@19.2.17)(react@19.3.1))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
-      react-hook-form: 7.92.0(@types/react@19.2.17)(react@19.3.1)
+      react-hook-form: 7.93.0(@types/react@19.2.17)(react@19.3.1)
     optionalDependencies:
       zod: 4.6.7
 
@@ -7009,9 +7012,11 @@ snapshots:
 
   '@tanstack/query-core@5.108.4': {}
 
-  '@tanstack/react-query@5.108.4(@types/react@19.2.17)(react@19.3.1)':
+  '@tanstack/query-core@5.108.5': {}
+
+  '@tanstack/react-query@5.108.5(@types/react@19.2.17)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.108.4
+      '@tanstack/query-core': 5.108.5
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.2.17
@@ -9149,7 +9154,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-react@1.87.0(@types/react@19.2.17)(react@19.3.1):
+  lucide-react@1.88.0(@types/react@19.2.17)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -9867,7 +9872,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.2.17
 
-  react-hook-form@7.92.0(@types/react@19.2.17)(react@19.3.1):
+  react-hook-form@7.93.0(@types/react@19.2.17)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:

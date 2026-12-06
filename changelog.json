@@ -4001,5 +4001,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-12-04T20:19:20.568Z"
+  },
+  {
+    "version": "26.12.05",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "xlsx uses dataframe interface for conversion",
+          "date": "2026-12-06T00:51:14.219Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-06T00:51:14.219Z"
   }
 ]

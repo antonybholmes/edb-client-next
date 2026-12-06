@@ -1,4 +1,4 @@
-import { API_XLSX_PARSE_URL } from '@/components/edb/edb'
+import { API_XLSX_TO_DATAFRAME_URL } from '@/components/edb/edb'
 import { AnnotationDataFrame } from '@/lib/dataframe/annotation-dataframe'
 import { BaseDataFrame } from '@/lib/dataframe/base-dataframe'
 import { DEFAULT_COLUMN_NAMES } from '@/lib/dataframe/base-table'
@@ -17,11 +17,17 @@ import { textToLines } from '@/lib/text/lines'
 
 export const XLSX_EXT = 'xlsx'
 
-export interface ITable {
+export interface IDataFrame {
   data: string[][]
   indexNames: string[]
   index: string[][]
   columns: string[][]
+}
+
+export interface IDataFrameResp {
+  data: {
+    dataframe: IDataFrame
+  }
 }
 
 export interface ITextFile {
@@ -358,17 +364,13 @@ export async function filesToDataFrames(
           trim: trim,
         })
 
-        const url = `${API_XLSX_PARSE_URL}${params.toURL()}`
+        const url = `${API_XLSX_TO_DATAFRAME_URL}${params.toURL()}`
 
-        const res = await httpFetch.postJson<{
-          data: {
-            table: ITable
-          }
-        }>(url, {
+        const res = await httpFetch.postJson<IDataFrameResp>(url, {
           body: form,
         })
 
-        const t = res.data.table
+        const t = res.data.dataframe
 
         // try some type conversion on the raw data
         const data = t.data.map((row: string[]) =>

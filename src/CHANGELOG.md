@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.05 (Dec, 2026)
+
+### Changed
+
+- xlsx uses dataframe interface for conversion.
+
+
 ## 26.12.04 (Dec, 2026)
 
 ### Changed
