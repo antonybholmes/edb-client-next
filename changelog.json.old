@@ -4018,5 +4018,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-12-06T00:51:14.219Z"
+  },
+  {
+    "version": "26.12.07",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Moved some rbac logic to own file",
+          "date": "2026-12-07T15:17:06.382Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-07T15:17:06.382Z"
   }
 ]

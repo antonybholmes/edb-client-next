@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Bug fixes and updates.
 - Moved some rbac logic to own file.
 
 

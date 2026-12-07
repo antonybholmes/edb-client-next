@@ -36,21 +36,43 @@ export function flattenGroups(groups: IRBACGroup[]): string[] {
 
 export function flattenRoles(
   groups: IRBACGroup[],
-  opts: { groupPermissions?: boolean } = {}
+  opts: { groupPermissions?: boolean; groupResources?: boolean } = {}
 ): string[] {
-  const { groupPermissions = true } = opts
+  const { groupPermissions = true, groupResources = true } = opts
 
   const flattened: Set<string> = new Set<string>()
 
   for (let group of groups) {
     for (let role of group.roles) {
       if (groupPermissions) {
-        const perms = [
-          ...new Set<string>(role.permissions.map((perm) => perm.name)),
-        ]
-          .sort()
-          .join(',')
-        flattened.add(`${role.name}::${perms}`)
+        if (groupResources) {
+          const resources = new Map<string, Set<string>>()
+          for (let perm of role.permissions) {
+            const [resource, action] = parsePermission(perm.name)
+            if (!resources.has(resource)) {
+              resources.set(resource, new Set<string>())
+            }
+            resources.get(resource)!.add(action)
+          }
+
+          const perms = [...resources.keys()]
+            .sort()
+            .map(
+              (resource) =>
+                resource +
+                ':' +
+                [...resources.get(resource)!.values()].sort().join(',')
+            )
+            .join(',')
+          flattened.add(`${role.name}::${perms}`)
+        } else {
+          const perms = [
+            ...new Set<string>(role.permissions.map((perm) => perm.name)),
+          ]
+            .sort()
+            .join(',')
+          flattened.add(`${role.name}::${perms}`)
+        }
       } else {
         for (let perm of role.permissions) {
           flattened.add(`${role.name}::${perm.name}`)
@@ -63,4 +85,8 @@ export function flattenRoles(
   }
 
   return [...flattened].sort()
+}
+
+function parsePermission(permission: string) {
+  return permission.split(':')
 }
