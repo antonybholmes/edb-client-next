@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.07 (Dec, 2026)
+
+### Changed
+
+- Moved some rbac logic to own file.
+
+
 ## 26.12.05 (Dec, 2026)
 
 ### Changed

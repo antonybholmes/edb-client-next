@@ -1,4 +1,4 @@
-import type { IEdbUser, INewUser, IRBACGroup } from '@/components/edb/edb'
+import type { IEdbUser, INewUser } from '@/components/edb/edb'
 import { FormInputError } from '@/components/input-error'
 import { Form, FormField } from '@/components/shadcn/ui/themed/baseui/form'
 import { TEXT_OK } from '@/consts'
@@ -19,6 +19,7 @@ import { useRef, type BaseSyntheticEvent } from 'react'
 import { useForm } from 'react-hook-form'
 import z from 'zod'
 
+import { IRBACGroup } from '@/components/edb/rbac'
 import {
   PASSWORD_PATTERN,
   TEXT_PASSWORD_PATTERN_DESCRIPTION,

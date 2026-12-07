@@ -9,7 +9,6 @@ import {
 
 import {
   DEFAULT_EDB_USER,
-  flattenRoles,
   SESSION_UPDATE_USER_URL,
   TEXT_MY_ACCOUNT,
   type IAuthProvider,
@@ -52,6 +51,7 @@ import {
   fetchCSRFTokenFromServer,
   getCSRFToken,
 } from '@/components/edb/auth/csrf'
+import { flattenRoles } from '@/components/edb/rbac'
 import { IconButton } from '@/themed/icon-button'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format } from 'date-fns'

@@ -5,6 +5,7 @@ import type { UndefNullStr } from '../../lib/text/text'
 import Cookies from 'js-cookie'
 import { jwtDecode, type JwtPayload } from 'jwt-decode'
 import type { IDBEntity } from '../../interfaces/database'
+import { IRBACGroup, PERMISSION_ALL, ROLE_ADMIN, ROLE_SUPER } from './rbac'
 //import { CSRF_COOKIE_NAME } from './edb-auth'
 
 export interface INewUser extends IEdbUser {
@@ -29,14 +30,6 @@ export interface IAuthProvider extends IDBEntity {
 //   //action: string
 // }
 
-export interface IRBACRole extends IDBEntity {
-  permissions: IDBEntity[]
-}
-
-export interface IRBACGroup extends IDBEntity {
-  roles: IRBACRole[]
-}
-
 export interface IEdbJwtPayload extends JwtPayload {
   userId: string
 }
@@ -47,11 +40,6 @@ export interface IAccessJwtPayload extends IEdbJwtPayload {
 
 export interface IResetJwtPayload extends IEdbJwtPayload {
   data?: string
-}
-
-export interface RolePermissions {
-  name: string
-  permissions: string[]
 }
 
 export interface IBasicEdbUser {
@@ -109,10 +97,6 @@ export const DEFAULT_EDB_SESSION: IEdbSession = {
 
 export const EDB_API_URL = process.env.NEXT_PUBLIC_EDB_API_URL //process.env.NEXT_PUBLIC_EDB_API_URL
 export const APP_URL = process.env.NEXT_PUBLIC_SITE_URL //process.env.NEXT_PUBLIC_SITE_URL
-
-export const PERMISSION_ALL = '*:*'
-export const ROLE_SUPER = 'SuperAccess::*:*'
-export const ROLE_ADMIN = 'AdminAccess::*:*'
 
 export const TEXT_PASSWORDLESS = 'Passwordless'
 
@@ -455,54 +439,6 @@ export function validateJwt(
  */
 export function userIsSignedInWithSession(): boolean {
   return Boolean(Cookies.get(EDB_SESSION_COOKIE))
-}
-
-export function flattenGroups(groups: IRBACGroup[]): string[] {
-  const flattened: string[] = []
-
-  for (let group of groups) {
-    for (let role of group.roles) {
-      for (let perm of role.permissions) {
-        flattened.push(`${group.name}::${role.name}::${perm.name}`)
-        //fattened.push(
-        //  `group=${group.name},role=${role.name},perm=${perm.resource}:${perm.action}`
-        //)
-      }
-    }
-  }
-
-  return flattened
-}
-
-export function flattenRoles(
-  groups: IRBACGroup[],
-  opts: { groupPermissions?: boolean } = {}
-): string[] {
-  const { groupPermissions = true } = opts
-
-  const flattened: Set<string> = new Set<string>()
-
-  for (let group of groups) {
-    for (let role of group.roles) {
-      if (groupPermissions) {
-        const perms = [
-          ...new Set<string>(role.permissions.map((perm) => perm.name)),
-        ]
-          .sort()
-          .join(',')
-        flattened.add(`${role.name}::${perms}`)
-      } else {
-        for (let perm of role.permissions) {
-          flattened.add(`${role.name}::${perm.name}`)
-          //fattened.push(
-          //  `group=${group.name},role=${role.name},perm=${perm.resource}:${perm.action}`
-          //)
-        }
-      }
-    }
-  }
-
-  return [...flattened].sort()
 }
 
 // export function flattenRoles(roles: RolePermissions[]): string[] {

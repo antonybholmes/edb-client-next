@@ -7,11 +7,8 @@ import {
   API_ADMIN_USER_STATS_URL,
   API_ADMIN_USERS_URL,
   DEFAULT_EDB_USER,
-  flattenGroups,
-  flattenRoles,
   INewUser,
   type IEdbUser,
-  type IRBACGroup,
 } from '@/components/edb/edb'
 
 import { useEffect, useState } from 'react'
@@ -54,6 +51,7 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 
 import { getCSRFToken } from '@/components/edb/auth/csrf'
 import { useAppInfo } from '@/components/edb/edb-settings'
+import { flattenGroups, flattenRoles, IRBACGroup } from '@/components/edb/rbac'
 import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'

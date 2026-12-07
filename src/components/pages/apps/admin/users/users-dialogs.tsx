@@ -6,7 +6,8 @@ import {
 import { newUuid } from '@/lib/id'
 import { create } from 'zustand'
 
-import { INewUser, type IEdbUser, type IRBACGroup } from '@/components/edb/edb'
+import { INewUser, type IEdbUser } from '@/components/edb/edb'
+import { IRBACGroup } from '@/components/edb/rbac'
 import { TEXT_OK } from '@/consts'
 import { EditUserDialog } from './edit-user-dialog'
 
