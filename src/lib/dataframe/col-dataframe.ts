@@ -102,6 +102,10 @@ export class ColDataFrame extends BaseDataFrame {
     if (index) {
       this._index = index instanceof Index ? index : new DataIndex(index)
     } else {
+      console.log(
+        'No index provided, creating empty index with length:',
+        this._data[0]!.length
+      )
       this._index = new EmptyNumIndex(this._data[0]!.length)
     }
 

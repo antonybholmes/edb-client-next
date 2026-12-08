@@ -39,6 +39,10 @@ export class AnnotationDataFrame extends BaseDataFrame {
     if (rowObs) {
       this._rowObs = rowObs
     } else {
+      console.log(
+        'No rowObs provided, creating default rowObs with index length:',
+        this._data.shape[0]
+      )
       this._rowObs = new ColDataFrame({
         data: [makeIndex(index, this._data.shape[0])],
         columns: [DEFAULT_INDEX_NAME],
@@ -180,6 +184,8 @@ export class AnnotationDataFrame extends BaseDataFrame {
     const rowData = this._rowObs.col(0) //DEFAULT_INDEX_NAME)
 
     const rowIdx = findInSeries(rowData, row)[0]!
+
+    console.log('row obs', this._rowObs, rowData, rowData.size, row, rowIdx)
 
     return new DataSeries(this._data.row(rowIdx).values, {
       name: this._rowObs.str(rowIdx, 0),

@@ -48,7 +48,8 @@ export class DataSeries<T extends Cell> extends Series<Cell, T> {
   }
 
   override get length() {
-    return this._data.length
+    // Use the size of the index as the length of the series
+    return this._index.length
   }
 
   override filter(idx: number[]): DataSeries<T> {

@@ -5,7 +5,7 @@ import {
   API_LIST_JOBS_URL,
   API_TEST_JOBS,
 } from '@/components/edb/edb'
-import { IRecordStats } from '@/interfaces/database'
+import { IDBEntity, IRecordStats } from '@/interfaces/database'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { bearerHeaders } from '@/lib/http/urls'
 import { useQuery } from '@tanstack/react-query'
@@ -21,12 +21,20 @@ export const JOB_TYPE_COLORS: Record<JobType, string> = {
   test: 'bg-gray-200',
 }
 
-export interface IJobFile {
-  id: string
+export interface IS3Object extends IDBEntity {
+  user?: string
+  bucket?: string
   // whether the file is an input or output
   role: JobFileRole
-  filename: string
   objectKey?: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface IJobFile extends IDBEntity {
+  // whether the file is an input or output
+  role: JobFileRole
+  object: IS3Object
   createdAt: string
   updatedAt: string
 }
@@ -35,7 +43,6 @@ export interface IJob {
   id: string
   name?: string
   type: string
-  bucket?: string
   files?: IJobFile[]
   status: JobStatus
   createdAt: string

@@ -46,7 +46,7 @@ const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
 
 const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
   submitted: { bg: 'bg-amber-100', text: 'text-amber-500' },
-  dispatched: { bg: 'bg-purple-500', text: 'text-white' },
+  dispatched: { bg: 'bg-purple-200', text: 'text-purple-500' },
   running: { bg: 'bg-amber-100', text: 'text-amber-500' },
   completed: { bg: 'bg-emerald-100', text: 'text-emerald-600' },
   error: { bg: 'bg-destructive', text: 'text-white' },
@@ -221,7 +221,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
   )
 
   const zipFiles = useMemo(
-    () => outputFiles.filter((file) => file.filename.endsWith('.zip')),
+    () => outputFiles.filter((file) => file.object.name.endsWith('.zip')),
     [outputFiles]
   )
 
@@ -282,7 +282,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
                 Inputs{inputFiles.length > 0 ? ` (${inputFiles.length})` : ''}
               </span>
               <span className="text-sm">
-                {inputFiles.map((file) => file.filename).join(', ')}
+                {inputFiles.map((file) => file.object.name).join(', ')}
               </span>
             </BaseCol>
             <BaseCol>
@@ -292,7 +292,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
               </span>
               <span className="text-sm">
                 {outputFiles.map((file) => (
-                  <PreFetchedLink key={file.filename} file={file} />
+                  <PreFetchedLink key={file.object.name} file={file} />
                 ))}
               </span>
             </BaseCol>
@@ -310,7 +310,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
                 try {
                   const downloadUrl = await getJobFileUrl(file)
 
-                  download(downloadUrl.url, file.filename)
+                  download(downloadUrl.url, file.object.name)
                 } catch (e) {
                   console.error('gene search error', e)
                   throw e
@@ -391,7 +391,7 @@ export function PreFetchedLink({ file }: { file: IJobFile }) {
       rel="noopener noreferrer"
       data-underline="hover"
     >
-      {file.filename}
+      {file.object.name}
     </BaseLink>
   )
 }

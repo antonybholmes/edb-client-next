@@ -55,6 +55,9 @@ export abstract class BaseIndex<T extends Cell> {
     return this.values.map((v) => cellStr(v))
   }
 
+  /**
+   * Returns the number of elements in the index.
+   */
   abstract get length(): number
 
   /**

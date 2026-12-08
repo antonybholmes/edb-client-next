@@ -64,8 +64,9 @@ export class DataFrameWriter {
    * @returns
    */
   toString(df: BaseDataFrame | AnnotationDataFrame): string {
+    console.log('toString called with df:', df)
     if (df instanceof AnnotationDataFrame) {
-      return this._annDftoString(df)
+      return this._annotationDataFrameToString(df)
     } else {
       return this._toString(df)
     }
@@ -106,11 +107,13 @@ export class DataFrameWriter {
     return ret.join('\n')
   }
 
-  private _annDftoString(df: AnnotationDataFrame): string {
+  private _annotationDataFrameToString(df: AnnotationDataFrame): string {
     let ret: string[] = []
 
     const rowMetaN = df.rowObs.shape[1]
     const colMetaN = df.colVars.shape[1]
+
+    console.log('AnnotationDataFrame toString called with df:', df, this._index)
 
     if (this._index) {
       ret = range(df.shape[0]).map((ri) =>
@@ -124,6 +127,8 @@ export class DataFrameWriter {
         ].join(this._sep)
       )
     } else {
+      console.log(df.row(2))
+
       ret = range(df.shape[0]).map((ri) =>
         df
           .row(ri)!
@@ -131,6 +136,8 @@ export class DataFrameWriter {
           .join(this._sep)
       )
     }
+
+    console.log('ret', ret)
 
     // add header if required
     if (this._header) {

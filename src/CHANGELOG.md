@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.08 (Dec, 2026)
+
+### Changed
+
+- Fixed export of tables not working properly when no row index given.
+
+
 ## 26.12.07 (Dec, 2026)
 
 ### Changed

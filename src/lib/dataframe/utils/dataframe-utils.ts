@@ -587,7 +587,7 @@ export function downloadDataFrame(
     dp = -1,
   } = options
 
-  //const f = new DataFrameWriter({ sep, hasHeader, hasIndex }).toString(df)
+  console.log('asdasdasd', df)
 
   const f = new DataFrameWriter({
     sep,
