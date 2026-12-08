@@ -24,24 +24,13 @@ import { API_ADMIN_JOBS_URL } from '@/components/edb/edb'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { bearerHeaders } from '@/lib/http/urls'
 import { useQuery } from '@tanstack/react-query'
-import { SummaryCards } from '../../../jobs/dashboard/jobs-dashboard-page'
 import {
-  IJob,
-  IJobSearchResults,
-  JobStatus,
-} from '../../../jobs/dashboard/jobs-store'
+  REFRESH_INTERVAL_MS,
+  SummaryCards,
+} from '../../../jobs/dashboard/jobs-dashboard-page'
+import { IJob, IJobSearchResults } from '../../../jobs/dashboard/jobs-store'
 import { JobsTable } from '../../../jobs/dashboard/jobs-table'
 import APP_INFO from './manifest.json'
-const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
-
-const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
-  submitted: { bg: 'bg-amber-100', text: 'text-amber-500' },
-  dispatched: { bg: 'bg-purple-500', text: 'text-white' },
-  running: { bg: 'bg-amber-100', text: 'text-amber-500' },
-  completed: { bg: 'bg-emerald-100', text: 'text-emerald-600' },
-  error: { bg: 'bg-destructive', text: 'text-white' },
-  canceled: { bg: 'bg-destructive', text: 'text-white' },
-}
 
 export function AdminJobsDashboardPage() {
   const { setAppInfo } = useAppInfo()

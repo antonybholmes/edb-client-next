@@ -12,7 +12,7 @@ import { useQuery } from '@tanstack/react-query'
 
 export type JobFileRole = 'input' | 'output'
 export type JobStatus =
-  'submitted' | 'dispatched' | 'running' | 'completed' | 'error' | 'canceled'
+  'submitted' | 'dispatched' | 'started' | 'completed' | 'error' | 'canceled'
 
 export type JobType = 'crispr' | 'test'
 

@@ -10,15 +10,10 @@
 
   tr {
     @apply border-border/70 border-b;
-    height: 30px;
   }
 
   th {
-    padding: 2px 4px;
-    position: relative;
-    font-weight: bold;
-    text-align: center;
-    height: 30px;
+    @apply relative h-8 p-1 text-center font-bold;
   }
 
   td {

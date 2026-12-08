@@ -2,9 +2,9 @@
   "name": "Admin Jobs",
   "description": "Admin Jobs Dashboard",
   "color": "#3cb371",
-  "version": "26.12.08.14",
+  "version": "26.12.08.16",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-12-08T21:56:53.792Z",
-  "hash": "b022d9befc833b26c4944bfff1e25497163eb3561d5ecfc239680b8498b37748",
-  "build": 14
+  "modified": "2026-12-08T23:48:57.540Z",
+  "hash": "b08d745e353f98512bb5288388dfa1836f565393f192ae3fdec824b090552acd",
+  "build": 16
 }

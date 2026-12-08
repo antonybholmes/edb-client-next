@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Bug fixes and updates.
 - Admin jobs now uses a resizable table.
 - Fixed export of tables not working properly when no row index given.
 

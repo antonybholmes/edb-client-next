@@ -149,7 +149,7 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
                     onDoubleClick={() => header.column.resetSize()}
                     onMouseDown={header.getResizeHandler()}
                     onTouchStart={header.getResizeHandler()}
-                    className={`absolute z-10 -right-0.5 top-0 h-full cursor-col-resize touch-none select-none w-1 bg-red-500 opacity-0 hover:opacity-100 ${
+                    className={`absolute z-10 -right-0.5 top-0 h-full cursor-col-resize touch-none select-none w-1 bg-background rounded-full border border-foreground opacity-0 hover:opacity-100 ${
                       table.options.columnResizeDirection
                     } ${header.column.getIsResizing() ? 'opacity-100 cursor-col-resize' : ''}`}
                     style={{

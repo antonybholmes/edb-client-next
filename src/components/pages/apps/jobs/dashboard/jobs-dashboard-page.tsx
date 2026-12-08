@@ -45,12 +45,12 @@ import {
 } from './jobs-store'
 import APP_INFO from './manifest.json'
 
-const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
+export const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
 
-const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
+export const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
   submitted: { bg: 'bg-amber-100', text: 'text-amber-500' },
   dispatched: { bg: 'bg-purple-200', text: 'text-purple-500' },
-  running: { bg: 'bg-amber-100', text: 'text-amber-500' },
+  started: { bg: 'bg-amber-100', text: 'text-amber-500' },
   completed: { bg: 'bg-emerald-100', text: 'text-emerald-600' },
   error: { bg: 'bg-destructive', text: 'text-white' },
   canceled: { bg: 'bg-destructive', text: 'text-white' },
@@ -339,7 +339,7 @@ export function StatusBadge({ job }: { job: IJob }) {
         STATUS_COLOR[job.status].bg
       )}
     >
-      {job.status === 'running' && (
+      {job.status === 'started' && (
         <SpinningIcon>
           <RefreshCw size={14} strokeWidth={2} className="text-amber-500" />
         </SpinningIcon>
@@ -437,7 +437,7 @@ export function SummaryCards({ jobs }: { jobs: IJob[] }) {
 
 export function RunningCard({ jobs }: { jobs: IJob[] }) {
   const runningJobs = useMemo(
-    () => jobs.filter((job) => job.status === 'running'),
+    () => jobs.filter((job) => job.status === 'started'),
     [jobs]
   )
   return (

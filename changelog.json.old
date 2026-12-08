@@ -4043,6 +4043,10 @@
         {
           "msg": "Fixed export of tables not working properly when no row index given",
           "date": "2026-12-08T19:06:24.903Z"
+        },
+        {
+          "msg": "Admin jobs now uses a resizable table",
+          "date": "2026-12-08T21:56:55.116Z"
         }
       ]
     },
