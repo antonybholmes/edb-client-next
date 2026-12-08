@@ -294,10 +294,9 @@ export function findInSeries(
   opts: { caseInsensitive?: boolean } = {}
 ): number[] {
   if (typeof row === 'number') {
-    console.log('findInSeries ss', series, row, opts)
-    return row > -1 && row < series.size ? [row] : []
+    return [row] // > -1 && row < series.size ? [row] : []
   }
-  console.log('findInSeries', series, row, opts)
+
   return whereStrStartsWith(series.strs, row.toString(), opts)
 }
 

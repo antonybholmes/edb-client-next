@@ -39,10 +39,6 @@ export class AnnotationDataFrame extends BaseDataFrame {
     if (rowObs) {
       this._rowObs = rowObs
     } else {
-      console.log(
-        'No rowObs provided, creating default rowObs with index length:',
-        this._data.shape[0]
-      )
       this._rowObs = new ColDataFrame({
         data: [makeIndex(index, this._data.shape[0])],
         columns: [DEFAULT_INDEX_NAME],

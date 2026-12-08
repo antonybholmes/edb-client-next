@@ -57,11 +57,13 @@ export abstract class BaseIndex<T extends Cell> {
 
   /**
    * Returns the number of elements in the index.
+   * Must be implemented by subclasses to
+   * return the number of elements in the index.
    */
   abstract get length(): number
 
   /**
-   * Synonym for length
+   * Synonym for length.
    */
   get size(): number {
     return this.length

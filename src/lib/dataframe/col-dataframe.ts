@@ -58,9 +58,9 @@ export class ColDataFrame extends BaseDataFrame {
       )
     }
 
-    const isIndex = data.some((d: unknown) => d instanceof Index)
+    const isAllIndexes = data.some((d: unknown) => d instanceof Index)
 
-    if (isIndex && !data.every((d) => d instanceof Index)) {
+    if (isAllIndexes && !data.every((d) => d instanceof Index)) {
       throw new Error(
         'All columns must be an index if the first column is an index'
       )
@@ -72,7 +72,7 @@ export class ColDataFrame extends BaseDataFrame {
       this._data = (data as Series<Cell, Cell>[]).map((s: Series<Cell, Cell>) =>
         seriesToIndex(s)
       )
-    } else if (isIndex) {
+    } else if (isAllIndexes) {
       // array of series to be made column wise
 
       this._data = data as Index<Cell>[]
@@ -102,10 +102,6 @@ export class ColDataFrame extends BaseDataFrame {
     if (index) {
       this._index = index instanceof Index ? index : new DataIndex(index)
     } else {
-      console.log(
-        'No index provided, creating empty index with length:',
-        this._data[0]!.length
-      )
       this._index = new EmptyNumIndex(this._data[0]!.length)
     }
 

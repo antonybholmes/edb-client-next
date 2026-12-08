@@ -113,8 +113,6 @@ export class DataFrameWriter {
     const rowMetaN = df.rowObs.shape[1]
     const colMetaN = df.colVars.shape[1]
 
-    console.log('AnnotationDataFrame toString called with df:', df, this._index)
-
     if (this._index) {
       ret = range(df.shape[0]).map((ri) =>
         [
@@ -127,8 +125,6 @@ export class DataFrameWriter {
         ].join(this._sep)
       )
     } else {
-      console.log(df.row(2))
-
       ret = range(df.shape[0]).map((ri) =>
         df
           .row(ri)!
@@ -136,8 +132,6 @@ export class DataFrameWriter {
           .join(this._sep)
       )
     }
-
-    console.log('ret', ret)
 
     // add header if required
     if (this._header) {
