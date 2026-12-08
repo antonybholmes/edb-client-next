@@ -323,7 +323,7 @@ export function useGsea(): Omit<
       console.error('Failed to load GSEA zip:', error)
 
       openDialog({
-        type: 'error',
+        variant: 'error',
         payload: { content: 'Failed to load GSEA zip' },
       })
     }

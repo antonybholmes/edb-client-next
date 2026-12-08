@@ -79,7 +79,7 @@ function GenesetItem({
         <button
           onClick={() => {
             openDialog({
-              type: 'warning',
+              variant: 'warning',
               payload: {
                 title: 'Delete Gene Set',
                 content: `Are you sure you want to delete the ${geneset.name} gene set?`,
@@ -302,7 +302,7 @@ export function GenesetPropsPanel() {
           <button
             onClick={() =>
               openDialog({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   content: 'Are you sure you want to clear all gene sets?',
                   callback: (response) => {

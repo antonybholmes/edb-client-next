@@ -169,7 +169,7 @@ export function NodesDisplayPropsPanel() {
 
               onClick={() =>
                 openDialog({
-                  type: 'warning',
+                  variant: 'warning',
                   payload: {
                     title: APP_INFO.name,
                     content: 'Are you sure you want to clear all the entries?',

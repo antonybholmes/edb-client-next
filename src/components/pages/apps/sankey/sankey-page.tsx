@@ -229,7 +229,7 @@ export function SankeyPage() {
                     title={TEXT_SAVE_TABLE}
                     onClick={() => {
                       openDialog({
-                        type: 'save',
+                        variant: 'save',
                         payload: {
                           name: 'motifs',
                           callback: (data) => {

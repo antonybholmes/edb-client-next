@@ -61,7 +61,7 @@ function SortableGeneElem({ gene, index }: IGeneElemProps) {
             )}
             onClick={() => {
               openDialog({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   content: `Are you sure you want to delete ${gene.name}?`,
                   callback: (response) => {

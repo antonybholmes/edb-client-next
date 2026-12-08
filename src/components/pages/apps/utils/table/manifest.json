@@ -1,10 +1,10 @@
 {
   "name": "Table",
   "description": "A basic viewer for tabular data.",
-  "version": "26.12.02.498",
+  "version": "26.12.08.500",
   "color": "#000000",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-12-02T18:28:56.754Z",
-  "hash": "c04b4c13b1be09ce43391729e8575e31b0b34bfe0343e144f96ac09bca03976e",
-  "build": 498
+  "modified": "2026-12-08T21:56:53.893Z",
+  "hash": "05d6a335200df77565d35b7b513c6d785ca22232b037e7772c446bc5b6d5a609",
+  "build": 500
 }

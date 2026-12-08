@@ -4,7 +4,7 @@ import { ThemeLink } from '@/components/link/theme-link'
 import { BaseCol } from '@/layout/base-col'
 
 import LINKS from '@/about-links.json'
-import { AutoRowCol } from '@/components/layout/auto-row-col'
+import { AutoRowCol } from '@/components/layout/auto-col-row'
 import { LineSeparator } from '@/components/shadcn/ui/themed/baseui/dropdown-menu'
 
 import { ClientLayout } from '@/app/client-layout'

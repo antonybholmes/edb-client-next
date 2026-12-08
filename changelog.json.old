@@ -4035,5 +4035,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-12-07T15:17:06.382Z"
+  },
+  {
+    "version": "26.12.08",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Fixed export of tables not working properly when no row index given",
+          "date": "2026-12-08T19:06:24.903Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-08T19:06:24.903Z"
   }
 ]

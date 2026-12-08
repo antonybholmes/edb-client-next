@@ -1,0 +1,40 @@
+@reference "../../../../../app/globals.css";
+
+.jobsTable {
+  table {
+    @apply table-fixed text-sm;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  tr {
+    @apply border-border/70 border-b;
+    height: 30px;
+  }
+
+  th {
+    padding: 2px 4px;
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+    height: 30px;
+  }
+
+  td {
+    @apply truncate p-1;
+  }
+
+  .resizer.ltr {
+    right: 0;
+  }
+
+  .resizer.rtl {
+    left: 0;
+  }
+
+  .resizer.isResizing {
+    background: blue;
+    opacity: 1;
+  }
+}

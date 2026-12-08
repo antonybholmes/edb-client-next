@@ -61,7 +61,7 @@ export function AppInfoButton({
       onClick={() => {
         setModalVisible(true)
         openDialog({
-          type: 'alert',
+          variant: 'alert',
 
           payload: {
             type: 'default',

@@ -86,7 +86,7 @@ export function DataPanel() {
           )
         } else if (message.data === 'save') {
           openDialog({
-            type: 'save-table',
+            variant: 'save-table',
             payload: {
               callback: (data) => {
                 console.log(data)
@@ -114,7 +114,7 @@ export function DataPanel() {
       },
       onError: () => {
         openDialog({
-          type: 'alert',
+          variant: 'alert',
           payload: {
             title: 'Error opening file',
             content:
@@ -154,7 +154,7 @@ export function DataPanel() {
           menuCallback={(tab, action) => {
             if (action === TEXT_DELETE) {
               openDialog({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   title: 'Delete sheet',
                   content: `Are you sure you want to delete ${tab.name}?`,
@@ -166,7 +166,7 @@ export function DataPanel() {
                         // if user is removing the only remaining sheet, load an empty
                         // sheet into the UI
                         openDialog({
-                          type: 'alert',
+                          variant: 'alert',
                           payload: {
                             title: 'Cannot delete sheet',
                             content:

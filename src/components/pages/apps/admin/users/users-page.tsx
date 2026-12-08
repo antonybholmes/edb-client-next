@@ -270,7 +270,7 @@ export function AdminUsersPage() {
             title="Delete user"
             onClick={() => {
               openDialogs({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   title: 'Delete User',
                   content: `Are you sure you want to delete user ${props.getValue().username} (${props.getValue().id})?`,

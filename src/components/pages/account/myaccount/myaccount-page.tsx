@@ -218,7 +218,7 @@ export function MyAccountPage() {
       refreshSession()
 
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           title: 'Account',
           content:
@@ -227,7 +227,7 @@ export function MyAccountPage() {
       })
     } catch (err) {
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           title: 'Your account information could not be updated',
           type: 'warning',

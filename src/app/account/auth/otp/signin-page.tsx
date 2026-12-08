@@ -101,7 +101,7 @@ export function SignInPage() {
       safeRedirect(url)
     } catch (error) {
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           title: config.name,
           content:
@@ -151,7 +151,7 @@ export function SignInPage() {
         setOTPSent(true)
 
         openDialog({
-          type: 'alert',
+          variant: 'alert',
           payload: {
             title: config.name,
             content:
@@ -161,7 +161,7 @@ export function SignInPage() {
         })
       } catch (error) {
         openDialog({
-          type: 'alert',
+          variant: 'alert',
           payload: {
             title: 'We were unable to send you a code',
             content:
@@ -298,7 +298,7 @@ export function SignInPage() {
                     }
                   } else {
                     openDialog({
-                      type: 'alert',
+                      variant: 'alert',
                       payload: {
                         title: config.name,
                         content: 'Please enter your email address.',

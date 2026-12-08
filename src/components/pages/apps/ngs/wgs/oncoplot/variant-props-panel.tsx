@@ -173,7 +173,7 @@ export function VariantPropsPanel({ ref }: IDivProps) {
 
             onClick={() => {
               openDialog({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   content: 'Are you sure you want to reset all mutations?',
                   callback: (response) => {
@@ -207,7 +207,7 @@ export function VariantPropsPanel({ ref }: IDivProps) {
                     mutation={mutation}
                     setDelMutation={(mutation) => {
                       openDialog({
-                        type: 'warning',
+                        variant: 'warning',
                         payload: {
                           content: `Are you sure you want to delete the ${
                             mutation.name ? mutation.name : TEXT_UNLABELLED

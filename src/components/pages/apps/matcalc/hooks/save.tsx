@@ -62,7 +62,7 @@ export function useSaveAs() {
   const { open: openDialog } = useDialogs()
 
   openDialog({
-    type: 'save',
+    variant: 'save',
     payload: {
       callback: (data) => {
         save(data.name, data.format.ext)
@@ -90,7 +90,7 @@ export function useBasicSaveAs() {
 
   function saveAs(name: string = 'table') {
     openDialog({
-      type: 'save',
+      variant: 'save',
       payload: {
         name,
         callback: (data) => {
@@ -115,7 +115,7 @@ export function useSaveTxt() {
 
   function saveAs(data: string, name: string = 'data') {
     openDialog({
-      type: 'save',
+      variant: 'save',
       payload: {
         name,
         fileTypes: [TXT_FORMAT],

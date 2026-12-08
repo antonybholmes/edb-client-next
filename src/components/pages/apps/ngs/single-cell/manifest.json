@@ -2,9 +2,9 @@
   "name": "Single Cell",
   "description": "Explore Single Cell data.",
   "color": "#9966ff",
-  "version": "26.12.02.918",
+  "version": "26.12.08.920",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-12-02T18:28:56.752Z",
-  "hash": "58be0f39e700071393ad58e7095d1fdaec6c714a17ea93781aaa7ba12595be6d",
-  "build": 918
+  "modified": "2026-12-08T21:56:53.870Z",
+  "hash": "7c9602a2cb8697ab3cc1338cf19381d8bf13981c61143032383f25a9561d4d77",
+  "build": 920
 }

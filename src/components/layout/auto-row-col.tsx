@@ -29,8 +29,8 @@ export function AutoRowCol({
     <div
       className={cn(
         'gap-x-2 gap-y-1 flex',
-        { 'flex-col items-start': size.w < breakpoint },
-        { 'flex-row items-center': size.w >= breakpoint },
+        { 'flex-row items-center': size.w < breakpoint },
+        { 'flex-col items-start': size.w >= breakpoint },
         className
       )}
       ref={ref}

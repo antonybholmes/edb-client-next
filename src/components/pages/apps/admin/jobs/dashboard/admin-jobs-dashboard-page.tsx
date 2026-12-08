@@ -24,15 +24,13 @@ import { API_ADMIN_JOBS_URL } from '@/components/edb/edb'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { bearerHeaders } from '@/lib/http/urls'
 import { useQuery } from '@tanstack/react-query'
-import {
-  JobDetailsCard,
-  SummaryCards,
-} from '../../../jobs/dashboard/jobs-dashboard-page'
+import { SummaryCards } from '../../../jobs/dashboard/jobs-dashboard-page'
 import {
   IJob,
   IJobSearchResults,
   JobStatus,
 } from '../../../jobs/dashboard/jobs-store'
+import { JobsTable } from '../../../jobs/dashboard/jobs-table'
 import APP_INFO from './manifest.json'
 const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
 
@@ -45,7 +43,7 @@ const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
   canceled: { bg: 'bg-destructive', text: 'text-white' },
 }
 
-export function JobsDashboardPage() {
+export function AdminJobsDashboardPage() {
   const { setAppInfo } = useAppInfo()
 
   const [filteredJobs, setFilteredJobs] = useState<IJob[]>([])
@@ -125,13 +123,8 @@ export function JobsDashboardPage() {
       </HeaderPortal>
 
       <ShortcutLayout title="Jobs" signInRequired={false}>
-        <HCenterCol className=" gap-4">
-          <BaseCol className="gap-4 w-9/10 lg:w-8/10 2xl:w-7/10">
-            {/* <p>
-              Total jobs: {jobCount?.count ?? 0}, Page size:{' '}
-              {jobCount?.pageSize ?? 0}, Pages: {jobCount?.pages ?? 0}
-            </p> */}
-
+        <HCenterCol className="gap-4">
+          <BaseCol className="gap-4 w-9/10 lg:w-8/10 2xl:w-7/10 min-h-screen">
             <VCenterRow className="gap-x-2 justify-between">
               <VCenterRow>
                 <IconButton
@@ -194,13 +187,16 @@ export function JobsDashboardPage() {
               </VCenterRow>
             </VCenterRow>
             <SummaryCards jobs={jobSearchResults?.jobs ?? []} />
-            <ul className="flex flex-col gap-y-2">
+
+            {/* <ul className="flex flex-col gap-y-2">
               {(filteredJobs ?? []).map((job) => (
                 <li key={job.id}>
                   <JobDetailsCard job={job} />
                 </li>
               ))}
-            </ul>
+            </ul> */}
+
+            <JobsTable jobs={filteredJobs ?? []} />
           </BaseCol>
         </HCenterCol>
       </ShortcutLayout>
@@ -208,10 +204,10 @@ export function JobsDashboardPage() {
   )
 }
 
-export function JobsDashboardQueryPage() {
+export function AdminJobsDashboardQueryPage() {
   return (
     <ClientLayout>
-      <JobsDashboardPage />
+      <AdminJobsDashboardPage />
     </ClientLayout>
   )
 }

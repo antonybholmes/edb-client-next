@@ -34,7 +34,7 @@ export function useOpen() {
       },
       onError: (error) => {
         openDialog({
-          type: 'alert',
+          variant: 'alert',
           payload: {
             content: `${error}. Please check the file format and try again.`,
           },

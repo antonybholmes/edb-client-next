@@ -67,7 +67,7 @@ function AppInfo() {
           <LinkButton
             onClick={() => {
               openDialog({
-                type: 'alert',
+                variant: 'alert',
                 payload: {
                   type: 'default',
                   title: `About ${appInfo?.name}`,

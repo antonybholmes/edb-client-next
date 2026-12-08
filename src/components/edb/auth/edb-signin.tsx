@@ -512,7 +512,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
               aria-label={TEXT_SIGN_OUT}
               onClick={() =>
                 openDialog({
-                  type: 'warning',
+                  variant: 'warning',
                   payload: {
                     title: TEXT_SIGN_OUT,
                     content: 'Are you sure you want to sign out?',
@@ -621,7 +621,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
                   aria-label={TEXT_SIGN_OUT}
                   onClick={() => {
                     openDialog({
-                      type: 'warning',
+                      variant: 'warning',
                       payload: {
                         title: TEXT_SIGN_OUT,
                         content: 'Are you sure you want to sign out?',

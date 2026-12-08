@@ -1,9 +1,9 @@
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
 import {
-  API_CRISPR_JOBS,
+  API_CRISPR_JOBS_URL,
+  API_JOBS_URL,
   API_LIST_JOB_FILES_URL,
-  API_LIST_JOBS_URL,
-  API_TEST_JOBS,
+  API_TEST_JOBS_URL,
 } from '@/components/edb/edb'
 import { IDBEntity, IRecordStats } from '@/interfaces/database'
 import { httpFetch } from '@/lib/http/http-fetch'
@@ -75,7 +75,7 @@ export function useJobs() {
           }
 
           const res = await httpFetch.getJson<{ data: IJobSearchResults }>(
-            API_LIST_JOBS_URL,
+            API_JOBS_URL,
             {
               headers: bearerHeaders(accessToken),
             }
@@ -112,6 +112,27 @@ export function useJobs() {
     return downloadUrl
   }
 
+  async function deleteJob(id: string) {
+    const accessToken = await fetchAccessToken()
+
+    await httpFetch.delete(API_JOBS_URL + '/' + id, {
+      headers: bearerHeaders(accessToken),
+    })
+
+    refetchJobs()
+  }
+
+  async function deleteJobs(ids: string[]) {
+    const accessToken = await fetchAccessToken()
+
+    await httpFetch.delete(API_JOBS_URL, {
+      headers: bearerHeaders(accessToken),
+      body: JSON.stringify({ ids }),
+    })
+
+    refetchJobs()
+  }
+
   async function submitTestJob(name: string, file: File): Promise<IJob> {
     const formData = new FormData()
     formData.append('name', name)
@@ -119,7 +140,7 @@ export function useJobs() {
 
     const accessToken = await fetchAccessToken()
 
-    const res = await httpFetch.postJson<{ data: IJob }>(API_TEST_JOBS, {
+    const res = await httpFetch.postJson<{ data: IJob }>(API_TEST_JOBS_URL, {
       headers: bearerHeaders(accessToken),
       body: formData,
     })
@@ -135,7 +156,7 @@ export function useJobs() {
 
     const accessToken = await fetchAccessToken()
 
-    const res = await httpFetch.postJson<{ data: IJob }>(API_CRISPR_JOBS, {
+    const res = await httpFetch.postJson<{ data: IJob }>(API_CRISPR_JOBS_URL, {
       headers: bearerHeaders(accessToken),
       body: formData,
     })
@@ -148,6 +169,8 @@ export function useJobs() {
     //refetchJobCount,
     jobSearchResults,
     refetchJobs,
+    deleteJob,
+    deleteJobs,
     getJobFileUrl,
     submitTestJob,
     submitCrisprJob,

@@ -169,7 +169,7 @@ export function FilterPropsPanel() {
           <button
             onClick={() => {
               openDialog({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   title: 'Clear filter',
                   content: 'Are you sure you want to clear the filter?',

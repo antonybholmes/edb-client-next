@@ -438,7 +438,7 @@ function CollapseTreeNode({
               <DropdownMenuItem
                 onClick={() => {
                   openDialog({
-                    type: 'warning',
+                    variant: 'warning',
                     payload: {
                       title: `Delete ${tab.name}`,
                       content: `Are you sure you want to delete the ${tab.name} ${

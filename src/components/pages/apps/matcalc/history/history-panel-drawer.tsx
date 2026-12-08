@@ -32,7 +32,7 @@ export function HistoryDrawer() {
         <LinkButton
           onClick={() => {
             openDialog({
-              type: 'warning',
+              variant: 'warning',
               payload: {
                 title: 'Clear History',
                 content: 'Are you sure you want to clear the history?',

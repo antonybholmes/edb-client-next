@@ -121,7 +121,7 @@ export function HomeToolbar() {
       // })
 
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           content: 'You must load at least 1 geneset.',
           type: 'warning',
@@ -149,7 +149,7 @@ export function HomeToolbar() {
 
     if (sum(genesets.map((geneset) => geneset.genes.length)) === 0) {
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           content:
             'None of your gene sets appear to contain valid gene symbols. Please check your input and try again.',
@@ -187,7 +187,7 @@ export function HomeToolbar() {
 
     if (fullCollections.length < 1) {
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           content: 'You must select at least 1 collection to test.',
           type: 'warning',
@@ -232,7 +232,7 @@ export function HomeToolbar() {
         <ToolbarIconButton
           onClick={() => {
             openDialog({
-              type: 'save',
+              variant: 'save',
               payload: {
                 callback: (data) => {
                   basicSave(data.name, data.format.ext!)

@@ -46,7 +46,7 @@ export function DisplayPropsPanel() {
         <LinkButton
           onClick={() => {
             openDialog({
-              type: 'warning',
+              variant: 'warning',
               payload: {
                 title: 'Reset Settings',
                 content: 'Are you sure you want to reset all settings?',

@@ -362,7 +362,7 @@ function HubItems() {
                       className="text-foreground/50 hover:text-destructive trans-color"
                       onClick={() => {
                         openDialog({
-                          type: 'warning',
+                          variant: 'warning',
                           payload: {
                             content: `Are you sure you want to delete the "${hub.name}" hub?`,
                             callback: (response) => {

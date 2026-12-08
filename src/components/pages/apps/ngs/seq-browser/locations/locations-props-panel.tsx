@@ -44,7 +44,7 @@ function TrackItem({
 
   function deleteLocation() {
     openDialog({
-      type: 'warning',
+      variant: 'warning',
       payload: {
         content: 'Are you sure you want to remove this location?',
         callback: (response) => {
@@ -58,7 +58,7 @@ function TrackItem({
 
   function cannotDelete() {
     openDialog({
-      type: 'alert',
+      variant: 'alert',
       payload: {
         title: APP_INFO.name,
         content:

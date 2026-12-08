@@ -51,7 +51,7 @@ export function DeleteTrackGroupButton({ group }: { group: ITrackGroup }) {
     <button
       onClick={() => {
         openDialog({
-          type: 'warning',
+          variant: 'warning',
           payload: {
             content: `Are you sure you want to remove the ${group.name} track? This action cannot be undone.`,
             callback: (response) => {
@@ -90,7 +90,7 @@ export function DeleteTrackButton({
     <button
       onClick={() => {
         openDialog({
-          type: 'warning',
+          variant: 'warning',
           payload: {
             content: `Are you sure you want to remove the ${group.name} track? This action cannot be undone.`,
             callback: (response) => {
@@ -136,7 +136,7 @@ export function UngroupButton({ group }: { group: ITrackGroup }) {
     <button
       onClick={() => {
         openDialog({
-          type: 'warning',
+          variant: 'warning',
           payload: {
             content: 'Are you sure you want to ungroup the tracks?',
             callback: (response) => {

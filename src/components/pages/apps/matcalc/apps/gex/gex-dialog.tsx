@@ -293,7 +293,7 @@ export function GexDialog({ open = true, onResponse = undefined }: IProps) {
   async function fetchGex() {
     if (!technology) {
       openDialog({
-        type: 'warning',
+        variant: 'warning',
         payload: {
           title: appsConfig.matcalc.apps.gex.title,
           content: 'You must select a platform.',
@@ -307,7 +307,7 @@ export function GexDialog({ open = true, onResponse = undefined }: IProps) {
 
     if (genes.length === 0) {
       openDialog({
-        type: 'warning',
+        variant: 'warning',
         payload: {
           title: appsConfig.matcalc.apps.gex.title,
           content: 'You must enter some gene names.',
@@ -324,7 +324,7 @@ export function GexDialog({ open = true, onResponse = undefined }: IProps) {
 
     if (selectedDatasets.length === 0) {
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           title: appsConfig.matcalc.apps.gex.title,
           content: 'You must select a dataset.',
@@ -339,7 +339,7 @@ export function GexDialog({ open = true, onResponse = undefined }: IProps) {
 
       if (!accessToken) {
         openDialog({
-          type: 'alert',
+          variant: 'alert',
           payload: {
             title: appsConfig.matcalc.apps.gex.title,
             content:
@@ -587,7 +587,7 @@ export function GexDialog({ open = true, onResponse = undefined }: IProps) {
       console.error(e)
 
       openDialog({
-        type: 'warning',
+        variant: 'warning',
         payload: {
           title: appsConfig.matcalc.apps.gex.title,
           content:

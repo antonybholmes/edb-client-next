@@ -162,7 +162,7 @@ export function TracksPropsPanel() {
               title="Delete selected groups"
               onClick={() => {
                 openDialog({
-                  type: 'warning',
+                  variant: 'warning',
                   payload: {
                     title: APP_INFO.name,
                     content:

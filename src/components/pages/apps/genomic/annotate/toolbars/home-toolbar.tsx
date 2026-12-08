@@ -61,7 +61,7 @@ export function HomeToolbar() {
           addSheets([df], { message: `Annotated` })
         } else {
           openDialog({
-            type: 'alert',
+            variant: 'alert',
             payload: {
               content: capitalizeFirstWord(error) + '.',
             },

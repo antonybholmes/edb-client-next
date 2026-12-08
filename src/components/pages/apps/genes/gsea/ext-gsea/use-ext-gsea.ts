@@ -26,7 +26,7 @@ export function useExtGsea() {
   function runExtGsea(callback: (plot: IExtGseaPlot) => void) {
     if (groups.length < 2) {
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           title: 'Extended GSEA',
           content: 'You need to create 2 groups/phenotypes.',
@@ -37,7 +37,7 @@ export function useExtGsea() {
 
     if (genesets.length < 2) {
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           title: 'Extended GSEA',
           content: 'You need to create 2 gene sets.',

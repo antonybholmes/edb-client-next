@@ -2,9 +2,9 @@
   "name": "Pathway",
   "description": "Pathway enrichment",
   "color": "#6495ED",
-  "version": "26.12.02.934",
+  "version": "26.12.08.936",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-12-02T18:28:56.747Z",
-  "hash": "0d2a6e0aa626c7191e70a49d440e9c9a6b34b53fd73d7e6d842807a9419cf4ef",
-  "build": 934
+  "modified": "2026-12-08T21:56:53.810Z",
+  "hash": "b6a8c8a24d26cc1b7ac8519caf9a23b0eb3ea33638e09736313bac55ec063478",
+  "build": 936
 }

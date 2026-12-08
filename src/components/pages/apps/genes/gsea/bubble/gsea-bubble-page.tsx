@@ -286,7 +286,7 @@ export function GseaBubblePage() {
                     title={TEXT_SAVE_TABLE}
                     onClick={() => {
                       openDialog({
-                        type: 'save',
+                        variant: 'save',
                         payload: {
                           name: 'gsea-bubble',
                           callback: (data) => {

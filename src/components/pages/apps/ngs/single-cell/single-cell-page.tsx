@@ -395,7 +395,7 @@ export function SingleCellPage() {
                     title={TEXT_SAVE_TABLE}
                     onClick={() => {
                       openDialog({
-                        type: 'save',
+                        variant: 'save',
                         payload: {
                           name: sheets[0].name,
                           callback: (data) => {

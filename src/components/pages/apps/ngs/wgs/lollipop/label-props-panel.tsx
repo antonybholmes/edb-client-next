@@ -151,7 +151,7 @@ export function LabelPropsPanel({ ref }: IDivProps) {
             // ripple={false}
             onClick={() => {
               openDialog({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   content: 'Are you sure you want to clear all labels?',
                   callback: (response) => {
@@ -241,7 +241,7 @@ export function LabelPropsPanel({ ref }: IDivProps) {
                         )}
                         onClick={() => {
                           openDialog({
-                            type: 'warning',
+                            variant: 'warning',
                             payload: {
                               content:
                                 'Are you sure you want to delete this label?',

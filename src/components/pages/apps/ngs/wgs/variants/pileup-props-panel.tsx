@@ -45,7 +45,7 @@ export function PileupPropsPanel({ ref }: IProps) {
         <LinkButton
           onClick={() => {
             openDialog({
-              type: 'warning',
+              variant: 'warning',
               payload: {
                 title: TEXT_RESET,
                 content: 'Are you sure you want to reset all settings?',

@@ -368,7 +368,7 @@ export function MoreColors({ cp }: { cp: IColorPickerProps }) {
     <DropdownMenuItem
       onClick={() => {
         openDialog({
-          type: 'color',
+          variant: 'color',
           payload: {
             cp,
 

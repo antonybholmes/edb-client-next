@@ -51,7 +51,7 @@ export function SVGSaveProvider({ children }: IChildrenProps) {
   const saveAs = useCallback(
     (name: string) => {
       openDialog({
-        type: 'save-image',
+        variant: 'save-image',
         payload: {
           //title: `Save ${name} As`,
           name: name,

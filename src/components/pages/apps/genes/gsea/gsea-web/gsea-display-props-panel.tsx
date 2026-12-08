@@ -61,7 +61,7 @@ export function GseaDisplayPropsPanel() {
         <LinkButton
           onClick={() => {
             openDialog({
-              type: 'warning',
+              variant: 'warning',
               payload: {
                 title: APP_INFO.name,
 

@@ -444,7 +444,7 @@ export function VariantsPage() {
                         title="Download variant table to local file"
                         onClick={() => {
                           openDialog({
-                            type: 'save',
+                            variant: 'save',
                             payload: {
                               name: 'variants',
                               callback: (data: ISaveAsResponse) => {

@@ -90,7 +90,7 @@ type DialogType = keyof DialogTypeMap
 interface IDialog<T extends DialogType> {
   id: string
   time: number
-  type: T
+  variant: T
   payload: DialogTypeMap[T]
 }
 
@@ -221,7 +221,7 @@ export function useDialogs() {
 }
 
 function dialogRenderer(dialog: BuiltInDialog, close: ApplyToDialog) {
-  switch (dialog.type) {
+  switch (dialog.variant) {
     // case 'open': {
     //   const { fileTypes, callback } = dialog.payload
 
@@ -439,7 +439,7 @@ export function DialogsRoot({ filter = [] }: IProps) {
     return dialog.render(() => close(dialog.id))
   }
 
-  if (filter.length > 0 && !filter.includes(dialog.type)) {
+  if (filter.length > 0 && !filter.includes(dialog.variant)) {
     return null
   }
 

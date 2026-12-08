@@ -48,7 +48,7 @@ export function VariantPropsPanel({ ref }: IDivProps) {
         <LinkButton
           onClick={() => {
             openDialog({
-              type: 'alert',
+              variant: 'alert',
               payload: {
                 title: APP_INFO.name,
                 content:

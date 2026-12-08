@@ -82,7 +82,7 @@ export function AnnotateDialog({ selection, onResponse }: IProps) {
           onResponse?.(TEXT_OK, df)
         } else {
           openDialog({
-            type: 'alert',
+            variant: 'alert',
             payload: {
               content: capitalizeFirstWord(error) + '.',
             },

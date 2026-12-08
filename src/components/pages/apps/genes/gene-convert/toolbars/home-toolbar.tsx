@@ -86,7 +86,7 @@ export function HomeToolbar() {
         <ToolbarIconButton
           onClick={() => {
             openDialog({
-              type: 'save',
+              variant: 'save',
               payload: {
                 callback: (data) => {
                   save(data.format.ext)

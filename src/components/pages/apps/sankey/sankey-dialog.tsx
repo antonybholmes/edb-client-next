@@ -66,7 +66,7 @@ export function SankeyDialog({
       onResponse?.(TEXT_OK, plot)
     } catch (e) {
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           title: 'Error creating Sankey Plot',
           content: (e as Error).message,

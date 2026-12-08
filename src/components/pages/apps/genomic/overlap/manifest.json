@@ -2,9 +2,9 @@
   "name": "Overlap",
   "description": "Overlap sets of genomic coordinates.",
   "color": "#008080",
-  "version": "26.12.02.574",
+  "version": "26.12.08.576",
   "copyright": "(C) ${START_YEAR:2025} Antony Holmes",
-  "modified": "2026-12-02T18:28:56.748Z",
-  "hash": "31594802b8f5e9bc66bd764b10336c9eff48f99d60c37ee1ddc87dbcbc8963c8",
-  "build": 574
+  "modified": "2026-12-08T21:56:53.813Z",
+  "hash": "530730199fb153281cecf268af7b0a5bbdfc80599db7e8c6f933625d7ca45b00",
+  "build": 576
 }

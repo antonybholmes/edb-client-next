@@ -63,7 +63,7 @@ export function VennLists() {
           size="xs"
           onClick={() => {
             openDialog({
-              type: 'warning',
+              variant: 'warning',
               payload: {
                 content: `Are you sure you want to remove all lists?`,
                 callback: (response) => {
@@ -88,7 +88,7 @@ export function VennLists() {
                   <button
                     onClick={() => {
                       openDialog({
-                        type: 'warning',
+                        variant: 'warning',
                         payload: {
                           content: `Are you sure you want to remove '${vennList.name}'?`,
                           callback: (response) => {

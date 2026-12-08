@@ -231,7 +231,7 @@ function OverlapPage() {
               menuCallback={(tab: ITab, action: string) => {
                 if (action === 'Delete') {
                   openDialog({
-                    type: 'warning',
+                    variant: 'warning',
                     payload: {
                       content: 'Are you sure you want to delete this sheet?',
                       callback: (response) => {

@@ -55,7 +55,7 @@ function PlotItem({ geneset, index }: { geneset: IGeneSet; index: number }) {
           <button
             onClick={() => {
               openDialog({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   title: 'Delete Plot',
                   content: `Are you sure you want to delete the ${geneset.name} plot?`,
@@ -155,7 +155,7 @@ export function PlotsPropsPanel() {
         <LinkButton
           onClick={() => {
             openDialog({
-              type: 'warning',
+              variant: 'warning',
               payload: {
                 title: 'Reset Plots',
                 content:

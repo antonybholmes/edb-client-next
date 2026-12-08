@@ -229,7 +229,7 @@ function LollipopPage() {
       //remove([{ app, file, sheet } as SheetPath]) // remove the offending sheet to prevent repeated errors
 
       openDialog({
-        type: 'alert',
+        variant: 'alert',
         payload: {
           title: APP_INFO.name,
           content: error instanceof Error ? error.message : String(error),

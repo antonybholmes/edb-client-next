@@ -225,7 +225,7 @@ function GroupRowItem({
           <button
             onClick={() =>
               openDialog({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   content: `Are you sure you want to delete the ${groupRow.name} group?`,
                   callback: (response) => {
@@ -305,7 +305,7 @@ function GroupItem({
         <button
           onClick={() =>
             openDialog({
-              type: 'warning',
+              variant: 'warning',
               payload: {
                 content: `Are you sure you want to delete the ${group.name} group?`,
                 callback: (response) => {
@@ -465,7 +465,7 @@ export function GroupPropsPanel() {
             <ToolbarIconButton
               onClick={() => {
                 openDialog({
-                  type: 'save',
+                  variant: 'save',
                   payload: {
                     title: 'Save Groups As',
                     name: 'groups',
@@ -512,7 +512,7 @@ export function GroupPropsPanel() {
           <button
             onClick={() =>
               openDialog({
-                type: 'warning',
+                variant: 'warning',
                 payload: {
                   content: 'Are you sure you want to clear all groups?',
                   callback: (response) => {

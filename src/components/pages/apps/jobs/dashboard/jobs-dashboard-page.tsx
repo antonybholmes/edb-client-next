@@ -12,11 +12,13 @@ import {
 
 import { ClientLayout } from '@/app/client-layout'
 
+import { useDialogs } from '@/components/dialogs/dialogs'
 import { useAppInfo } from '@/components/edb/edb-settings'
 import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { SpinningIcon } from '@/components/icons/spinning-icon'
+import { TrashIcon } from '@/components/icons/trash-icon'
 import { BaseCol } from '@/components/layout/base-col'
 import { HCenterCol } from '@/components/layout/h-center-col'
 import { VCenterRow } from '@/components/layout/v-center-row'
@@ -42,6 +44,7 @@ import {
   useJobs,
 } from './jobs-store'
 import APP_INFO from './manifest.json'
+
 const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
 
 const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
@@ -60,7 +63,7 @@ export function JobsDashboardPage() {
   const [search, setSearch] = useState<string>('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
 
-  const { jobSearchResults, refetchJobs } = useJobs()
+  const { jobSearchResults, refetchJobs, deleteJob, deleteJobs } = useJobs()
 
   useEffect(() => {
     setAppInfo(APP_INFO)
@@ -208,7 +211,11 @@ export function JobsDashboardPage() {
 }
 
 export function JobDetailsCard({ job }: { job: IJob }) {
+  const { open: openDialog } = useDialogs()
+
   const { getJobFileUrl } = useJobs()
+
+  const { deleteJob, refetchJobs } = useJobs()
 
   const inputFiles = useMemo(
     () => job.files.filter((file) => file.role === 'input'),
@@ -237,65 +244,62 @@ export function JobDetailsCard({ job }: { job: IJob }) {
           >
             {capitalCase(job.type)}
           </VCenterRow>
-
-          <VCenterRow
-            className={cn(
-              'px-2 h-7 rounded-full text-xs gap-1',
-              STATUS_COLOR[job.status].text,
-              STATUS_COLOR[job.status].bg
-            )}
-          >
-            {job.status === 'running' && (
-              <SpinningIcon>
-                <RefreshCw
-                  size={14}
-                  strokeWidth={2}
-                  className="text-amber-500"
-                />
-              </SpinningIcon>
-            )}
-
-            {job.status === 'completed' && (
-              <span className="aspect-square rounded-full bg-emerald-500 text-white p-0.5 ">
-                <Check size={12} strokeWidth={3} />
-              </span>
-            )}
-            {capitalCase(job.status)}
-          </VCenterRow>
         </VCenterRow>
-        <div className="grid grid-cols-1 xl:grid-cols-5 gap-2">
-          <BaseCol className="col-span-2">
-            <VCenterRow className="gap-2">
-              <span className="text-sm">{job.id}</span>
-              <button onClick={() => navigator.clipboard.writeText(job.id)}>
-                <Copy className="text-foreground/50" size={16} />
-              </button>
-            </VCenterRow>
-            <span className="font-semibold">{job.name}</span>
-            <span className="text-sm text-foreground/50 tracking-tight">
-              {format(parseISO(job.createdAt), 'MMM d, yyyy HH:mm a')}
-            </span>
-          </BaseCol>
-          <div className="col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <div className="flex flex-col xl:flex-row gap-4">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-2">
             <BaseCol>
-              <span className="uppercase text-xs font-semibold text-foreground/50">
-                Inputs{inputFiles.length > 0 ? ` (${inputFiles.length})` : ''}
-              </span>
-              <span className="text-sm">
-                {inputFiles.map((file) => file.object.name).join(', ')}
+              <VCenterRow className="gap-2">
+                <span className="text-sm">{job.id}</span>
+                <button onClick={() => navigator.clipboard.writeText(job.id)}>
+                  <Copy className="text-foreground/50" size={16} />
+                </button>
+              </VCenterRow>
+              <span className="font-semibold">{job.name}</span>
+              <span className="text-sm text-foreground/50 tracking-tight">
+                {format(parseISO(job.createdAt), 'MMM d, yyyy HH:mm a')}
               </span>
             </BaseCol>
-            <BaseCol>
-              <span className="uppercase text-xs font-semibold text-foreground/50">
-                Outputs
-                {outputFiles.length > 0 ? ` (${outputFiles.length})` : ''}
-              </span>
-              <span className="text-sm">
-                {outputFiles.map((file) => (
-                  <PreFetchedLink key={file.object.name} file={file} />
-                ))}
-              </span>
-            </BaseCol>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <BaseCol>
+                <span className="uppercase text-xs font-semibold text-foreground/50">
+                  Inputs{inputFiles.length > 0 ? ` (${inputFiles.length})` : ''}
+                </span>
+                <span className="text-sm">
+                  {inputFiles.map((file) => file.object.name).join(', ')}
+                </span>
+              </BaseCol>
+              <BaseCol>
+                <span className="uppercase text-xs font-semibold text-foreground/50">
+                  Outputs
+                  {outputFiles.length > 0 ? ` (${outputFiles.length})` : ''}
+                </span>
+                <span className="text-sm">
+                  {outputFiles.map((file) => (
+                    <PreFetchedLink key={file.object.name} file={file} />
+                  ))}
+                </span>
+              </BaseCol>
+            </div>
+          </div>
+          <div className="flex flex-row lg:flex-col gap-4">
+            <button
+              className="trans-color text-foreground/50 hover:text-destructive"
+              onClick={() => {
+                openDialog({
+                  variant: 'warning',
+                  payload: {
+                    title: 'Confirm Delete',
+                    content: 'Are you sure you want to delete this job?',
+                    callback: () => {
+                      deleteJob(job.id)
+                    },
+                  },
+                })
+              }}
+            >
+              <TrashIcon />
+            </button>
           </div>
         </div>
       </BaseCol>
@@ -323,6 +327,31 @@ export function JobDetailsCard({ job }: { job: IJob }) {
         </VCenterRow>
       )}
     </BaseCol>
+  )
+}
+
+export function StatusBadge({ job }: { job: IJob }) {
+  return (
+    <VCenterRow
+      className={cn(
+        'px-2 h-7 rounded-full text-xs gap-1 grow-0',
+        STATUS_COLOR[job.status].text,
+        STATUS_COLOR[job.status].bg
+      )}
+    >
+      {job.status === 'running' && (
+        <SpinningIcon>
+          <RefreshCw size={14} strokeWidth={2} className="text-amber-500" />
+        </SpinningIcon>
+      )}
+
+      {job.status === 'completed' && (
+        <span className="aspect-square rounded-full bg-emerald-500 text-white p-0.5 ">
+          <Check size={12} strokeWidth={3} />
+        </span>
+      )}
+      {capitalCase(job.status)}
+    </VCenterRow>
   )
 }
 

@@ -211,7 +211,7 @@ export function AnnotationPage() {
                     },
                     onError: () => {
                       openDialog({
-                        type: 'warning',
+                        variant: 'warning',
                         payload: {
                           content:
                             'Your files could not be opened. Check they are formatted correctly.',

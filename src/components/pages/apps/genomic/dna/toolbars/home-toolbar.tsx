@@ -77,7 +77,7 @@ export function HomeToolbar() {
           title={TEXT_SAVE_TABLE}
           onClick={() =>
             openDialog({
-              type: 'save',
+              variant: 'save',
               payload: {
                 callback: (data) => {
                   save(data.name, data.format!.ext! as string)

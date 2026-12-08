@@ -29,7 +29,7 @@ export function useOpenFiles(opts: { mode?: AppendMode } = {}) {
       },
       onError: () => {
         openDialog({
-          type: 'alert',
+          variant: 'alert',
           payload: {
             type: 'error',
             title: 'File Open Error',

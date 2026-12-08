@@ -124,7 +124,7 @@ export function HomeToolbar() {
           arial-label="Save to local file"
           onClick={() => {
             openDialog({
-              type: 'save',
+              variant: 'save',
               payload: {
                 name: 'rev-comp',
                 fileTypes: [FASTA_FILE_TYPE, FILE_FORMAT_JSON],

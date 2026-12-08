@@ -53,7 +53,7 @@ export function useSettingsTabs(): Omit<ISettingsTabStore, 'setVisible'> & {
     setVisible(true)
 
     openDialog({
-      type: 'settings',
+      variant: 'settings',
       payload: {
         callback: () => {
           setVisible(false)

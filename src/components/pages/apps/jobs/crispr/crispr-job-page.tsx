@@ -184,7 +184,7 @@ export function CrisprJobPage() {
                     onClick={async () => {
                       if (!selectedFile) {
                         openDialog({
-                          type: 'error',
+                          variant: 'error',
                           payload: {
                             title: APP_INFO.name,
                             content: 'You must select an input file.',
@@ -197,7 +197,7 @@ export function CrisprJobPage() {
                         const job = await submitCrisprJob(name, selectedFile)
 
                         openDialog({
-                          type: 'success',
+                          variant: 'success',
                           payload: {
                             title: APP_INFO.name,
                             content: (

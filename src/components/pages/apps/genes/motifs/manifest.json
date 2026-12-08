@@ -2,9 +2,9 @@
   "name": "Motifs",
   "description": "View motif logo plots.",
   "color": "#009933",
-  "version": "26.12.02.1046",
+  "version": "26.12.08.1048",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-12-02T18:28:56.747Z",
-  "hash": "f02fe8f3d93939fcdbfb86aca17d2912c1256f40b317059ddb06ca817f48b228",
-  "build": 1046
+  "modified": "2026-12-08T21:56:53.809Z",
+  "hash": "2d9f819b585e3046d95016bb3c6e58f643ba80d022ec65f89a470118d0e5ea85",
+  "build": 1048
 }

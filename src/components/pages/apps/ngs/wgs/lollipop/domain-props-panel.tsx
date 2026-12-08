@@ -389,7 +389,7 @@ export function DomainPropsPanel({ ref }: IDivProps) {
               // ripple={false}
               onClick={() => {
                 openDialog({
-                  type: 'warning',
+                  variant: 'warning',
                   payload: {
                     content: 'Are you sure you want to clear all features?',
                     callback: (response) => {
@@ -542,7 +542,7 @@ export function DomainPropsPanel({ ref }: IDivProps) {
                         return
                       }
                       openDialog({
-                        type: 'warning',
+                        variant: 'warning',
                         payload: {
                           content: `Are you sure you want to delete the ${
                             fd.name ? fd.name : TEXT_UNLABELLED
