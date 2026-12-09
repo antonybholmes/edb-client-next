@@ -19,17 +19,4 @@
   td {
     @apply truncate p-1;
   }
-
-  .resizer.ltr {
-    right: 0;
-  }
-
-  .resizer.rtl {
-    left: 0;
-  }
-
-  .resizer.isResizing {
-    background: blue;
-    opacity: 1;
-  }
 }

@@ -3,11 +3,11 @@
     "name": "Admin Jobs",
     "description": "Admin Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.08.16",
+    "version": "26.12.09.18",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-08T23:48:57.540Z",
-    "hash": "b08d745e353f98512bb5288388dfa1836f565393f192ae3fdec824b090552acd",
-    "build": 16
+    "modified": "2026-12-09T17:10:50.085Z",
+    "hash": "7888b4cc4310dd0b2755b8a89cfbc4b77063fe0ed7b48e72e976381c025973fd",
+    "build": 18
   },
   {
     "name": "Annotate",
@@ -159,11 +159,11 @@
     "name": "Jobs",
     "description": "Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.09.20",
+    "version": "26.12.09.22",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-09T13:49:17.563Z",
-    "hash": "f8a945a169c898eedc450af7b17435f41297441a8463ebdd56bca9e1e1bdc214",
-    "build": 20
+    "modified": "2026-12-09T17:10:50.089Z",
+    "hash": "4a4c3e85477d3468637d70041d1af825c1eab2526b29493f1ab2573eda2f2cf7",
+    "build": 22
   },
   {
     "name": "Lollipop",
@@ -316,12 +316,12 @@
   {
     "name": "Users",
     "description": "User dashboard for admins.",
-    "version": "26.12.08.30",
+    "version": "26.12.09.32",
     "color": "#000000",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-08T21:56:53.794Z",
-    "hash": "771433b0dab221aa014cb6e444f024f00ccc7661639baeaa3b43e2df54a0855e",
-    "build": 30
+    "modified": "2026-12-09T17:10:50.086Z",
+    "hash": "71492ae539780dfa0d29c0c1e22d82a64b631008e6c34559394450309b618868",
+    "build": 32
   },
   {
     "name": "Variants",

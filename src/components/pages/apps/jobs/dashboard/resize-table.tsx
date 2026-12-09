@@ -15,7 +15,15 @@ import styles from './resize-table.module.css'
 
 const features = tableFeatures({ columnResizingFeature, columnSizingFeature })
 
-export function ResizeTable<T>({ data, columns }: { data: T[]; columns: any }) {
+export function ResizeTable<T>({
+  data,
+  columns,
+  className,
+}: {
+  data: T[]
+  columns: any
+  className?: string
+}) {
   const [columnResizeMode] = React.useState<ColumnResizeMode>('onChange')
 
   const [columnResizeDirection] = React.useState<ColumnResizeDirection>('ltr')
@@ -42,8 +50,9 @@ export function ResizeTable<T>({ data, columns }: { data: T[]; columns: any }) {
   return (
     <BaseCol
       className={cn(
-        'bg-background border border-border/70 rounded-xl relative grow overflow-auto p-2',
-        styles.resizeTable
+        'bg-background border border-border/70 rounded-xl relative   grow overflow-auto p-2',
+        styles.resizeTable,
+        className
       )}
     >
       <table className="absolute" style={{ width: table.getCenterTotalSize() }}>

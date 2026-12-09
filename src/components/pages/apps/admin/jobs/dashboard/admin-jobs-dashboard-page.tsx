@@ -136,6 +136,7 @@ export function AdminJobsDashboardPage() {
                   onTextChange={setSearch}
                   className="text-xs w-80"
                   clear={() => setSearch('')}
+                  rounded="full"
                   w="none"
                 />
 
@@ -147,7 +148,8 @@ export function AdminJobsDashboardPage() {
                     }
                   }}
                   size="toolbar"
-                  className="font-medium text-xs"
+                  className="font-medium text-xs gap-px"
+                  rounded="full"
                   //variant="app-theme"
                 >
                   <GroupToggle
@@ -167,7 +169,7 @@ export function AdminJobsDashboardPage() {
                   </GroupToggle>
                   <GroupToggle
                     value="completed"
-                    className="w-18"
+                    className="w-20"
                     aria-label="Completed view"
                   >
                     Completed

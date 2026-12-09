@@ -21,24 +21,15 @@ import { TrashIcon } from '@/icons/trash-icon'
 import { VCenterRow } from '@/layout/v-center-row'
 import { Button } from '@/themed/baseui/button'
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/themed/table'
-import {
+  columnResizingFeature,
+  columnSizingFeature,
   createColumnHelper,
-  flexRender,
   tableFeatures,
-  useTable,
 } from '@tanstack/react-table'
 
 import { CenterCol } from '@/components/layout/center-col'
 
 import { BaseCol } from '@/layout/base-col'
-import { Card } from '@/themed/card'
 
 import { ClientLayout } from '@/app/client-layout'
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
@@ -57,12 +48,17 @@ import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { newUuid } from '@/lib/id'
 import { Toast } from '@base-ui/react/toast'
+import { ResizeTable } from '../../jobs/dashboard/resize-table'
 import APP_INFO from './manifest.json'
 import { UsersDialogsRoot, useUserDialogs } from './users-dialogs'
 
 interface IUserStats {
   users: number
 }
+
+const features = tableFeatures({ columnResizingFeature, columnSizingFeature })
+
+const columnHelper = createColumnHelper<typeof features, IEdbUser>()
 
 export function AdminUsersPage() {
   const [userStats, setUserStats] = useState<IUserStats | null>(null)
@@ -184,8 +180,6 @@ export function AdminUsersPage() {
 
   const features = tableFeatures({})
 
-  const columnHelper = createColumnHelper<typeof features, IEdbUser>()
-
   const columns = [
     columnHelper.accessor((row) => row, {
       id: 'user',
@@ -238,10 +232,10 @@ export function AdminUsersPage() {
       ),
     }),
 
-    columnHelper.accessor((row) => row, {
+    columnHelper.display({
       id: 'edit',
-      header: '',
-      cell: (props) => (
+      header: 'Actions',
+      cell: ({ row }) => (
         <VCenterRow className="gap-x-2 justify-end">
           <button
             title="Edit user"
@@ -250,7 +244,7 @@ export function AdminUsersPage() {
                 type: 'edit-user',
                 payload: {
                   title: 'Edit User',
-                  user: props.getValue(),
+                  user: row.original,
                   groups,
                   callback: (user: INewUser) => {
                     updateUser(user)
@@ -273,10 +267,10 @@ export function AdminUsersPage() {
                 variant: 'warning',
                 payload: {
                   title: 'Delete User',
-                  content: `Are you sure you want to delete user ${props.getValue().username} (${props.getValue().id})?`,
+                  content: `Are you sure you want to delete user ${row.original.username} (${row.original.id})?`,
                   callback: (r) => {
                     if (r === TEXT_OK) {
-                      deleteUser(props.getValue())
+                      deleteUser(row.original)
                     }
                   },
                 },
@@ -290,12 +284,6 @@ export function AdminUsersPage() {
       ),
     }),
   ]
-
-  const table = useTable({
-    features,
-    data: users,
-    columns,
-  })
 
   const smallColumns = [
     columnHelper.accessor((row) => row, {
@@ -355,12 +343,6 @@ export function AdminUsersPage() {
       ),
     }),
   ]
-
-  const smallTable = useTable({
-    features,
-    columns: smallColumns,
-    data: users,
-  })
 
   async function newUser(user: INewUser) {
     const accessToken = await fetchAccessToken()
@@ -476,75 +458,11 @@ export function AdminUsersPage() {
                   <PlusIcon /> <span>New User</span>
                 </Button>
               </VCenterRow>
-              <Card className="hidden xl:flex text-xs" variant="content">
-                <Table>
-                  <TableHeader>
-                    {table.getHeaderGroups().map((headerGroup) => {
-                      return (
-                        <TableRow key={headerGroup.id}>
-                          {headerGroup.headers.map((header) => (
-                            <TableHead key={header.id} colSpan={header.colSpan}>
-                              {flexRender(
-                                header.column.columnDef.header,
-                                header.getContext()
-                              )}
-                            </TableHead>
-                          ))}
-                        </TableRow>
-                      )
-                    })}
-                  </TableHeader>
-                  <TableBody>
-                    {table.getRowModel().rows.map((row) => (
-                      <TableRow key={row.id}>
-                        {row.getAllCells().map((cell) => (
-                          <TableCell key={cell.id} className="text-xs">
-                            {flexRender(
-                              cell.column.columnDef.cell,
-                              cell.getContext()
-                            )}
-                          </TableCell>
-                        ))}
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </Card>
-
-              <Card className="xl:hidden">
-                <Table>
-                  <TableHeader>
-                    {smallTable.getHeaderGroups().map((headerGroup) => {
-                      return (
-                        <TableRow key={headerGroup.id}>
-                          {headerGroup.headers.map((header) => (
-                            <TableHead key={header.id} colSpan={header.colSpan}>
-                              {flexRender(
-                                header.column.columnDef.header,
-                                header.getContext()
-                              )}
-                            </TableHead>
-                          ))}
-                        </TableRow>
-                      )
-                    })}
-                  </TableHeader>
-                  <TableBody>
-                    {smallTable.getRowModel().rows.map((row) => (
-                      <TableRow key={row.id}>
-                        {row.getAllCells().map((cell) => (
-                          <TableCell key={cell.id}>
-                            {flexRender(
-                              cell.column.columnDef.cell,
-                              cell.getContext()
-                            )}
-                          </TableCell>
-                        ))}
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </Card>
+              <ResizeTable
+                data={users}
+                columns={columns}
+                className="min-h-dvh"
+              />
             </BaseCol>
 
             <CenterCol>

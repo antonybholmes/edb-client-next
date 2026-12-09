@@ -4,7 +4,6 @@ import { Form, FormField } from '@/components/shadcn/ui/themed/baseui/form'
 import { TEXT_OK } from '@/consts'
 import { OKCancelDialog, type IModalProps } from '@/dialogs/ok-cancel-dialog'
 
-import { PropRow } from '@/components/dialogs/prop-row'
 import {
   NAME_PATTERN,
   PUBLIC_ID_REGEX,
@@ -20,6 +19,7 @@ import { useForm } from 'react-hook-form'
 import z from 'zod'
 
 import { IRBACGroup } from '@/components/edb/rbac'
+import { BaseCol } from '@/components/layout/base-col'
 import {
   PASSWORD_PATTERN,
   TEXT_PASSWORD_PATTERN_DESCRIPTION,
@@ -148,7 +148,7 @@ export function EditUserDialog({
     >
       <Form {...form}>
         <form
-          className="flex flex-col gap-y-4 text-sm"
+          className="grid grid-cols-4 items-center gap-4 text-sm"
           onSubmit={form.handleSubmit(onSubmit)}
         >
           <FormField
@@ -169,18 +169,26 @@ export function EditUserDialog({
             //   },
             // }}
             render={({ field }) => (
-              <PropRow title="First Name" labelW="md">
-                <Input
-                  h="lg"
-                  id="name"
-                  //label="First name"
-                  placeholder="First name"
-                  error={'name' in form.formState.errors}
-                  {...field}
-                />
+              <>
+                <label
+                  htmlFor="name"
+                  className="block font-medium text-sm mb-1"
+                >
+                  First Name
+                </label>
+                <BaseCol className="col-span-3">
+                  <Input
+                    h="lg"
+                    id="name"
+                    //label="First name"
+                    placeholder="First name"
+                    error={'name' in form.formState.errors}
+                    {...field}
+                  />
 
-                <FormInputError error={form.formState.errors.name} />
-              </PropRow>
+                  <FormInputError error={form.formState.errors.name} />
+                </BaseCol>
+              </>
             )}
           />
 
@@ -188,17 +196,25 @@ export function EditUserDialog({
             control={form.control}
             name="username"
             render={({ field }) => (
-              <PropRow title="Username" labelW="md">
-                <Input
-                  h="lg"
-                  id="username"
-                  //label="Username"
-                  placeholder="Username"
-                  error={'username' in form.formState.errors}
-                  {...field}
-                />
-                <FormInputError error={form.formState.errors.username} />
-              </PropRow>
+              <>
+                <label
+                  htmlFor="username"
+                  className="block font-medium text-sm mb-1"
+                >
+                  Username
+                </label>
+                <BaseCol className="col-span-3">
+                  <Input
+                    h="lg"
+                    id="username"
+                    //label="Username"
+                    placeholder="Username"
+                    error={'username' in form.formState.errors}
+                    {...field}
+                  />
+                  <FormInputError error={form.formState.errors.username} />
+                </BaseCol>
+              </>
             )}
           />
 
@@ -206,18 +222,26 @@ export function EditUserDialog({
             control={form.control}
             name="email"
             render={({ field }) => (
-              <PropRow title="Email" labelW="md">
-                <Input
-                  h="lg"
-                  id="email"
-                  //label="Email"
-                  placeholder="Email"
-                  error={'email' in form.formState.errors}
-                  {...field}
-                />
+              <>
+                <label
+                  htmlFor="email"
+                  className="block font-medium text-sm mb-1"
+                >
+                  Email
+                </label>
+                <BaseCol className="col-span-3">
+                  <Input
+                    h="lg"
+                    id="email"
+                    //label="Email"
+                    placeholder="Email"
+                    error={'email' in form.formState.errors}
+                    {...field}
+                  />
 
-                <FormInputError error={form.formState.errors.email} />
-              </PropRow>
+                  <FormInputError error={form.formState.errors.email} />
+                </BaseCol>
+              </>
             )}
           />
 
@@ -225,18 +249,26 @@ export function EditUserDialog({
             control={form.control}
             name="password"
             render={({ field }) => (
-              <PropRow title="Password" labelW="md">
-                <Input
-                  h="lg"
-                  id="password"
-                  error={'password' in form.formState.errors}
-                  type="password"
-                  //label={'Password'}
-                  placeholder="Password"
-                  {...field}
-                />
-                <FormInputError error={form.formState.errors.password} />
-              </PropRow>
+              <>
+                <label
+                  htmlFor="password"
+                  className="block font-medium text-sm mb-1"
+                >
+                  Password
+                </label>
+                <BaseCol className="col-span-3">
+                  <Input
+                    h="lg"
+                    id="password"
+                    error={'password' in form.formState.errors}
+                    type="password"
+                    //label={'Password'}
+                    placeholder="Password"
+                    {...field}
+                  />
+                  <FormInputError error={form.formState.errors.password} />
+                </BaseCol>
+              </>
             )}
           />
 
@@ -246,18 +278,26 @@ export function EditUserDialog({
             render={({ field }) => {
               if (field.value) {
                 return (
-                  <PropRow title="User Id" labelW="md">
-                    <Input
-                      h="lg"
-                      id="id"
-                      className="w-full"
-                      placeholder="User Id"
-                      //label="User Id"
-                      readOnly
-                      disabled
-                      {...field}
-                    />
-                  </PropRow>
+                  <>
+                    <label
+                      htmlFor="id"
+                      className="block font-medium text-sm mb-1"
+                    >
+                      User ID
+                    </label>
+                    <BaseCol className="col-span-3">
+                      <Input
+                        h="lg"
+                        id="id"
+                        className="w-full"
+                        placeholder="User Id"
+                        //label="User Id"
+                        readOnly
+                        disabled
+                        {...field}
+                      />
+                    </BaseCol>
+                  </>
                 )
               } else {
                 return <></>
@@ -288,28 +328,36 @@ export function EditUserDialog({
             control={form.control}
             name="selectedGroups"
             render={({ field }) => (
-              <PropRow title="Groups" labelW="md">
-                <ToggleGroup
-                  multiple={true}
-                  justify="start"
-                  //variant="outline"
-                  value={field.value}
-                  onValueChange={field.onChange}
-                  className="gap-x-1"
+              <>
+                <label
+                  htmlFor="selectedGroups"
+                  className="block font-medium text-sm mb-1"
                 >
-                  {groups.map((group) => {
-                    return (
-                      <GroupToggle
-                        value={group.id}
-                        key={group.id}
-                        className="text-xs px-2"
-                      >
-                        {group.name}
-                      </GroupToggle>
-                    )
-                  })}
-                </ToggleGroup>
-              </PropRow>
+                  Groups
+                </label>
+                <BaseCol className="col-span-3">
+                  <ToggleGroup
+                    multiple={true}
+                    justify="start"
+                    //variant="outline"
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    className="gap-x-1"
+                  >
+                    {groups.map((group) => {
+                      return (
+                        <GroupToggle
+                          value={group.id}
+                          key={group.id}
+                          className="text-xs px-2"
+                        >
+                          {group.name}
+                        </GroupToggle>
+                      )
+                    })}
+                  </ToggleGroup>
+                </BaseCol>
+              </>
             )}
           />
 
@@ -317,7 +365,17 @@ export function EditUserDialog({
             control={form.control}
             name="authProviders"
             render={({ field }) => (
-              <span>{field.value?.map((p) => p.name).join(', ')}</span>
+              <>
+                <label
+                  htmlFor="authProviders"
+                  className="block font-medium text-sm mb-1"
+                >
+                  Auth Providers
+                </label>
+                <BaseCol className="col-span-3">
+                  <span>{field.value?.map((p) => p.name).join(', ')}</span>
+                </BaseCol>
+              </>
             )}
           />
 
