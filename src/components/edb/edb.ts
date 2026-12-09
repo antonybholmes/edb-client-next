@@ -19,17 +19,6 @@ export interface IAuthProvider extends IDBEntity {
   updatedAt: string
 }
 
-// export interface IRBACEntity {
-//   id: string
-//   name: string
-// }
-
-// export interface IRBACPermission {
-//   id: string
-//   name: string
-//   //action: string
-// }
-
 export interface IEdbJwtPayload extends JwtPayload {
   userId: string
 }
@@ -43,7 +32,6 @@ export interface IResetJwtPayload extends IEdbJwtPayload {
 }
 
 export interface IBasicEdbUser {
-  //uuid: string
   username: string
   email: string
   name: string
@@ -65,9 +53,7 @@ export const DEFAULT_BASIC_EDB_USER: IBasicEdbUser = {
 // session for user info such as API keys that should not be
 // cached. These are stored in memory only in a context only
 // and are lost on a page refresh/change
-export interface IEdbUser extends IBasicEdbUser {
-  //id: number
-  id: string
+export interface IEdbUser extends IBasicEdbUser, IDBEntity {
   apiKeys: string[]
   isLocked: boolean
 }
@@ -152,11 +138,6 @@ export const OAUTH2_SUPABASE_SIGN_IN_PATH = `${OAUTH2_SUPABASE_PATH}/signin`
 export const OAUTH2_SUPABASE_SIGN_OUT_PATH = `${OAUTH2_SUPABASE_PATH}/sign-out`
 export const OAUTH2_SUPABASE_CALLBACK_PATH = `${OAUTH2_SUPABASE_PATH}/callback`
 
-//export const OAUTH2_SIGN_IN_PATH = `${OAUTH2_PATH}/signin`
-//export const OAUTH2_CALLBACK_ROUTE = `${OAUTH2_PATH}/callback`
-//export const OAUTH2_SIGN_OUT_ROUTE = `${OAUTH2_PATH}/sign-out`
-//export const OAUTH2_SIGNED_OUT_ROUTE = `${OAUTH2_PATH}/signed-out`
-
 export const EDB_ACCESS_TOKEN_COOKIE = `${config.appId}.access-token-v1`
 export const EDB_SESSION_COOKIE = `${config.appId}.session-v2`
 export const EDB_USER_COOKIE = `${config.appId}.user-v1`
@@ -167,26 +148,16 @@ export const AUTH0_TOOLKIT_LOGOUT_ROUTE = '/auth/logout'
 export const APP_ADMIN_USERS_ROUTE = `${APPS_ROUTE}/admin/users/dashboard`
 export const APP_ADMIN_JOBS_ROUTE = `${APPS_ROUTE}/admin/jobs/dashboard`
 
-//export const EDB_REFRESH_TOKEN_COOKIE = "edb-refresh-token"
-
-//export const EDB_NAME_COOKIE = "edb-name"
-//export const EDB_EMAIL_COOKIE = "edb-email"
-//export const EDB_USERNAME_COOKIE = "edb-username"
-//export const EDB_USER_INFO_COOKIE = "edb-user-info"
 export const APP_ACCOUNT_URL = `${APP_URL}/account`
-//export const APP_AUTH_URL = `${APP_ACCOUNT_URL}/auth`
+
 export const APP_HELP_API_URL = `${APP_URL}/api/help`
 
 export const APP_ACCOUNT_SIGN_IN_URL = `${APP_ACCOUNT_URL}/signin`
 
-//export const APP_ACCOUNT_SIGNED_IN_URL = `${APP_ACCOUNT_URL}/signedin`
-
 export const APP_MYACCOUNT_URL = `${APP_ACCOUNT_URL}/myaccount`
 export const APP_ACCOUNT_AUTH_URL = `${APP_ACCOUNT_URL}/auth`
 export const APP_VERIFY_EMAIL_URL = `${APP_ACCOUNT_AUTH_URL}/email/verify`
-//export const APP_ACCOUNT_AUTH_SIGNIN_CALLBACK_URL = `${APP_ACCOUNT_AUTH_URL}/signin/callback`
-//export const APP_ACCOUNT_AUTH_SIGN_OUT_URL = `${APP_ACCOUNT_AUTH_URL}/sign-out`
-//export const APP_ACCOUNT_AUTH_SIGN_OUT_CALLBACK_URL = `${APP_ACCOUNT_AUTH_SIGN_OUT_URL}/callback`
+
 export const APP_ACCOUNT_AUTH_SIGNED_OUT_URL = `${APP_ACCOUNT_AUTH_URL}/signed-out`
 
 export const APP_ACCOUNT_OAUTH2_URL = `${APP_ACCOUNT_AUTH_URL}/oauth2`
@@ -216,7 +187,6 @@ export const APP_ACCOUNT_OAUTH2_CLERK_SIGN_OUT_URL = `${APP_ACCOUNT_OAUTH2_CLERK
 export const APP_ACCOUNT_OAUTH2_SIGN_IN_URL = `${APP_ACCOUNT_OAUTH2_URL}/signin`
 export const APP_ACCOUNT_OAUTH2_CALLBACK_URL = `${APP_ACCOUNT_OAUTH2_URL}/callback`
 export const APP_ACCOUNT_OAUTH2_SIGN_OUT_URL = `${APP_ACCOUNT_OAUTH2_URL}/sign-out`
-//export const APP_ACCOUNT_OAUTH2_SIGNED_OUT_URL = `${APP_ACCOUNT_OAUTH2_URL}/signedout`
 
 export const APP_ADMIN_USERS_URL = `${APP_URL}/apps/admin/users`
 
@@ -246,16 +216,14 @@ export const API_DNA_GENOMES_URL = `${API_MODULES_URL}/dna/genomes`
 export const API_GENECONV_URL = `${API_MODULES_URL}/geneconv`
 
 export const API_WGS_URL = `${API_MODULES_URL}/wgs`
-//export const API_MUTATIONS_DATABASES_URL = `${API_MUTATIONS_URL}/datasets`
-//export const API_MUTATIONS_PILEUP_URL = `${API_MUTATIONS_URL}/pileup`
 
 export const API_ADMIN_URL = `${EDB_API_URL}/admin`
-//export const API_ADMIN_ROLES_URL = `${API_ADMIN_URL}/roles`
+
 export const API_ADMIN_GROUPS_URL = `${API_ADMIN_URL}/groups`
 export const API_ADMIN_USERS_URL = `${API_ADMIN_URL}/users`
 export const API_ADMIN_ADD_USER_URL = `${API_ADMIN_USERS_URL}/add`
 export const API_ADMIN_UPDATE_USER_URL = `${API_ADMIN_USERS_URL}/update`
-//export const API_ADMIN_DELETE_USER_URL = `${API_ADMIN_USERS_URL}/delete`
+
 export const API_ADMIN_USER_STATS_URL = `${API_ADMIN_USERS_URL}/stats`
 export const API_ADMIN_JOBS_URL = `${API_ADMIN_URL}/jobs`
 
