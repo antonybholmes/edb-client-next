@@ -27,9 +27,10 @@ export const TRANS_TIME_CLS = 'trans-300'
 export const TRANS_COLOR_CLS = cn(TRANS_TIME_CLS, 'transition-color')
 export const TRANS_OPACITY_CLS = cn(TRANS_TIME_CLS, 'transition-opacity')
 
-export const DRAG_OUTLINE_CLS =
-  'trans-color rounded-theme border-2 border-dashed border-transparent data-[drag=true]:bg-theme/5 data-[drag=true]:border-theme/20'
-
+export const DRAG_OUTLINE_CLS = cn(
+  'trans-color border-2 border-dashed border-transparent',
+  'data-[drag=true]:bg-app-theme/5 data-[drag=true]:border-app-theme/20'
+)
 //export const BUTTON_SM_W_CLS = 'w-7'
 //export const BUTTON_SM_H_CLS = 'h-7'
 //export const BUTTON_TOOLBAR_H_CLS = 'h-8'

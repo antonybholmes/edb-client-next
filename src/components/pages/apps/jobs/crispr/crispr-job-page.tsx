@@ -42,9 +42,9 @@ import { useSVG } from '@/providers/svg-provider'
 import { ResizableSidebar } from '@/components/sidebar/resizable-sidebar'
 
 import { useDialogs } from '@/components/dialogs/dialogs'
+import { FileDropZoneInput } from '@/components/file-dropzone-input'
 import { BaseCol } from '@/components/layout/base-col'
 import { VCenterRow } from '@/components/layout/v-center-row'
-import { CustomFileInput } from '@/components/pages/apps/jobs/dashboard/file-input'
 import { useJobs } from '@/components/pages/apps/jobs/dashboard/jobs-store'
 import { Button } from '@/components/shadcn/ui/themed/baseui/button'
 import { Input } from '@/components/shadcn/ui/themed/baseui/input'
@@ -170,7 +170,7 @@ export function CrisprJobPage() {
                 </VCenterRow>
                 <VCenterRow className="gap-2">
                   <span className="w-24 grow-0">File</span>
-                  <CustomFileInput
+                  <FileDropZoneInput
                     onFileSelect={(file) => {
                       console.log(file)
                       setSelectedFile(file)

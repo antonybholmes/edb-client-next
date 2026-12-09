@@ -1,17 +1,18 @@
 import { BaseCol } from '@/layout/base-col'
 import { ReactNode, useCallback } from 'react'
+import { CenterRow } from './layout/center-row'
 
 import { TEXT_DRAG_HERE } from '@/consts'
 import type { IDivProps } from '@/interfaces/div-props'
 import { cn } from '@/lib/shadcn-utils'
 import { DRAG_OUTLINE_CLS } from '@/theme'
+import { Plus } from 'lucide-react'
 import { useDropzone, type Accept } from 'react-dropzone'
-import { PlusIcon } from './icons/plus-icon'
-import { VCenterCol } from './layout/v-center-col'
 
 const FILE_DRAG_CLS = cn(
-  'flex flex-col justify-center items-center top-0 left-0 w-full h-full absolute z-(--z-overlay)',
-  'grow trans-opacity backdrop-blur-sm items-center gap-y-2 p-2 text-center',
+  'top-0 left-0 w-full h-full absolute z-(--z-overlay)',
+  'grow trans-opacity backdrop-blur-sm items-center gap-2',
+  'p-2 text-center pointer-events-none rounded-theme',
   DRAG_OUTLINE_CLS
 )
 
@@ -25,7 +26,7 @@ export interface IProps extends IDivProps, IFileDropProps {}
 
 export function FileDrag() {
   return (
-    <VCenterCol
+    <CenterRow
       className={FILE_DRAG_CLS}
       data-drag={true}
       // className={cn(
@@ -52,11 +53,11 @@ export function FileDrag() {
       // }}
       // {...props}
     >
-      <div>{TEXT_DRAG_HERE}</div>
-      <div className="bg-background overflow-hidden rounded-full">
-        <PlusIcon fill="white" />
-      </div>
-    </VCenterCol>
+      <span className="font-bold text-app-theme/80">{TEXT_DRAG_HERE}</span>
+      <span className="bg-app-theme/70 overflow-hidden rounded-full inline-flex items-center justify-center p-0.5">
+        <Plus size={18} className="text-white/80" />
+      </span>
+    </CenterRow>
   )
 }
 
@@ -77,19 +78,23 @@ export function FileDropZonePanel({
 }: IProps) {
   dragComp = dragComp ?? <FileDrag />
 
-  const onDrop = useCallback((acceptedFiles: File[]) => {
-    onFileDrop?.(acceptedFiles)
-  }, [])
+  const onDrop = useCallback(
+    (acceptedFiles: File[]) => {
+      onFileDrop?.(acceptedFiles)
+    },
+    [onFileDrop]
+  )
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     noClick: true,
+    noKeyboard: true,
     accept: fileTypes,
     onDrop,
   })
 
   return (
     <BaseCol {...getRootProps({ className: cn('relative', className) })}>
-      <input {...getInputProps()} aria-label="Drop files here" />
+      <input {...getInputProps({ 'aria-label': 'Drop files here' })} />
       {isDragActive && dragComp}
       {children}
     </BaseCol>
