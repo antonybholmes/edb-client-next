@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.09 (Dec, 2026)
+
+### Changed
+
+- Added more generic resize table for jobs.
+
+
 ## 26.12.08 (Dec, 2026)
 
 ### Changed

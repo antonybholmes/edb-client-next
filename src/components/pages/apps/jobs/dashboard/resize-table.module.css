@@ -1,6 +1,6 @@
 @reference "../../../../../app/globals.css";
 
-.jobsTable {
+.resizeTable {
   table {
     @apply table-fixed text-sm;
 

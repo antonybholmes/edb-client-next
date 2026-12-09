@@ -4056,5 +4056,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-12-08T19:06:24.903Z"
+  },
+  {
+    "version": "26.12.09",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Added more generic resize table for jobs",
+          "date": "2026-12-09T13:49:18.914Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-09T13:49:18.914Z"
   }
 ]
