@@ -316,12 +316,12 @@
   {
     "name": "Users",
     "description": "User dashboard for admins.",
-    "version": "26.12.09.32",
+    "version": "26.12.09.34",
     "color": "#000000",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-09T17:10:50.086Z",
-    "hash": "71492ae539780dfa0d29c0c1e22d82a64b631008e6c34559394450309b618868",
-    "build": 32
+    "modified": "2026-12-09T17:15:54.762Z",
+    "hash": "73676f779ffd595bb7e93e8f2b87cc43b4a351b2e3ad69553313d9a8d8e3dd22",
+    "build": 34
   },
   {
     "name": "Variants",

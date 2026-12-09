@@ -48,7 +48,8 @@ import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { newUuid } from '@/lib/id'
 import { Toast } from '@base-ui/react/toast'
-import { ResizeTable } from '../../jobs/dashboard/resize-table'
+
+import { ResizeTable } from '../../../jobs/dashboard/resize-table'
 import APP_INFO from './manifest.json'
 import { UsersDialogsRoot, useUserDialogs } from './users-dialogs'
 
@@ -60,7 +61,7 @@ const features = tableFeatures({ columnResizingFeature, columnSizingFeature })
 
 const columnHelper = createColumnHelper<typeof features, IEdbUser>()
 
-export function AdminUsersPage() {
+export function AdminUserDashboardPage() {
   const [userStats, setUserStats] = useState<IUserStats | null>(null)
 
   const [groups, setGroups] = useState<IRBACGroup[]>([])
@@ -177,8 +178,6 @@ export function AdminUsersPage() {
   //     ...user,
   //   })
   // }, [user])
-
-  const features = tableFeatures({})
 
   const columns = [
     columnHelper.accessor((row) => row, {
@@ -484,10 +483,10 @@ export function AdminUsersPage() {
   )
 }
 
-export function AdminUsersQueryPage() {
+export function AdminUserDashboardQueryPage() {
   return (
     <ClientLayout>
-      <AdminUsersPage />
+      <AdminUserDashboardPage />
     </ClientLayout>
   )
 }

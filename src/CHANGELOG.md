@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Admin users now a dashboard.
 - Bug fixes and updates.
 - Added more generic resize table for jobs.
 

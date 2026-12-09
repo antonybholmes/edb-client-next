@@ -164,7 +164,7 @@ export const EDB_USER_COOKIE = `${config.appId}.user-v1`
 export const AUTH0_TOOLKIT_LOGIN_ROUTE = '/auth/login'
 export const AUTH0_TOOLKIT_LOGOUT_ROUTE = '/auth/logout'
 
-export const APP_ADMIN_USERS_ROUTE = `${APPS_ROUTE}/admin/users`
+export const APP_ADMIN_USERS_ROUTE = `${APPS_ROUTE}/admin/users/dashboard`
 export const APP_ADMIN_JOBS_ROUTE = `${APPS_ROUTE}/admin/jobs/dashboard`
 
 //export const EDB_REFRESH_TOKEN_COOKIE = "edb-refresh-token"
