@@ -4,7 +4,7 @@ import { ThemeLink } from '@/components/link/theme-link'
 import { BaseCol } from '@/layout/base-col'
 
 import LINKS from '@/about-links.json'
-import { AutoRowCol } from '@/components/layout/auto-col-row'
+import { AutoColRow } from '@/components/layout/auto-col-row'
 import { LineSeparator } from '@/components/shadcn/ui/themed/baseui/dropdown-menu'
 
 import { ClientLayout } from '@/app/client-layout'
@@ -80,7 +80,7 @@ export function InfoPage({ children }: IChildrenProps) {
               </VCenterCol>
             </VCenterRow>
             <LineSeparator />
-            <AutoRowCol className="justify-between gap-4" breakpoint={400}>
+            <AutoColRow className="justify-between gap-4" breakpoint={400}>
               <BaseCol>
                 <p className="font-semibold">Web Client</p>
                 <p>Build {config.version}</p>
@@ -99,7 +99,7 @@ export function InfoPage({ children }: IChildrenProps) {
               >
                 Changelog
               </ThemeIndexLink>
-            </AutoRowCol>
+            </AutoColRow>
 
             <ThemeLink href="/about/apps">Apps</ThemeLink>
             {serverInfo && (
