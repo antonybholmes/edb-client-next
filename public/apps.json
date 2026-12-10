@@ -87,21 +87,21 @@
     "name": "GSEA Bubble",
     "description": "GSEA bubble plots.",
     "color": "#4169E1",
-    "version": "26.12.08.122",
+    "version": "26.12.10.124",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-08T21:56:53.797Z",
-    "hash": "ab1004b219975a2067b7678bb6e669260e560655b6b6b64f391cc47c4c04e30b",
-    "build": 122
+    "modified": "2026-12-10T23:47:49.228Z",
+    "hash": "edbb3e7dba4da2cf8941befaf944e84e5ff87e11e6fdc290194d5fcf9fa1ccb9",
+    "build": 124
   },
   {
     "name": "GSEA Plot",
     "description": "Beautiful GSEA plots.",
     "color": "#ffb366",
-    "version": "26.12.08.1106",
+    "version": "26.12.10.1108",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-08T21:56:53.805Z",
-    "hash": "b71e22816d3b72e3188db3153b983bfeee25f70664892aa128d4af6ae06e4219",
-    "build": 1106
+    "modified": "2026-12-10T23:47:49.229Z",
+    "hash": "202c7faa0c2b9b817316513a8a08502206df1f120ec3c129e0da044bd817de26",
+    "build": 1108
   },
   {
     "name": "GSEA Web",
@@ -149,21 +149,21 @@
   {
     "name": "Info",
     "description": "Information about Experiments web client.",
-    "version": "26.12.08.112",
+    "version": "26.12.10.114",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-12-08T21:56:53.819Z",
-    "hash": "f09e442cd1aa2567f4ab1b233ca54a5d591f85279043731283653230d5573788",
-    "build": 112
+    "modified": "2026-12-10T23:47:49.231Z",
+    "hash": "5bb726ad4d02b506bad708caf3dfffc608a22776a3abd6e3673d9c34d692ad2e",
+    "build": 114
   },
   {
     "name": "Jobs",
     "description": "Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.09.24",
+    "version": "26.12.10.26",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-09T23:48:28.887Z",
-    "hash": "7f59172c8bc791fc6dcf92bd39b90701e7e03e6a9b1223617452a2819dd0605b",
-    "build": 24
+    "modified": "2026-12-10T23:47:49.231Z",
+    "hash": "6cb0766da16ee2ae6cd0034b065e39130c185fb6906362fd9115511c7104dc31",
+    "build": 26
   },
   {
     "name": "Lollipop",
@@ -202,11 +202,11 @@
     "abbr": "Nw",
     "description": "Beautiful network graphs.",
     "color": "#4169E1",
-    "version": "26.12.08.200",
+    "version": "26.12.10.202",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-08T21:56:53.842Z",
-    "hash": "84b76cb3f1a210a6e6f904a4085d88c33476a4156dd167913dd3af779c1d3f63",
-    "build": 200
+    "modified": "2026-12-10T23:47:49.233Z",
+    "hash": "f1b0d787efe8e80ed6cf28b65b819c6b0723063c46744ca602bd6e3caa91cb27",
+    "build": 202
   },
   {
     "name": "Oncoplot",

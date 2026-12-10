@@ -162,6 +162,10 @@ export function NetworkDialog({ close }: ICustomDialogProps<unknown>) {
   const [idCol, setIdCol] = useState<string>('')
   const [groupCol, setGroupCol] = useState<string>('')
   const [sizeCol, setSizeCol] = useState<string>('')
+
+  const [useOpacity, setUseOpacity] = useState<boolean>(false)
+  const [opacityMetricCol, setOpacityMetricCol] = useState<string>('<none>')
+
   const [useColor, setUseColor] = useState<boolean>(false)
   const [colorMetricCol, setColorMetricCol] = useState<string>('<none>')
 
@@ -230,6 +234,7 @@ export function NetworkDialog({ close }: ICustomDialogProps<unknown>) {
       labelCol,
       groupCol,
       sizeCol,
+      opacityMetricCol,
       colorMetricCol,
       sourceCol,
       targetCol,
@@ -253,6 +258,12 @@ export function NetworkDialog({ close }: ICustomDialogProps<unknown>) {
   }
 
   const colorCols = [
+    '<none>',
+    ...(dfNode?.colNames.filter((name) => name !== '').slice(0, MAX_COLS) ??
+      []),
+  ]
+
+  const opacityCols = [
     '<none>',
     ...(dfNode?.colNames.filter((name) => name !== '').slice(0, MAX_COLS) ??
       []),
@@ -334,6 +345,45 @@ export function NetworkDialog({ close }: ICustomDialogProps<unknown>) {
           Apply -log10
         </Checkbox>
       </ActionDialogRow>
+
+      <LineSeparator />
+
+      <ActionCheckRow
+        title="Opacity"
+        text="Set Node Opacity By Value"
+        checked={useOpacity}
+        onCheckedChange={setUseOpacity}
+      />
+
+      {useOpacity && (
+        <>
+          <ActionDialogRow title="Field">
+            <SelectList
+              onValueChange={setOpacityMetricCol}
+              value={opacityMetricCol}
+              w="lg"
+            >
+              {opacityCols.map((name, ni) => (
+                <SelectItem value={name} key={ni}>
+                  {name}
+                </SelectItem>
+              ))}
+            </SelectList>
+            <Checkbox
+              checked={settings.data.metrics.opacity.applyMinusLog10}
+              onCheckedChange={(checked) =>
+                updateSettings(
+                  produce(settings, (draft) => {
+                    draft.data.metrics.opacity.applyMinusLog10 = checked
+                  })
+                )
+              }
+            >
+              Apply -log10
+            </Checkbox>
+          </ActionDialogRow>
+        </>
+      )}
 
       <LineSeparator />
 

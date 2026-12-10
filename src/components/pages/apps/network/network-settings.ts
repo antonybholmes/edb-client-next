@@ -16,7 +16,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { RadiusScaleMode } from '../heatmap/svg/cell-svg'
 
-const SETTINGS_KEY = `${config.appId}:app:network:v16`
+const SETTINGS_KEY = `${config.appId}:app:network:v18`
 
 const PLOT_MARGIN = { top: 100, right: 400, bottom: 100, left: 100 }
 
@@ -60,6 +60,9 @@ export interface INetworkSettings {
   data: {
     metrics: {
       size: {
+        applyMinusLog10: boolean
+      }
+      opacity: {
         applyMinusLog10: boolean
       }
       color: {
@@ -184,6 +187,9 @@ const DEFAULT_SETTINGS: INetworkSettings = {
   data: {
     metrics: {
       size: {
+        applyMinusLog10: false,
+      },
+      opacity: {
         applyMinusLog10: false,
       },
       color: {

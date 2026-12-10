@@ -3,9 +3,9 @@
   "abbr": "Nw",
   "description": "Beautiful network graphs.",
   "color": "#4169E1",
-  "version": "26.12.08.200",
+  "version": "26.12.10.202",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-12-08T21:56:53.842Z",
-  "hash": "84b76cb3f1a210a6e6f904a4085d88c33476a4156dd167913dd3af779c1d3f63",
-  "build": 200
+  "modified": "2026-12-10T23:47:49.233Z",
+  "hash": "f1b0d787efe8e80ed6cf28b65b819c6b0723063c46744ca602bd6e3caa91cb27",
+  "build": 202
 }

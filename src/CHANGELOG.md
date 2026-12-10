@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.10 (Dec, 2026)
+
+### Changed
+
+- Added opacity metric to network.
+
+
 ## 26.12.09 (Dec, 2026)
 
 ### Changed

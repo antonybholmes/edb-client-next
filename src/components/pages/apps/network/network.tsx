@@ -40,7 +40,12 @@ export interface INode {
    */
   //label: string
   size: number
-  size2?: number
+
+  // Secondary metric for controlling node opacity from data source
+  opacityMetric?: number
+
+  // Secondary metric for coloring nodes using a colormap
+  colorMapMetric?: number
   //group: string
   x?: number
   y?: number
@@ -131,6 +136,7 @@ export function dataframesToNetwork(
   labelCol: string,
   groupCol: string,
   sizeCol: string,
+  opacityCol: string,
   colorCol: string,
   sourceCol: string,
   targetCol: string,
@@ -143,10 +149,19 @@ export function dataframesToNetwork(
   const labels = dfNodes.col(labelCol).strs
 
   let sizes = dfNodes.col(sizeCol).nums
-  let sizes2: readonly number[] = []
+
+  let opacityMetrics: readonly number[] = []
 
   try {
-    sizes2 = dfNodes.col(colorCol).nums
+    opacityMetrics = dfNodes.col(opacityCol).nums
+  } catch (error) {
+    //console.error('Error reading opacity column:', error)
+  }
+
+  let colorMapMetrics: readonly number[] = []
+
+  try {
+    colorMapMetrics = dfNodes.col(colorCol).nums
   } catch (error) {
     //console.error('Error reading color column:', error)
   }
@@ -164,6 +179,15 @@ export function dataframesToNetwork(
       : size
   )
 
+  let minNonZeroP2 = min(opacityMetrics.filter((p) => p > 0))
+  let pFloor2 = minNonZeroP2 * 0.1
+
+  opacityMetrics = opacityMetrics.map((size) =>
+    settings.data.metrics.opacity.applyMinusLog10
+      ? -Math.log10(size === 0 ? pFloor2 : size)
+      : size
+  )
+
   // const sizeLim: ILimit = {
   //   min: min(sizes),
   //   max: max(sizes),
@@ -171,21 +195,21 @@ export function dataframesToNetwork(
 
   //  sizes = sizes.map((size) => size / sizeLim.max)
 
-  const minNonZeroP2 = min(sizes2.filter((p) => p > 0))
-  const pFloor2 = minNonZeroP2 * 0.1
+  minNonZeroP2 = min(colorMapMetrics.filter((p) => p > 0))
+  pFloor2 = minNonZeroP2 * 0.1
 
-  sizes2 = sizes2.map((size) =>
+  colorMapMetrics = colorMapMetrics.map((size) =>
     settings.data.metrics.color.applyMinusLog10
       ? -Math.log10(size === 0 ? pFloor2 : size)
       : size
   )
 
   // const sizeLim2: ILimit = {
-  //   min: min(sizes2),
-  //   max: max(sizes2),
+  //   min: min(colorMapMetrics),
+  //   max: max(colorMapMetrics),
   // }
 
-  //sizes2 = sizes2.map((size) => size / sizeLim2.max)
+  //colorMapMetrics = colorMapMetrics.map((size) => size / sizeLim2.max)
 
   const colNames = dfNodes.colNames
 
@@ -195,7 +219,8 @@ export function dataframesToNetwork(
       nodeId: nodeIds[i].trim(), // + '::' + groups[i].trim() + '::' + names[i].trim(),
       label,
       size: sizes[i],
-      size2: sizes2?.[i] ?? 0,
+      opacityMetric: opacityMetrics?.[i] ?? -1,
+      colorMapMetric: colorMapMetrics?.[i] ?? -1,
       groupId: '',
       data: {},
     }
@@ -283,12 +308,12 @@ export interface INetworkStore {
     /**
      * The limit for the primary metric (size) of the nodes.
      */
-    metricLim1: ILimit
+    sizeMetric: ILimit
     stepSize: number
     /**
      * The limit for the secondary metric (size2) of the nodes.
      */
-    metricLim2: ILimit
+    colorMapMetric: ILimit
 
     label: {
       field: string
@@ -316,7 +341,7 @@ export interface INetworkStore {
 
     scoreName: string,
     sizeName: string,
-    size2Name: string
+    colorMetricName: string
   ) => void
   setNodeLabelField: (field: string) => void
   setGroups: (groups: IGroup[]) => void
@@ -327,9 +352,9 @@ export const useNetworkStore = create<INetworkStore>()((set, get) => ({
   network: undefined,
 
   nodes: {
-    metricLim1: { ...DEFAULT_LIMIT },
+    sizeMetric: { ...DEFAULT_LIMIT },
     stepSize: 0,
-    metricLim2: { ...DEFAULT_LIMIT },
+    colorMapMetric: { ...DEFAULT_LIMIT },
     label: {
       fields: [],
       field: '',
@@ -363,7 +388,7 @@ export const useNetworkStore = create<INetworkStore>()((set, get) => ({
     // set max to a min of 1 so that we dont get divide by zero errors
     // for the primary metric (size) of the nodes
 
-    const metricLim1: ILimit = {
+    const sizeMetricLim: ILimit = {
       min: Math.min(...network.nodes.map((node) => node.size)),
       max: Math.max(1, ...network.nodes.map((node) => node.size)),
     }
@@ -371,27 +396,31 @@ export const useNetworkStore = create<INetworkStore>()((set, get) => ({
     // get step size using log10 to find a suitable magnitude for the step
     const { interval: stepSize } = autoTickInterval({
       min: 0,
-      max: metricLim1.max,
+      max: sizeMetricLim.max,
     })
 
     // max must be a multiple of step size for size
-    metricLim1.min = Math.floor(metricLim1.min / stepSize) * stepSize
-    metricLim1.max = Math.ceil(metricLim1.max / stepSize) * stepSize
+    sizeMetricLim.min = Math.floor(sizeMetricLim.min / stepSize) * stepSize
+    sizeMetricLim.max = Math.ceil(sizeMetricLim.max / stepSize) * stepSize
 
     // set max to a min of 1 so that we dont get divide by zero errors
-    const metricLim2: ILimit = {
-      min: Math.min(...network.nodes.map((node) => node.size2)),
-      max: Math.max(1, ...network.nodes.map((node) => node.size2)),
+    const colorMapMetricLim: ILimit = {
+      min: Math.min(...network.nodes.map((node) => node.colorMapMetric)),
+      max: Math.max(1, ...network.nodes.map((node) => node.colorMapMetric)),
     }
 
-    const { interval: stepSize2 } = autoTickInterval({
+    const { interval: colorMetricStepSize } = autoTickInterval({
       min: 0,
-      max: metricLim2.max,
+      max: colorMapMetricLim.max,
     })
 
     // max must be a multiple of step size
-    metricLim2.min = Math.floor(metricLim2.min / stepSize2) * stepSize2
-    metricLim2.max = Math.ceil(metricLim2.max / stepSize2) * stepSize2
+    colorMapMetricLim.min =
+      Math.floor(colorMapMetricLim.min / colorMetricStepSize) *
+      colorMetricStepSize
+    colorMapMetricLim.max =
+      Math.ceil(colorMapMetricLim.max / colorMetricStepSize) *
+      colorMetricStepSize
 
     const strengthLim: ILimit = {
       min: Math.min(...network.edges.map((edge) => edge.strength)),
@@ -412,8 +441,8 @@ export const useNetworkStore = create<INetworkStore>()((set, get) => ({
       network: { ...network, id: newUuid() },
 
       nodes: {
-        metricLim1,
-        metricLim2,
+        sizeMetric: sizeMetricLim,
+        colorMapMetric: colorMapMetricLim,
         stepSize,
         label: {
           fields: [...new Set(nodes.fields)].sort(),
@@ -620,14 +649,14 @@ export function useNetwork() {
     return new Map<string, number>(
       network.nodes.map((node) => [
         node.id,
-        nodeRadiusScale((node.size ?? 0) / nodes.metricLim1.max),
+        nodeRadiusScale((node.size ?? 0) / nodes.sizeMetric.max),
       ])
     )
   }, [
     network?.nodes,
     settings.plot.nodes.radius,
     settings.plot.nodes.scale.mode,
-    nodes.metricLim1.max,
+    nodes.sizeMetric.max,
   ])
 
   const nodeColorMap = useMemo(() => {
@@ -636,21 +665,21 @@ export function useNetwork() {
     }
 
     switch (settings.plot.nodes.color.mode) {
-      case 'group':
-        return new Map(
-          network.nodes.map((node) => [
-            node.id,
-            groupMap.get(node.groupId)?.color ?? COLOR_BLACK,
-          ])
-        )
-
-      default:
+      case 'auto':
         const colorMap = getColorMap(settings.plot.nodes.color.cmap)
 
         return new Map(
           network.nodes.map((node) => [
             node.id,
-            colorMap.getHexColor(node.size2 ?? 0) ?? COLOR_BLACK,
+            colorMap.getHexColor(node.colorMapMetric ?? 0) ?? COLOR_BLACK,
+          ])
+        )
+      default:
+        // group color
+        return new Map(
+          network.nodes.map((node) => [
+            node.id,
+            groupMap.get(node.groupId)?.color ?? COLOR_BLACK,
           ])
         )
     }

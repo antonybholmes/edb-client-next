@@ -53,6 +53,7 @@ export const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
   started: { bg: 'bg-amber-100', text: 'text-amber-500' },
   completed: { bg: 'bg-emerald-100', text: 'text-emerald-600' },
   error: { bg: 'bg-destructive', text: 'text-white' },
+  failed: { bg: 'bg-destructive', text: 'text-white' },
   canceled: { bg: 'bg-destructive', text: 'text-white' },
 }
 
@@ -228,7 +229,10 @@ export function JobDetailsCard({ job }: { job: IJob }) {
   )
 
   const zipFiles = useMemo(
-    () => outputFiles.filter((file) => file.object.name.endsWith('.zip')),
+    () =>
+      outputFiles.filter((file) =>
+        file.s3Object.file.filename.endsWith('.zip')
+      ),
     [outputFiles]
   )
 
@@ -244,6 +248,8 @@ export function JobDetailsCard({ job }: { job: IJob }) {
           >
             {capitalCase(job.type)}
           </VCenterRow>
+
+          <StatusBadge job={job} />
         </VCenterRow>
 
         <div className="flex flex-col xl:flex-row gap-4">
@@ -266,7 +272,9 @@ export function JobDetailsCard({ job }: { job: IJob }) {
                   Inputs{inputFiles.length > 0 ? ` (${inputFiles.length})` : ''}
                 </span>
                 <span className="text-sm">
-                  {inputFiles.map((file) => file.object.name).join(', ')}
+                  {inputFiles
+                    .map((file) => file.s3Object.file.filename)
+                    .join(', ')}
                 </span>
               </BaseCol>
               <BaseCol>
@@ -275,8 +283,11 @@ export function JobDetailsCard({ job }: { job: IJob }) {
                   {outputFiles.length > 0 ? ` (${outputFiles.length})` : ''}
                 </span>
                 <span className="text-sm">
-                  {outputFiles.map((file) => (
-                    <PreFetchedLink key={file.object.name} file={file} />
+                  {outputFiles.map((jobFile) => (
+                    <PreFetchedLink
+                      key={jobFile.s3Object.file.filename}
+                      jobFile={jobFile}
+                    />
                   ))}
                 </span>
               </BaseCol>
@@ -314,7 +325,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
                 try {
                   const downloadUrl = await getJobFileUrl(file)
 
-                  download(downloadUrl.url, file.object.name)
+                  download(downloadUrl.url, file.s3Object.file.filename)
                 } catch (e) {
                   console.error('gene search error', e)
                   throw e
@@ -331,6 +342,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
 }
 
 export function StatusBadge({ job }: { job: IJob }) {
+  console.log(job.status)
   return (
     <VCenterRow
       className={cn(
@@ -355,7 +367,7 @@ export function StatusBadge({ job }: { job: IJob }) {
   )
 }
 
-export function PreFetchedLink({ file }: { file: IJobFile }) {
+export function PreFetchedLink({ jobFile }: { jobFile: IJobFile }) {
   const { getJobFileUrl } = useJobs()
 
   const [url, setUrl] = useState<ISignedUrl | null>(null)
@@ -368,7 +380,7 @@ export function PreFetchedLink({ file }: { file: IJobFile }) {
   async function fetchPresignedUrl() {
     //setIsLoading(true)
     try {
-      const url = await getJobFileUrl(file)
+      const url = await getJobFileUrl(jobFile)
       setUrl(url)
 
       return url
@@ -412,6 +424,8 @@ export function PreFetchedLink({ file }: { file: IJobFile }) {
     }
   }
 
+  console.log(jobFile)
+
   return (
     <BaseLink
       href={url?.url ?? '#'}
@@ -420,7 +434,7 @@ export function PreFetchedLink({ file }: { file: IJobFile }) {
       rel="noopener noreferrer"
       data-underline="hover"
     >
-      {file.object.name}
+      {jobFile.s3Object?.file?.filename}
     </BaseLink>
   )
 }

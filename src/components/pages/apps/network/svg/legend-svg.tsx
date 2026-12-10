@@ -38,7 +38,7 @@ export function LegendSvg() {
   } = autoTickInterval(
     {
       min: 0,
-      max: nodes.metricLim1.max,
+      max: nodes.sizeMetric.max,
     },
     settings.plot.legend.sizes.ticks
   )
@@ -58,7 +58,7 @@ export function LegendSvg() {
 
   const sizeHeight =
     2 * blockHeight +
-    2 * sum(sizeTicks.map((t) => nodeRadiusScale(t / nodes.metricLim1.max))) +
+    2 * sum(sizeTicks.map((t) => nodeRadiusScale(t / nodes.sizeMetric.max))) +
     5 * sizeTicks.length
 
   let {
@@ -113,7 +113,7 @@ export function LegendSvg() {
       />
 
       {settings.plot.nodes.color.mode === 'auto' && (
-        <Size2Svg
+        <ColorMapMetricSvg
           pos={{ x: 0, y: groupsHeight + sizeHeight + edgesHeight }}
           blockHeight={blockHeight}
         />
@@ -122,7 +122,7 @@ export function LegendSvg() {
   )
 }
 
-export function Size2Svg({
+export function ColorMapMetricSvg({
   pos,
   blockHeight,
 }: {
@@ -145,11 +145,11 @@ export function Size2Svg({
       },
       {
         v: 0.5,
-        label: (nodes.metricLim2.max / 2).toString(),
+        label: (nodes.colorMapMetric.max / 2).toString(),
       },
       {
         v: 1,
-        label: nodes.metricLim2.max.toString(),
+        label: nodes.colorMapMetric.max.toString(),
       },
     ],
     minorTicks: [0.25, 0.75],
@@ -252,7 +252,7 @@ export function SizesSvg({
   let y = 0
 
   for (const [si, step] of ticks.entries()) {
-    const radius = nodeRadiusScale(step / nodes.metricLim1.max)
+    const radius = nodeRadiusScale(step / nodes.sizeMetric.max)
 
     y += radius
 

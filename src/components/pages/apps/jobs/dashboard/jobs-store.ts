@@ -12,7 +12,13 @@ import { useQuery } from '@tanstack/react-query'
 
 export type JobFileRole = 'input' | 'output'
 export type JobStatus =
-  'submitted' | 'dispatched' | 'started' | 'completed' | 'error' | 'canceled'
+  | 'submitted'
+  | 'dispatched'
+  | 'started'
+  | 'completed'
+  | 'error'
+  | 'canceled'
+  | 'failed'
 
 export type JobType = 'crispr' | 'test'
 
@@ -21,22 +27,25 @@ export const JOB_TYPE_COLORS: Record<JobType, string> = {
   test: 'bg-gray-200',
 }
 
+export interface IFile extends IDBEntity {
+  user?: { id: string }
+  filename: string
+  contentType: string
+  bytes: number
+}
+
 export interface IS3Object extends IDBEntity {
   user?: string
   bucket?: string
-  // whether the file is an input or output
-  role: JobFileRole
   objectKey?: string
-  createdAt: string
-  updatedAt: string
+  file?: IFile
 }
 
 export interface IJobFile extends IDBEntity {
   // whether the file is an input or output
   role: JobFileRole
-  object: IS3Object
-  createdAt: string
-  updatedAt: string
+  s3Object?: IS3Object
+  file: IFile
 }
 
 export interface IJob {
