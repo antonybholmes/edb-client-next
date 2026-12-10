@@ -31,8 +31,16 @@ export function FileDropZoneInput({
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const exts = useMemo(() => {
-    return Object.values(allowedFileTypes).flat().sort()
+  const label = useMemo(() => {
+    const exts = Object.values(allowedFileTypes).flat().sort()
+
+    return (
+      'Drag & drop ' +
+      (textJoin(exts, {
+        sort: true,
+        finalDelimiter: 'or',
+      }) + ' files' || 'a file')
+    )
   }, [allowedFileTypes])
 
   // Unified handler for both browse and drop
@@ -56,9 +64,7 @@ export function FileDropZoneInput({
   }
 
   return (
-    <VCenterRow
-      className={cn('w-full overflow-hidden text-sm pl-3 pr-1.5 py-1.5 gap-2')}
-    >
+    <VCenterRow className={cn('w-full overflow-hidden text-sm  gap-2')}>
       <FileDropZonePanel
         fileTypes={allowedFileTypes}
         onFileDrop={handleFileChange}
@@ -69,17 +75,9 @@ export function FileDropZoneInput({
           type="text"
           readOnly
           value={selectedFile ? selectedFile.name : ''}
-          placeholder={
-            isDragging
-              ? 'Drop file here...'
-              : 'Drag & drop ' +
-                (textJoin(exts, {
-                  sort: true,
-                  finalDelimiter: 'or',
-                }) || 'a file')
-          }
+          placeholder={isDragging ? 'Drop file here...' : label}
           onClick={handleBrowseClick}
-          className={cn('bg-muted/60 h-button-md rounded-theme px-2')}
+          className={cn('bg-muted/60 h-button-lg rounded-theme px-3')}
         />
       </FileDropZonePanel>
 
@@ -94,7 +92,7 @@ export function FileDropZoneInput({
       <Button
         variant="app-theme"
         //rounded="none"
-        size="md"
+        size="lg"
         //type="button"
         onClick={handleBrowseClick}
         // /className="font-medium"

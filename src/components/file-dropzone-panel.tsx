@@ -6,12 +6,12 @@ import { TEXT_DRAG_HERE } from '@/consts'
 import type { IDivProps } from '@/interfaces/div-props'
 import { cn } from '@/lib/shadcn-utils'
 import { DRAG_OUTLINE_CLS } from '@/theme'
-import { Plus } from 'lucide-react'
+import { CloudUpload } from 'lucide-react'
 import { useDropzone, type Accept } from 'react-dropzone'
 
 const FILE_DRAG_CLS = cn(
   'top-0 left-0 w-full h-full absolute z-(--z-overlay)',
-  'grow trans-opacity backdrop-blur-sm items-center gap-2',
+  'grow trans-opacity backdrop-blur-sm items-center gap-1',
   'p-2 text-center pointer-events-none rounded-theme',
   DRAG_OUTLINE_CLS
 )
@@ -53,9 +53,10 @@ export function FileDrag() {
       // }}
       // {...props}
     >
-      <span className="font-bold text-app-theme/80">{TEXT_DRAG_HERE}</span>
-      <span className="bg-app-theme/70 overflow-hidden rounded-full inline-flex items-center justify-center p-0.5">
-        <Plus size={18} className="text-white/80" />
+      <CloudUpload size={22} className="text-app-theme/70" />
+
+      <span className="font-bold text-app-theme/80 capitalize">
+        {TEXT_DRAG_HERE}
       </span>
     </CenterRow>
   )
