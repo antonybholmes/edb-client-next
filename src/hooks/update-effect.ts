@@ -11,7 +11,7 @@ type UpdateEffectCallback = (counter: number) => void | (() => void)
 export function useUpdateEffect(effect: EffectCallback, deps: DependencyList) {
   useCounterEffect((counter) => {
     if (counter > 0) {
-      effect()
+      return effect()
     }
   }, deps)
 }

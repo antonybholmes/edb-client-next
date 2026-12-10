@@ -117,7 +117,13 @@ export function NumericalInput({
       formattedValue = formattedValue.replace(REMOVE_TRAILING_ZEROS_REGEX, '')
     }
 
-    setTextValue(formattedValue + suffix)
+    formattedValue += suffix
+
+    if (formattedValue === textValue) {
+      return
+    }
+
+    setTextValue(formattedValue)
   }
 
   // const debouncedNumValue = useDebounce(numValue, {
@@ -140,13 +146,9 @@ export function NumericalInput({
     if (debouncedTextValue === '') {
       return
     }
+
     _onChange(debouncedTextValue)
   }, [debouncedTextValue])
-
-  // useEffect(() => {
-  //   onNumChange?.(debouncedNumValue)
-  //   onNumChanged?.(debouncedNumValue)
-  // }, [debouncedNumValue])
 
   const ariaLabel = props['aria-label'] ?? title ?? 'Numerical input'
 
@@ -178,35 +180,13 @@ export function NumericalInput({
     }
   }
 
-  // function _onNumChanged(v: number): number {
-  //   v = _clampValue(v)
-
-  //   setValue(v.toFixed(dp)) // update the internal value and format it
-  //   _n.current = v // update the internal value without formatting
-  //   // update but ensure data is clamped
-  //   onNumChange?.(v)
-  //   onNumChanged?.(v)
-
-  //   return v
-  // }
-
-  // useEffect(() => {
-  //   // if you set a value, it supersedes the internal value
-  //   let v = Number(value)
-
-  //   if (!Number.isNaN(v)) {
-  //     v = _clampValue(v)
-  //     setValue(v.toFixed(dp))
-  //     _n.current = v
-  //   }
-  // }, [value])
-
   function updateValue(delta: number) {
     numValue.current = _clampValue(numValue.current + delta)
 
     // force ui to update immediately so user can see the change as they hold down the button
     // but since this value is debounced, the onNumChange/onNumChanged callbacks won't be called until
     // user releases the button or stops typing for a moment.
+
     _setShowValue(numValue.current)
   }
 
@@ -270,7 +250,7 @@ export function NumericalInput({
         inputCls="text-right"
         onKeyDown={(e) => {
           if (e.key === 'Enter') {
-            _onChange(e.currentTarget.value, true) //onNumChanged?.(Math.min(limit[1], Math.max(limit[0], v)))
+            _onChange(e.currentTarget.value, true)
           }
         }}
 

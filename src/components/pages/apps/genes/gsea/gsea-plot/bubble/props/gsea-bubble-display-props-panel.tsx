@@ -114,6 +114,7 @@ export function GseaBubbleDisplayPropsPanel() {
                   )
                 }}
                 onNumChanged2={(v) => {
+                  console.log('v2', v)
                   updateSettings(
                     produce(settings, (draft) => {
                       draft.axes.y.rowHeight = v

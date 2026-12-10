@@ -62,9 +62,12 @@ import { textToLines } from '@/lib/text/lines'
 
 import { GseaBubbleProvider } from '../gsea-plot/bubble/gsea-bubble-provider'
 
+import { FileDropZonePanel } from '@/components/file-dropzone-panel'
+import { onTextFileChange } from '@/components/pages/open-files'
 import { OptsSidebarMenu } from '../../../matcalc/data/opts-sidebar-menu'
 import { useAllPlots } from '../../../matcalc/history/history-provider/history-hooks'
 import { useHistory } from '../../../matcalc/history/history-provider/history-provider'
+import { useOpenFiles } from '../../../matcalc/hooks/open'
 import { useSave } from '../../../matcalc/hooks/save'
 import { MatcalcDialogsRoot } from '../../../matcalc/matcalc-dialogs'
 import { GseaBubblePropsPanel } from '../gsea-plot/bubble/props/gsea-bubble-props-panel'
@@ -83,6 +86,7 @@ export function GseaBubblePage() {
   const { plots } = useGseaBubbleContext()
 
   const { openFile } = useHistory()
+  const { openDataFrames } = useOpenFiles({ mode: 'set' })
 
   const { setTabs: setToolbarTabs } = useToolbarTabs()
 
@@ -268,9 +272,21 @@ export function GseaBubblePage() {
               className="flex flex-col text-sm"
               collapsible={true}
             >
-              <ExtScrollCard>
-                {plots.length > 0 && <GseaBubblePlotsSvg />}
-              </ExtScrollCard>
+              <FileDropZonePanel
+                onFileDrop={(files) => {
+                  onTextFileChange(files, ({ success, files }) => {
+                    if (!success) {
+                      return
+                    }
+                    openDataFrames(files, { indexCols: 1 })
+                  })
+                }}
+                className="grow"
+              >
+                <ExtScrollCard>
+                  {plots.length > 0 && <GseaBubblePlotsSvg />}
+                </ExtScrollCard>
+              </FileDropZonePanel>
             </ResizablePanel>
             <ThinVResizeHandle />
             <ResizablePanel
