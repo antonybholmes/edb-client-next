@@ -54,6 +54,7 @@ import {
   HistoryShowButton,
 } from '../../matcalc/history/history-layout'
 
+import { FileDropZonePanel } from '@/components/file-dropzone-panel'
 import { useToolbarTabs } from '@/components/tabs/tab-provider'
 import { useFooter } from '@/providers/footer-provider'
 import { useHistory } from '../../matcalc/history/history-provider/history-provider'
@@ -188,14 +189,7 @@ export function AnnotationPage() {
         </Toolbar>
 
         <HistoryLayout>
-          <TabbedDataFrames
-            //selectedSheet={sheet?.id ?? ''}
-            //dataFrames=sheets as AnnotationDataFrame[]}
-            // onTabChange={(selectedTab) => {
-            //   goto({ file, sheet: selectedTab.tab })
-            // }}
-
-            zoom={zoom}
+          <FileDropZonePanel
             onFileDrop={(files) => {
               if (files.length > 0) {
                 onTextFileChange(files, ({ success, files }) => {
@@ -222,7 +216,17 @@ export function AnnotationPage() {
                 })
               }
             }}
-          />
+          >
+            <TabbedDataFrames
+              //selectedSheet={sheet?.id ?? ''}
+              //dataFrames=sheets as AnnotationDataFrame[]}
+              // onTabChange={(selectedTab) => {
+              //   goto({ file, sheet: selectedTab.tab })
+              // }}
+
+              zoom={zoom}
+            />
+          </FileDropZonePanel>
         </HistoryLayout>
 
         <FooterPortal className="justify-end">

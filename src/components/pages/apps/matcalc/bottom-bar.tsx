@@ -5,7 +5,6 @@ import { ToolbarIconButton } from '../../../toolbar/toolbar-icon-button'
 
 import { IClassProps } from '@/interfaces/class-props'
 import { Select as SelectPrimitive } from '@base-ui/react/select'
-import { FileDropZonePanel, IFileDropProps } from '../../../file-dropzone-panel'
 import { HamburgerIcon } from '../../../icons/hamburger-icon'
 import {
   Select,
@@ -22,7 +21,7 @@ import {
 import { useHistory } from './history/history-provider/history-provider'
 import { ReorderTabs } from './reorder-tabs'
 
-interface IBottomBarProps extends IFileDropProps, ITabMenu, IClassProps {
+interface IBottomBarProps extends ITabMenu, IClassProps {
   maxNameLength?: number
   padding?: number
   scale?: number
@@ -34,7 +33,7 @@ interface IBottomBarProps extends IFileDropProps, ITabMenu, IClassProps {
 export function BottomBar({
   maxNameLength = 16,
   rightContent,
-  onFileDrop = undefined,
+
   allowReorder = false,
   menuCallback = () => {},
   menuActions = [],
@@ -123,12 +122,6 @@ export function BottomBar({
     </VCenterRow>
     // </Tabs>
   )
-
-  if (onFileDrop) {
-    content = (
-      <FileDropZonePanel onFileDrop={onFileDrop}>{content}</FileDropZonePanel>
-    )
-  }
 
   return content
 }

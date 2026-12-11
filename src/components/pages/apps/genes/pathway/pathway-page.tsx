@@ -57,6 +57,7 @@ import {
   HistoryShowButton,
 } from '../../matcalc/history/history-layout'
 
+import { FileDropZonePanel } from '@/components/file-dropzone-panel'
 import { ResizableSidebar } from '@/components/sidebar/resizable-sidebar'
 import { useToolbarTabs } from '@/components/tabs/tab-provider'
 import { useFooter } from '@/providers/footer-provider'
@@ -293,25 +294,27 @@ export function PathwayPage() {
         </Toolbar>
         <HistoryLayout>
           <ResizableSidebar side="right">
-            {/* <Card variant="content" className="mx-2 pb-0"> */}
-            <TabbedDataFrames
-              //selectedSheet={df?.id ?? ''}
-              //dataFrames=sheets.map((s) => s as AnnotationDataFrame)}
-              //onTabChange={(selectedTab) => {
-              //  goto({ file, sheet: selectedTab.tab })
-              //}}
+            <FileDropZonePanel
+              className="grow h-full"
               onFileDrop={(files) => {
-                if (files.length > 0) {
-                  onTextFileChange(files, ({ success, files }) => {
-                    if (!success) {
-                      return
-                    }
-                    openFiles(files)
-                  })
-                }
+                onTextFileChange(files, ({ success, files }) => {
+                  if (!success) {
+                    return
+                  }
+                  openFiles(files)
+                })
               }}
-              className="mx-2"
-            />
+            >
+              <TabbedDataFrames
+                //selectedSheet={df?.id ?? ''}
+                //dataFrames=sheets.map((s) => s as AnnotationDataFrame)}
+                //onTabChange={(selectedTab) => {
+                //  goto({ file, sheet: selectedTab.tab })
+                //}}
+
+                className="mx-2"
+              />
+            </FileDropZonePanel>
             <PathwayPropsPanel />
           </ResizableSidebar>
         </HistoryLayout>

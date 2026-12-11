@@ -250,16 +250,6 @@ function OverlapPage() {
               //   setDfs(reorder(dfs, order, (df, id) => df.id === id))
               // }}
               allowReorder={true}
-              onFileDrop={(files) => {
-                if (files.length > 0) {
-                  onTextFileChange(files, ({ success, files }) => {
-                    if (!success) {
-                      return
-                    }
-                    openOverlapFiles(files)
-                  })
-                }
-              }}
             />
             {/* </Card> */}
           </>

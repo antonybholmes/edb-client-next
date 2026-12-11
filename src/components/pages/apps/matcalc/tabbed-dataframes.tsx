@@ -4,7 +4,6 @@ import { IClassProps } from '@/interfaces/class-props'
 import { AnnotationDataFrame } from '@/lib/dataframe/annotation-dataframe'
 import { cn } from '@/lib/shadcn-utils'
 
-import { IFileDropProps } from '@/components/file-dropzone-panel'
 import { BaseCol } from '../../../layout/base-col'
 import { VirtualDataFrame } from '../../../table/virtual-dataframe/virtual-dataframe'
 import type { ITabMenu } from '../../../tabs/underline-tabs'
@@ -14,7 +13,7 @@ export const DATAFRAME_TABS = 'dataframe-tabs'
 
 const MAX_NAME_CHARS = 15
 
-interface IProps extends IFileDropProps, ITabMenu, IClassProps {
+interface IProps extends ITabMenu, IClassProps {
   //groupId?: string
   //dataFrames: AnnotationDataFrame[]
   //selectedSheet?: UndefStr
@@ -27,13 +26,8 @@ interface IProps extends IFileDropProps, ITabMenu, IClassProps {
 }
 
 export function TabbedDataFrames({
-  ///groupId = DATAFRAME_TABS,
-  //selectedSheet,
-  //dataFrames,
   editable = false,
-  //onValueChange = () => {},
-  //onTabChange = () => {},
-  onFileDrop = undefined,
+
   menuActions = [],
   menuCallback = () => {},
   //onReorder = () => {},
@@ -102,8 +96,6 @@ export function TabbedDataFrames({
       </BaseCol>
       <BottomBar
         maxNameLength={MAX_NAME_CHARS}
-
-        onFileDrop={onFileDrop}
 
         menuActions={menuActions}
         menuCallback={menuCallback}
