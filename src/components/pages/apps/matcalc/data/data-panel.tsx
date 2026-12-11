@@ -26,6 +26,7 @@ import { ZoomSlider } from '@/toolbar/zoom-slider'
 import { useDialogs } from '@/components/dialogs/dialogs'
 import { ResizableSidebar } from '@/components/sidebar/resizable-sidebar'
 
+import { FileDropZonePanel } from '@/components/file-dropzone-panel'
 import { newUuid } from '@/lib/id'
 import { useFooter } from '@/providers/footer-provider'
 import {
@@ -33,6 +34,7 @@ import {
   useFiles,
 } from '../history/history-provider/history-contexts'
 import { useHistory } from '../history/history-provider/history-provider'
+import { useOpenFiles } from '../hooks/open'
 import { useSave } from '../hooks/save'
 import { useMatcalcDialogs } from '../matcalc-dialogs'
 import { useMatcalcSettings } from '../settings/matcalc-settings'
@@ -56,6 +58,8 @@ export function DataPanel() {
   const { zoom } = useZoom()
   const { open: openDialog } = useDialogs()
   const { open: openMatcalcDialog } = useMatcalcDialogs()
+
+  const { openDataFrames } = useOpenFiles()
 
   const { set: setFooter } = useFooter()
 
@@ -129,62 +133,61 @@ export function DataPanel() {
   return (
     <>
       <ResizableSidebar side="right">
-        <TabbedDataFrames
+        <FileDropZonePanel
           onFileDrop={(files) => {
-            if (files.length > 0) {
-              onTextFileChange(files, ({ success, files }) => {
-                if (!success) {
-                  return
-                }
-                openMatcalcDialog({
-                  type: 'open-table-file',
+            onTextFileChange(files, ({ success, files }) => {
+              if (!success) {
+                return
+              }
+              openMatcalcDialog({
+                type: 'open-table-file',
+                payload: { files, callback: openDataFrames },
+              })
+            })
+          }}
+          className="grow h-full"
+        >
+          <TabbedDataFrames
+            className="relative"
+            allowReorder={true}
+            menuActions={[
+              { action: TEXT_DELETE, icon: <DeleteIcon stroke="" /> },
+            ]}
+            menuCallback={(tab, action) => {
+              if (action === TEXT_DELETE) {
+                openDialog({
+                  variant: 'warning',
                   payload: {
-                    files,
-                    callback: openFiles,
+                    title: 'Delete sheet',
+                    content: `Are you sure you want to delete ${tab.name}?`,
+                    callback: (response) => {
+                      if (response === TEXT_OK) {
+                        if (sheets.length > 1) {
+                          remove([{ file: file.id, sheet: tab.id }])
+                        } else {
+                          // if user is removing the only remaining sheet, load an empty
+                          // sheet into the UI
+                          openDialog({
+                            variant: 'alert',
+                            payload: {
+                              title: 'Cannot delete sheet',
+                              content:
+                                'You cannot delete the only remaining sheet. Please add another sheet before deleting this one.',
+                              type: 'error',
+                            },
+                          })
+                        }
+                      }
+                    },
                   },
                 })
-              })
-            }
-          }}
-          className="relative"
-          allowReorder={true}
-          menuActions={[
-            { action: TEXT_DELETE, icon: <DeleteIcon stroke="" /> },
-          ]}
-          menuCallback={(tab, action) => {
-            if (action === TEXT_DELETE) {
-              openDialog({
-                variant: 'warning',
-                payload: {
-                  title: 'Delete sheet',
-                  content: `Are you sure you want to delete ${tab.name}?`,
-                  callback: (response) => {
-                    if (response === TEXT_OK) {
-                      if (sheets.length > 1) {
-                        remove([{ file: file.id, sheet: tab.id }])
-                      } else {
-                        // if user is removing the only remaining sheet, load an empty
-                        // sheet into the UI
-                        openDialog({
-                          variant: 'alert',
-                          payload: {
-                            title: 'Cannot delete sheet',
-                            content:
-                              'You cannot delete the only remaining sheet. Please add another sheet before deleting this one.',
-                            type: 'error',
-                          },
-                        })
-                      }
-                    }
-                  },
-                },
-              })
-            }
-          }}
-          zoom={zoom}
-          dp={settings.view.dp}
-          commas={settings.view.commas}
-        />
+              }
+            }}
+            zoom={zoom}
+            dp={settings.view.dp}
+            commas={settings.view.commas}
+          />
+        </FileDropZonePanel>
 
         <DataPropsPanel />
       </ResizableSidebar>

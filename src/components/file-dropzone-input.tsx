@@ -64,7 +64,7 @@ export function FileDropZoneInput({
   }
 
   return (
-    <VCenterRow className={cn('w-full overflow-hidden text-sm  gap-2')}>
+    <VCenterRow className={cn('w-full overflow-hidden rounded-theme text-sm')}>
       <FileDropZonePanel
         fileTypes={allowedFileTypes}
         onFileDrop={handleFileChange}
@@ -77,7 +77,7 @@ export function FileDropZoneInput({
           value={selectedFile ? selectedFile.name : ''}
           placeholder={isDragging ? 'Drop file here...' : label}
           onClick={handleBrowseClick}
-          className={cn('bg-muted/60 h-button-lg rounded-theme px-3')}
+          className={cn('bg-muted/60 h-button-lg px-3')}
         />
       </FileDropZonePanel>
 
@@ -90,8 +90,8 @@ export function FileDropZoneInput({
 
       {/* Browse button */}
       <Button
-        variant="app-theme"
-        //rounded="none"
+        variant="theme"
+        rounded="none"
         size="lg"
         //type="button"
         onClick={handleBrowseClick}

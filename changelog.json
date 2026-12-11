@@ -4098,6 +4098,10 @@
         {
           "msg": "Support for admin job info and simplified jobs json",
           "date": "2026-12-11T16:06:24.541Z"
+        },
+        {
+          "msg": "Added drag and drop file support to matcalc",
+          "date": "2026-12-11T21:19:43.291Z"
         }
       ]
     },
