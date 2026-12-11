@@ -29,7 +29,8 @@ import {
   SummaryCards,
 } from '../../../jobs/dashboard/jobs-dashboard-page'
 import { IJob, IJobSearchResults } from '../../../jobs/dashboard/jobs-store'
-import { JobsTable } from '../../../jobs/dashboard/jobs-table'
+
+import { JobsTable } from './jobs-table'
 import APP_INFO from './manifest.json'
 
 export function AdminJobsDashboardPage() {

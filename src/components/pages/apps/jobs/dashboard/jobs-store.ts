@@ -32,27 +32,28 @@ export interface IFile extends IDBEntity {
   filename: string
   contentType: string
   bytes: number
+  s3Object?: IS3Object
 }
 
 export interface IS3Object extends IDBEntity {
   user?: string
   bucket?: string
   objectKey?: string
-  file?: IFile
 }
 
 export interface IJobFile extends IDBEntity {
   // whether the file is an input or output
   role: JobFileRole
-  s3Object?: IS3Object
+
   file: IFile
 }
 
 export interface IJob {
   id: string
   name?: string
+  clientIP?: string
   type: string
-  files?: IJobFile[]
+  jobFiles?: IJobFile[]
   status: JobStatus
   createdAt: string
   updatedAt: string

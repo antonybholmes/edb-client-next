@@ -3,11 +3,11 @@
     "name": "Admin Jobs",
     "description": "Admin Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.09.18",
+    "version": "26.12.11.20",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-09T17:10:50.085Z",
-    "hash": "7888b4cc4310dd0b2755b8a89cfbc4b77063fe0ed7b48e72e976381c025973fd",
-    "build": 18
+    "modified": "2026-12-11T16:06:23.181Z",
+    "hash": "0fc0cfc50c220bf49e74b9a9158942d3e627c3e67f8c7673616c92f947af52e7",
+    "build": 20
   },
   {
     "name": "Annotate",
@@ -159,11 +159,11 @@
     "name": "Jobs",
     "description": "Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.10.26",
+    "version": "26.12.11.28",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-10T23:47:49.231Z",
-    "hash": "6cb0766da16ee2ae6cd0034b065e39130c185fb6906362fd9115511c7104dc31",
-    "build": 26
+    "modified": "2026-12-11T16:06:23.208Z",
+    "hash": "d86dc5a0135c5fe7ced9fc1b29e929d6939ae8a9e20ad6263c97e3722aed4cbf",
+    "build": 28
   },
   {
     "name": "Lollipop",

@@ -4090,5 +4090,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-12-10T23:47:50.265Z"
+  },
+  {
+    "version": "26.12.11",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Support for admin job info and simplified jobs json",
+          "date": "2026-12-11T16:06:24.541Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-11T16:06:24.541Z"
   }
 ]

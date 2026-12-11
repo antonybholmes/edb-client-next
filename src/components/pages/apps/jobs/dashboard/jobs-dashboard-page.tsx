@@ -219,20 +219,18 @@ export function JobDetailsCard({ job }: { job: IJob }) {
   const { deleteJob, refetchJobs } = useJobs()
 
   const inputFiles = useMemo(
-    () => job.files.filter((file) => file.role === 'input'),
-    [job.files]
+    () => job.jobFiles.filter((file) => file.role === 'input'),
+    [job.jobFiles]
   )
 
   const outputFiles = useMemo(
-    () => job.files.filter((file) => file.role === 'output'),
-    [job.files]
+    () => job.jobFiles.filter((file) => file.role === 'output'),
+    [job.jobFiles]
   )
 
   const zipFiles = useMemo(
     () =>
-      outputFiles.filter((file) =>
-        file.s3Object.file.filename.endsWith('.zip')
-      ),
+      outputFiles.filter((jobFile) => jobFile.file.filename.endsWith('.zip')),
     [outputFiles]
   )
 
@@ -273,7 +271,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
                 </span>
                 <span className="text-sm">
                   {inputFiles
-                    .map((file) => file.s3Object.file.filename)
+                    .map((jobFile) => jobFile.file.filename)
                     .join(', ')}
                 </span>
               </BaseCol>
@@ -285,7 +283,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
                 <span className="text-sm">
                   {outputFiles.map((jobFile) => (
                     <PreFetchedLink
-                      key={jobFile.s3Object.file.filename}
+                      key={jobFile.file.filename}
                       jobFile={jobFile}
                     />
                   ))}
@@ -325,7 +323,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
                 try {
                   const downloadUrl = await getJobFileUrl(file)
 
-                  download(downloadUrl.url, file.s3Object.file.filename)
+                  download(downloadUrl.url, file.file.filename)
                 } catch (e) {
                   console.error('gene search error', e)
                   throw e
@@ -434,7 +432,7 @@ export function PreFetchedLink({ jobFile }: { jobFile: IJobFile }) {
       rel="noopener noreferrer"
       data-underline="hover"
     >
-      {jobFile.s3Object?.file?.filename}
+      {jobFile.file.filename}
     </BaseLink>
   )
 }
@@ -467,7 +465,7 @@ export function FilesProcessedCard({ jobs }: { jobs: IJob[] }) {
     () =>
       jobs.reduce((acc, job) => {
         if (job.status === 'completed') {
-          acc += job.files.length
+          acc += job.jobFiles.length
         }
         return acc
       }, 0),

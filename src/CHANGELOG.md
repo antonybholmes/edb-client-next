@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.11 (Dec, 2026)
+
+### Changed
+
+- Support for admin job info and simplified jobs json.
+
+
 ## 26.12.10 (Dec, 2026)
 
 ### Changed
