@@ -64,6 +64,7 @@ export interface INetworkSettings {
       }
       opacity: {
         applyMinusLog10: boolean
+        minOpacity: number
       }
       color: {
         applyMinusLog10: boolean
@@ -191,6 +192,7 @@ const DEFAULT_SETTINGS: INetworkSettings = {
       },
       opacity: {
         applyMinusLog10: false,
+        minOpacity: 0.25,
       },
       color: {
         applyMinusLog10: false,

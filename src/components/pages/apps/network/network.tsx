@@ -9,7 +9,7 @@ import { TAB10_PALETTE } from '@/lib/color/palette'
 import { BaseDataFrame } from '@/lib/dataframe/base-dataframe'
 import { newNanoId, newUuid } from '@/lib/id'
 import { DEFAULT_LIMIT, ILimit } from '@/lib/math/limit'
-import { min } from '@/lib/math/math'
+import { max, min } from '@/lib/math/math'
 import { useMemo } from 'react'
 import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
@@ -179,14 +179,33 @@ export function dataframesToNetwork(
       : size
   )
 
-  let minNonZeroP2 = min(opacityMetrics.filter((p) => p > 0))
+  let minNonZeroP2 = min(opacityMetrics.filter((opacity) => opacity > 0))
+  // if p missing, allow min to be 10% higher than the minimum non-zero value
   let pFloor2 = minNonZeroP2 * 0.1
 
-  opacityMetrics = opacityMetrics.map((size) =>
-    settings.data.metrics.opacity.applyMinusLog10
-      ? -Math.log10(size === 0 ? pFloor2 : size)
-      : size
+  if (settings.data.metrics.opacity.applyMinusLog10) {
+    opacityMetrics = opacityMetrics.map(
+      (opacity) => -Math.log10(opacity === 0 ? pFloor2 : opacity)
+    )
+  }
+
+  let minOpacity = min(opacityMetrics)
+  let maxOpacity = max(opacityMetrics)
+
+  // scale opacity metrics to [0, 1]
+  const range = maxOpacity - minOpacity
+  opacityMetrics = opacityMetrics.map(
+    (opacity) => (opacity - minOpacity) / (range || 1)
   )
+
+  // renormalize opacity metrics to [0.25 to 1]
+  opacityMetrics = opacityMetrics.map(
+    (opacity) =>
+      settings.data.metrics.opacity.minOpacity +
+      (1 - settings.data.metrics.opacity.minOpacity) * opacity
+  )
+
+  console.log(opacityMetrics)
 
   // const sizeLim: ILimit = {
   //   min: min(sizes),
@@ -219,8 +238,10 @@ export function dataframesToNetwork(
       nodeId: nodeIds[i].trim(), // + '::' + groups[i].trim() + '::' + names[i].trim(),
       label,
       size: sizes[i],
-      opacityMetric: opacityMetrics?.[i] ?? -1,
-      colorMapMetric: colorMapMetrics?.[i] ?? -1,
+      // Default opacity is 1 to use the global opacity setting.
+      opacityMetric: opacityMetrics?.[i] ?? 1,
+      // Default color map metric is 0 to the base color
+      colorMapMetric: colorMapMetrics?.[i] ?? 0,
       groupId: '',
       data: {},
     }

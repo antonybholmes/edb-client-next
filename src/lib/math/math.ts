@@ -70,11 +70,11 @@ export function transpose<T>(matrix: T[][]): T[][] {
   return result
 }
 
-export function max(x: number[]): number {
+export function max(x: readonly number[]): number {
   return Math.max(...x)
 }
 
-export function min(x: number[]): number {
+export function min(x: readonly number[]): number {
   return Math.min(...x)
 }
 

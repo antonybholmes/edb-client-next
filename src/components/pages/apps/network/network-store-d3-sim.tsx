@@ -445,9 +445,15 @@ export function useNetworkD3Sim() {
         .attr('fill-opacity', (d) => {
           const node = renderNodeMap.get(d.id)
 
-          return !node || node.view !== 'translucent'
-            ? networkSettings.plot.nodes.color.opacity
-            : networkSettings.plot.nodes.view.translucent.opacity
+          let opacity =
+            !node || node.view !== 'translucent'
+              ? networkSettings.plot.nodes.color.opacity
+              : networkSettings.plot.nodes.view.translucent.opacity
+
+          // adjust for individual node opacity
+          opacity *= d.opacityMetric ?? 1
+
+          return opacity
         })
         .attr('stroke', (d) =>
           networkSettings.plot.nodes.line.autoColor &&
