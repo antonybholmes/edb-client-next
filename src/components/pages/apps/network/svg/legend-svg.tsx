@@ -112,7 +112,7 @@ export function LegendSvg() {
         }}
       />
 
-      {settings.plot.nodes.color.mode === 'auto' && (
+      {settings.plot.nodes.color.mode === 'colormap' && (
         <ColorMapMetricSvg
           pos={{ x: 0, y: groupsHeight + sizeHeight + edgesHeight }}
           blockHeight={blockHeight}

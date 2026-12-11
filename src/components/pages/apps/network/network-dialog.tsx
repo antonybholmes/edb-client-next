@@ -246,7 +246,7 @@ export function NetworkDialog({ close }: ICustomDialogProps<unknown>) {
     updateSettings(
       produce(settings, (draft) => {
         draft.plot.nodes.color.mode =
-          useColor && colorMetricCol !== '<none>' ? 'auto' : 'group'
+          useColor && colorMetricCol !== '<none>' ? 'colormap' : 'group'
       })
     )
 
