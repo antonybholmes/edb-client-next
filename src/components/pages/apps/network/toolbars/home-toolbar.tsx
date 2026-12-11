@@ -152,7 +152,7 @@ export function HomeToolbar() {
               onValueChange={(v) => {
                 updateSettings(
                   produce(settings, (draft) => {
-                    draft.plot.nodes.color.mode = v[0]! as 'auto' | 'group'
+                    draft.plot.nodes.color.mode = v[0]! as 'colormap' | 'group'
                   })
                 )
               }}
@@ -167,11 +167,11 @@ export function HomeToolbar() {
                 Group
               </GroupToggle>
               <GroupToggle
-                value="auto"
-                className="w-12"
+                value="colormap"
+                className="w-16"
                 title="Color nodes by metric"
               >
-                Auto
+                Colormap
               </GroupToggle>
             </ToggleGroup>
           </ToolbarRow>

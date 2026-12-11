@@ -251,7 +251,7 @@ export function JobDetailsCard({ job }: { job: IJob }) {
         </VCenterRow>
 
         <div className="flex flex-col xl:flex-row gap-4">
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 xl:grid-cols-2 grow gap-2">
             <BaseCol>
               <VCenterRow className="gap-2">
                 <span className="text-sm">{job.id}</span>
@@ -291,8 +291,10 @@ export function JobDetailsCard({ job }: { job: IJob }) {
               </BaseCol>
             </div>
           </div>
-          <div className="flex flex-row lg:flex-col gap-4">
+          <div className="flex flex-row items-start">
             <button
+              title="Delete Job"
+              aria-label="Delete Job"
               className="trans-color text-foreground/50 hover:text-destructive"
               onClick={() => {
                 openDialog({

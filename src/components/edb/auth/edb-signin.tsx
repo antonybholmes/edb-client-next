@@ -49,6 +49,7 @@ import {
   DEFAULT_BASIC_EDB_USER,
   hasAdminPermission,
   MYACCOUNT_PATH,
+  MYJOBS_PATH,
   OAUTH2_AUTH0_SIGN_OUT_PATH,
   OAUTH2_CLERK_SIGN_OUT_PATH,
   OAUTH2_COGNITO_SIGN_OUT_PATH,
@@ -56,6 +57,7 @@ import {
   OTP_SIGN_IN_PATH,
   SIGNED_OUT_PATH,
   TEXT_MY_ACCOUNT,
+  TEXT_MY_JOBS,
   type IBasicEdbUser,
 } from '../edb'
 import { useEdbSettings } from '../edb-settings'
@@ -453,6 +455,10 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
 
               <ThemeLink href={MYACCOUNT_PATH} aria-label={TEXT_MY_ACCOUNT}>
                 {TEXT_MY_ACCOUNT}
+              </ThemeLink>
+
+              <ThemeLink href={MYJOBS_PATH} aria-label={TEXT_MY_JOBS}>
+                {TEXT_MY_JOBS}
               </ThemeLink>
 
               {isAdmin && (

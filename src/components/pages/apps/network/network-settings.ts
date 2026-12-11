@@ -85,7 +85,7 @@ export interface INetworkSettings {
       }
       line: IStrokeProps & { autoColor: boolean }
       color: {
-        mode: 'group' | 'auto'
+        mode: 'group' | 'colormap'
         opacity: number
         cmap: ICmap
       }

@@ -686,7 +686,7 @@ export function useNetwork() {
     }
 
     switch (settings.plot.nodes.color.mode) {
-      case 'auto':
+      case 'colormap':
         const colorMap = getColorMap(settings.plot.nodes.color.cmap)
 
         return new Map(

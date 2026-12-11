@@ -92,6 +92,7 @@ export const TEXT_CONNECTION_ISSUE = 'Connection issue with server'
 export const TEXT_ACCOUNT = 'Account'
 
 export const TEXT_MY_ACCOUNT = 'My Account'
+export const TEXT_MY_JOBS = 'My Jobs'
 
 export const EDB_TOKEN_PARAM = 'jwt'
 export const REDIRECT_URL_PARAM = 'redirectUrl'
@@ -105,6 +106,7 @@ export const APPS_ROUTE = `/apps`
 
 //export const SIGNEDIN_ROUTE = '/account/signedin'
 export const MYACCOUNT_PATH = '/account/myaccount'
+export const MYJOBS_PATH = '/apps/jobs/dashboard'
 export const SIGN_UP_PATH = `${ACCOUNT_PATH}/signup`
 export const RESET_PASSWORD_PATH = `${ACCOUNT_PATH}/password/reset`
 
