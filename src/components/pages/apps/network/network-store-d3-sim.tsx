@@ -74,6 +74,7 @@ export function useNetworkD3Sim() {
     radiusMap,
     renderNodes,
     nodeColorMap,
+    nodeOpacityMap,
     renderNodeMap,
     renderEdgeMap,
     nodeEdgeMap,
@@ -451,7 +452,8 @@ export function useNetworkD3Sim() {
               : networkSettings.plot.nodes.view.translucent.opacity
 
           // adjust for individual node opacity
-          opacity *= d.opacityMetric ?? 1
+
+          opacity *= nodeOpacityMap.get(d.id)
 
           return opacity
         })

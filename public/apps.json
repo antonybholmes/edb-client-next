@@ -3,21 +3,21 @@
     "name": "Admin Jobs",
     "description": "Admin Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.11.20",
+    "version": "26.12.11.22",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-11T16:06:23.181Z",
-    "hash": "0fc0cfc50c220bf49e74b9a9158942d3e627c3e67f8c7673616c92f947af52e7",
-    "build": 20
+    "modified": "2026-12-11T23:46:42.422Z",
+    "hash": "b3ef25d43b15eebdf73d167c49078408ee9c281135c9d2846f89f9353f3ab1b4",
+    "build": 22
   },
   {
     "name": "Annotate",
     "description": "Annotate genomic coordinates.",
     "color": "#FA8072",
-    "version": "26.12.11.892",
+    "version": "26.12.11.894",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-11T21:24:28.448Z",
-    "hash": "a082acfeebecfbdce15692216e92e60172813054f47489b1a7501cd812894478",
-    "build": 892
+    "modified": "2026-12-11T23:46:42.424Z",
+    "hash": "a9006678afc2e6673e36bc51f04b5ae413b2925e3fee4a27ebab4868489fbbd0",
+    "build": 894
   },
   {
     "name": "Bio Draw",
@@ -202,11 +202,11 @@
     "abbr": "Nw",
     "description": "Beautiful network graphs.",
     "color": "#4169E1",
-    "version": "26.12.11.204",
+    "version": "26.12.11.206",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-11T21:19:42.233Z",
-    "hash": "e11287efab888c0fd11e2b66ebe826107c8dbcff4ab22456bc768e891ba28ed4",
-    "build": 204
+    "modified": "2026-12-11T23:46:42.427Z",
+    "hash": "5d16cc585115899802f2c4cd4529d05e2f99a8b7c2a3da4ac64d81a1bccb808e",
+    "build": 206
   },
   {
     "name": "Oncoplot",

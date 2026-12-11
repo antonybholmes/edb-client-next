@@ -169,7 +169,7 @@ export function HomeToolbar() {
               <GroupToggle
                 value="colormap"
                 className="w-16"
-                title="Color nodes by metric"
+                title="Color nodes using a colormap"
               >
                 Colormap
               </GroupToggle>

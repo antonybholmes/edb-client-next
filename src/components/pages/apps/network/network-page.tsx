@@ -41,13 +41,16 @@ import { useSVG } from '@/providers/svg-provider'
 
 import { ResizableSidebar } from '@/components/sidebar/resizable-sidebar'
 
+import { FileDropZonePanel } from '@/components/file-dropzone-panel'
 import { ToolbarButton } from '@/components/toolbar/toolbar-button'
 import { AnnotationDataFrame } from '@/lib/dataframe/annotation-dataframe'
 import { DataFrameReader } from '@/lib/dataframe/dataframe-reader'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { textToLines } from '@/lib/text/lines'
+import { onTextFileChange } from '../../open-files'
 import { OptsSidebarMenu } from '../matcalc/data/opts-sidebar-menu'
 import { useHistory } from '../matcalc/history/history-provider/history-provider'
+import { useOpenFiles } from '../matcalc/hooks/open'
 import { MatcalcDialogsRoot } from '../matcalc/matcalc-dialogs'
 import { useNetwork } from './network'
 import { useNetworkSettings } from './network-settings'
@@ -67,6 +70,7 @@ export function NetworkPage() {
   const { settings: edbSettings } = useEdbSettings()
 
   const { openFile } = useHistory()
+  const { openDataFrames } = useOpenFiles({ mode: 'set' })
 
   const { setTabs: setToolbarTabs } = useToolbarTabs()
 
@@ -280,7 +284,22 @@ export function NetworkPage() {
               minSize="0%"
               collapsible={true}
             >
-              <TabbedDataFrames className="relative grow overflow-hidden" />
+              <FileDropZonePanel
+                className="grow h-full"
+                onFileDrop={(files) => {
+                  if (files.length > 0) {
+                    onTextFileChange(files, ({ success, files }) => {
+                      if (!success) {
+                        return
+                      }
+                      openDataFrames(files, { indexCols: 0 })
+                    })
+                  }
+                }}
+              >
+                {' '}
+                <TabbedDataFrames className="relative grow overflow-hidden" />
+              </FileDropZonePanel>
             </ResizablePanel>
           </ResizablePanelGroup>
 

@@ -280,7 +280,7 @@ export function NetworkDisplayPropsPanel() {
                 }
               />
             </PropRow> */}
-            <PropRow title="Opacity">
+            <PropRow title="Global Opacity">
               <PercentSlider
                 min={0}
                 max={1}
@@ -291,6 +291,22 @@ export function NetworkDisplayPropsPanel() {
                   updateSettings(
                     produce(settings, (draft) => {
                       draft.plot.nodes.color.opacity = value
+                    })
+                  )
+                }
+              />
+            </PropRow>
+            <PropRow title="Per Node Min Opacity">
+              <PercentSlider
+                min={0}
+                max={1}
+                step={0.01}
+                //dp={2}
+                value={settings.data.metrics.opacity.minOpacity}
+                onNumChanged={(value) =>
+                  updateSettings(
+                    produce(settings, (draft) => {
+                      draft.data.metrics.opacity.minOpacity = value
                     })
                   )
                 }

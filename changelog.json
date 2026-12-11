@@ -4106,6 +4106,10 @@
         {
           "msg": "More support for file drop zone",
           "date": "2026-12-11T21:24:29.499Z"
+        },
+        {
+          "msg": "Per node min opacity adjustment added",
+          "date": "2026-12-11T23:46:43.379Z"
         }
       ]
     },

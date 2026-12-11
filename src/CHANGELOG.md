@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Per node min opacity adjustment added.
 - More support for file drop zone.
 - Added drag and drop file support to matcalc.
 - Support for admin job info and simplified jobs json.

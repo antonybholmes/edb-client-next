@@ -179,33 +179,15 @@ export function dataframesToNetwork(
       : size
   )
 
-  let minNonZeroP2 = min(opacityMetrics.filter((opacity) => opacity > 0))
-  // if p missing, allow min to be 10% higher than the minimum non-zero value
-  let pFloor2 = minNonZeroP2 * 0.1
-
   if (settings.data.metrics.opacity.applyMinusLog10) {
+    let minNonZeroP2 = min(opacityMetrics.filter((opacity) => opacity > 0))
+    // if p missing, allow min to be 10% higher than the minimum non-zero value
+    let pFloor2 = minNonZeroP2 * 0.1
+
     opacityMetrics = opacityMetrics.map(
       (opacity) => -Math.log10(opacity === 0 ? pFloor2 : opacity)
     )
   }
-
-  let minOpacity = min(opacityMetrics)
-  let maxOpacity = max(opacityMetrics)
-
-  // scale opacity metrics to [0, 1]
-  const range = maxOpacity - minOpacity
-  opacityMetrics = opacityMetrics.map(
-    (opacity) => (opacity - minOpacity) / (range || 1)
-  )
-
-  // renormalize opacity metrics to [0.25 to 1]
-  opacityMetrics = opacityMetrics.map(
-    (opacity) =>
-      settings.data.metrics.opacity.minOpacity +
-      (1 - settings.data.metrics.opacity.minOpacity) * opacity
-  )
-
-  console.log(opacityMetrics)
 
   // const sizeLim: ILimit = {
   //   min: min(sizes),
@@ -214,8 +196,8 @@ export function dataframesToNetwork(
 
   //  sizes = sizes.map((size) => size / sizeLim.max)
 
-  minNonZeroP2 = min(colorMapMetrics.filter((p) => p > 0))
-  pFloor2 = minNonZeroP2 * 0.1
+  const minNonZeroP2 = min(colorMapMetrics.filter((p) => p > 0))
+  const pFloor2 = minNonZeroP2 * 0.1
 
   colorMapMetrics = colorMapMetrics.map((size) =>
     settings.data.metrics.color.applyMinusLog10
@@ -238,6 +220,7 @@ export function dataframesToNetwork(
       nodeId: nodeIds[i].trim(), // + '::' + groups[i].trim() + '::' + names[i].trim(),
       label,
       size: sizes[i],
+      opacity: 1,
       // Default opacity is 1 to use the global opacity setting.
       opacityMetric: opacityMetrics?.[i] ?? 1,
       // Default color map metric is 0 to the base color
@@ -316,8 +299,6 @@ export function dataframesToNetwork(
       groups: uniqueGroups,
     },
   }
-
-  console.log(network)
 
   return network
 }
@@ -711,6 +692,39 @@ export function useNetwork() {
     network?.nodes,
   ])
 
+  const nodeOpacityMap = useMemo(() => {
+    if (!network?.nodes || network.nodes.length === 0) {
+      return new Map<string, number>()
+    }
+
+    let opacityMetrics = network.nodes.map((node) => node.opacityMetric)
+
+    let minOpacity = min(opacityMetrics)
+    let maxOpacity = max(opacityMetrics)
+
+    // scale opacity metrics to [0, 1]
+    const range = maxOpacity - minOpacity
+    opacityMetrics = opacityMetrics.map((opacity) =>
+      range === 0 ? 1 : (opacity - minOpacity) / range
+    )
+
+    // renormalize opacity metrics to [0.25 to 1]
+    opacityMetrics = opacityMetrics.map(
+      (opacity) =>
+        settings.data.metrics.opacity.minOpacity +
+        (1 - settings.data.metrics.opacity.minOpacity) * opacity
+    )
+
+    console.log(
+      'minOpacity2:',
+      min(opacityMetrics),
+      'maxOpacity2:',
+      max(opacityMetrics)
+    )
+
+    return new Map(network.nodes.map((node, i) => [node.id, opacityMetrics[i]]))
+  }, [network?.nodes, settings.data.metrics.opacity.minOpacity])
+
   return {
     network,
     nodes,
@@ -725,6 +739,7 @@ export function useNetwork() {
     renderEdgeMap,
     radiusMap,
     nodeColorMap,
+    nodeOpacityMap,
     nodeLabelMap,
     renderNodeMap,
     nodeEdgeMap,

@@ -31,6 +31,12 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       header: 'Name',
       cell: (info) => info.getValue(),
     }),
+    columnHelper.accessor('type', {
+      // enableResizing: false, // prevent this column from being resized
+      // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
+      header: 'Type',
+      cell: (info) => info.getValue(),
+    }),
     columnHelper.accessor('clientIP', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column

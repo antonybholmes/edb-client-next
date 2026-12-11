@@ -190,6 +190,7 @@ export function AnnotationPage() {
 
         <HistoryLayout>
           <FileDropZonePanel
+            className="grow h-full"
             onFileDrop={(files) => {
               if (files.length > 0) {
                 onTextFileChange(files, ({ success, files }) => {
