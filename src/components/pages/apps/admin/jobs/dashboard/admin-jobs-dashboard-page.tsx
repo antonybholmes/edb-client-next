@@ -30,6 +30,8 @@ import {
 } from '../../../jobs/dashboard/jobs-dashboard-page'
 import { IJob, IJobSearchResults } from '../../../jobs/dashboard/jobs-store'
 
+import { PaginationComponent } from '@/components/pagination-component'
+import { QueryBuilder } from '@/lib/http/query'
 import { JobsTable } from './jobs-table'
 import APP_INFO from './manifest.json'
 
@@ -39,6 +41,8 @@ export function AdminJobsDashboardPage() {
   const [filteredJobs, setFilteredJobs] = useState<IJob[]>([])
   const [search, setSearch] = useState<string>('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
+  const [currentPage, setCurrentPage] = useState<number>(1)
+  const [pageSize, setPageSize] = useState<number>(10)
 
   const { fetchAccessToken } = useEdbAuth()
 
@@ -48,7 +52,7 @@ export function AdminJobsDashboardPage() {
 
   function useJobsQuery() {
     return useQuery({
-      queryKey: ['admin-jobs'],
+      queryKey: ['admin-jobs', currentPage, pageSize],
       queryFn: async () => {
         try {
           const accessToken = await fetchAccessToken()
@@ -57,8 +61,12 @@ export function AdminJobsDashboardPage() {
             return null
           }
 
+          const queryParams = new QueryBuilder()
+          queryParams.append('page_size', pageSize)
+          queryParams.append('page', currentPage)
+
           const res = await httpFetch.getJson<{ data: IJobSearchResults }>(
-            API_ADMIN_JOBS_URL,
+            `${API_ADMIN_JOBS_URL}?${queryParams.toString()}`,
             {
               headers: bearerHeaders(accessToken),
             }
@@ -113,8 +121,8 @@ export function AdminJobsDashboardPage() {
       </HeaderPortal>
 
       <ShortcutLayout title="Jobs" signInRequired={false}>
-        <HCenterCol className="gap-4">
-          <BaseCol className="gap-4 w-9/10 lg:w-8/10 2xl:w-7/10 min-h-screen">
+        <HCenterCol className="gap-4 grow">
+          <BaseCol className="gap-4 w-9/10 lg:w-8/10 2xl:w-7/10 grow">
             <VCenterRow className="gap-x-2 justify-between">
               <VCenterRow>
                 <IconButton
@@ -189,6 +197,20 @@ export function AdminJobsDashboardPage() {
             </ul> */}
 
             <JobsTable jobs={filteredJobs ?? []} />
+
+            <HCenterCol>
+              {jobSearchResults && (
+                <PaginationComponent
+                  itemCount={jobSearchResults.stats.count}
+                  itemsPerPage={pageSize}
+                  currentPage={currentPage}
+                  setCurrentPage={(p) => {
+                    console.log(p)
+                    setCurrentPage(p)
+                  }}
+                />
+              )}
+            </HCenterCol>
           </BaseCol>
         </HCenterCol>
       </ShortcutLayout>

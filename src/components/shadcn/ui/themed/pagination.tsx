@@ -1,4 +1,5 @@
 import { ChevronRightIcon } from '@/components/icons/arrows/chevron-right-icon'
+import { present } from '@/lib/dom-utils'
 import { cn } from '@/lib/shadcn-utils'
 import { ICON_BUTTON_CLS } from '@/theme'
 import { buttonVariants, type IButtonProps } from '@/themed/baseui/button'
@@ -53,7 +54,7 @@ const PaginationLink = ({
       }),
       className
     )}
-    data-checked={isActive}
+    data-checked={present(isActive)}
     data-outline={true}
     {...props}
   />

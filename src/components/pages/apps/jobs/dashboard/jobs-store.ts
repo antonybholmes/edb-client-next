@@ -61,6 +61,7 @@ export interface IJob {
   status: JobStatus
   clientIP?: string
   userAgent?: string
+  errorMessage?: string
   createdAt: string
   updatedAt: string
 }

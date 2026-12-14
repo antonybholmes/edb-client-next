@@ -49,6 +49,7 @@ import { HeaderPortal } from '@/components/header/header-portal'
 import { newUuid } from '@/lib/id'
 import { Toast } from '@base-ui/react/toast'
 
+import { HCenterCol } from '@/components/layout/h-center-col'
 import { ResizeTable } from '../../../jobs/dashboard/resize-table'
 import APP_INFO from './manifest.json'
 import { UsersDialogsRoot, useUserDialogs } from './users-dialogs'
@@ -464,18 +465,16 @@ export function AdminUserDashboardPage() {
               />
             </BaseCol>
 
-            <CenterCol>
-              <CenterCol className="col-span-2">
-                <PaginationComponent
-                  currentPage={page}
-                  setCurrentPage={(page) => {
-                    setPage(page)
-                  }}
-                  itemsPerPage={itemsPerPage}
-                  itemCount={users.length}
-                />
-              </CenterCol>
-            </CenterCol>
+            <HCenterCol>
+              <PaginationComponent
+                currentPage={page}
+                setCurrentPage={(page) => {
+                  setPage(page)
+                }}
+                itemsPerPage={itemsPerPage}
+                itemCount={users.length}
+              />
+            </HCenterCol>
           </BaseCol>
         </CenterCol>
       </AdminLayout>

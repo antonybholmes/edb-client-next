@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Refined pagination comp and improved dashboard.
 - Refined deepmerge. added reconcile for merging zustand store settings.
 
 

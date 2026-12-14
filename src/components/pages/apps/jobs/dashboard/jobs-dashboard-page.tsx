@@ -350,6 +350,7 @@ export function StatusBadge({ job }: { job: IJob }) {
         STATUS_COLOR[job.status].text,
         STATUS_COLOR[job.status].bg
       )}
+      title={job.status === 'error' ? job.errorMessage : undefined}
     >
       {job.status === 'started' && (
         <SpinningIcon>

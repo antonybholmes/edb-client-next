@@ -1,6 +1,6 @@
 import type { IDivProps } from '@/interfaces/div-props'
 import { range } from '@/lib/math/range'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import {
   Pagination,
   PaginationContent,
@@ -63,58 +63,75 @@ export function PaginationComponent({
     }
   }, [pagesCount])
 
+  if (!isPaginationShown) {
+    return
+  }
+
   let isPageNumberOutOfRange: boolean
 
-  const pageNumbers = range(pagesCount).map(index => {
-    const pageNumber = index + 1
-    const isPageNumberFirst = pageNumber === 1
-    const isPageNumberLast = pageNumber === pagesCount
+  /**
+   * It loops through every page, converting each zero-based index to a one-based pageNumber.
+   * It always shows the first page, last page, and pages within two of currentPage.
+   * For pages outside that range, it shows one ellipsis per consecutive gap. isPageNumberOutOfRange tracks whether an ellipsis has already been inserted for that gap; subsequent hidden pages return null.
+   * Clicking a page calls onPageNumberClick; isActive highlights the current page.
+   */
 
-    const isCurrentPageWithinTwoPageNumbers =
-      Math.abs(pageNumber - currentPage) <= 2
+  const pageNumberComps = useMemo(
+    () =>
+      range(pagesCount).map((index) => {
+        const pageNumber = index + 1
+        const isPageNumberFirst = pageNumber === 1
+        const isPageNumberLast = pageNumber === pagesCount
 
-    if (
-      isPageNumberFirst ||
-      isPageNumberLast ||
-      isCurrentPageWithinTwoPageNumbers
-    ) {
-      isPageNumberOutOfRange = false
-      return (
-        <PaginationLink
-          key={pageNumber}
-          onClick={() => onPageNumberClick(pageNumber)}
-          isActive={pageNumber === currentPage}
-        >
-          {pageNumber}
-        </PaginationLink>
-      )
-    }
+        const isCurrentPageWithinTwoPageNumbers =
+          Math.abs(pageNumber - currentPage) <= 2
 
-    if (!isPageNumberOutOfRange) {
-      isPageNumberOutOfRange = true
-      return <PaginationEllipsis key={pageNumber} />
-    }
+        if (
+          isPageNumberFirst ||
+          isPageNumberLast ||
+          isCurrentPageWithinTwoPageNumbers
+        ) {
+          isPageNumberOutOfRange = false
+          console.log(
+            'Rendering page number:',
+            pageNumber,
+            pageNumber === currentPage
+          )
+          return (
+            <PaginationLink
+              key={pageNumber}
+              onClick={() => onPageNumberClick(pageNumber)}
+              isActive={pageNumber === currentPage}
+            >
+              {pageNumber}
+            </PaginationLink>
+          )
+        }
 
-    return null
-  })
+        if (!isPageNumberOutOfRange) {
+          // render once then skip subsequent out-of-range page numbers
+          isPageNumberOutOfRange = true
+          return <PaginationEllipsis key={`ellipsis-${pageNumber}`} />
+        }
+
+        return null
+      }),
+    [pagesCount, currentPage]
+  )
 
   return (
-    <>
-      {isPaginationShown && (
-        <Pagination>
-          <PaginationContent className={className}>
-            <PaginationPrevious
-              onClick={onPreviousPageClick}
-              disabled={isCurrentPageFirst}
-            />
-            {pageNumbers}
-            <PaginationNext
-              onClick={onNextPageClick}
-              disabled={isCurrentPageLast}
-            />
-          </PaginationContent>
-        </Pagination>
-      )}
-    </>
+    <Pagination>
+      <PaginationContent className={className}>
+        <PaginationPrevious
+          onClick={onPreviousPageClick}
+          disabled={isCurrentPageFirst}
+        />
+        {pageNumberComps}
+        <PaginationNext
+          onClick={onNextPageClick}
+          disabled={isCurrentPageLast}
+        />
+      </PaginationContent>
+    </Pagination>
   )
 }

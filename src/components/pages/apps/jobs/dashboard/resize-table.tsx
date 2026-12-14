@@ -1,4 +1,4 @@
-import { BaseCol } from '@/components/layout/base-col'
+import { ExtScrollCard } from '@/components/ext-scroll-card/ext-scroll-card'
 import { cn } from '@/lib/shadcn-utils'
 import type {
   ColumnResizeDirection,
@@ -48,14 +48,8 @@ export function ResizeTable<T>({
   )
 
   return (
-    <BaseCol
-      className={cn(
-        'bg-background border border-border/70 rounded-xl relative   grow overflow-auto p-2',
-        styles.resizeTable,
-        className
-      )}
-    >
-      <table className="absolute" style={{ width: table.getCenterTotalSize() }}>
+    <ExtScrollCard className={cn(styles.resizeTable, className)}>
+      <table style={{ width: table.getCenterTotalSize() }}>
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
@@ -113,6 +107,6 @@ export function ResizeTable<T>({
           ))}
         </tbody>
       </table>
-    </BaseCol>
+    </ExtScrollCard>
   )
 }

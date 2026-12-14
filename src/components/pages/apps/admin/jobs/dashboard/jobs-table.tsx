@@ -39,6 +39,13 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       header: 'User Email',
       cell: (info) => info.getValue()?.email,
     }),
+    columnHelper.accessor('user', {
+      id: 'user-indentity',
+      // enableResizing: false, // prevent this column from being resized
+      // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
+      header: 'Identity',
+      cell: (info) => (info.getValue() ? 'authenticated' : 'anonymous'),
+    }),
     columnHelper.accessor('name', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
@@ -70,6 +77,12 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
       header: 'User Agent',
+      cell: (info) => info.getValue(),
+    }),
+    columnHelper.accessor('errorMessage', {
+      // enableResizing: false, // prevent this column from being resized
+      // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
+      header: 'Error Message',
       cell: (info) => info.getValue(),
     }),
     columnHelper.accessor('createdAt', {
