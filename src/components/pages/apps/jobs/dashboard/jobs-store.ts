@@ -55,11 +55,12 @@ export interface IJobFile extends IDBEntity {
 export interface IJob {
   id: string
   name?: string
-  clientIP?: string
   type: string
   user?: IUser
   jobFiles?: IJobFile[]
   status: JobStatus
+  clientIP?: string
+  userAgent?: string
   createdAt: string
   updatedAt: string
 }

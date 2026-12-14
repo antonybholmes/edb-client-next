@@ -51,10 +51,25 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       header: 'Type',
       cell: (info) => info.getValue(),
     }),
+    columnHelper.display({
+      id: 'status', // Required since there is no accessor key
+      header: 'Status', // Optional (can also be () => null if you want a blank header)
+      cell: ({ row }) => (
+        <VCenterRow className="gap-x-2">
+          <StatusBadge job={row.original} />
+        </VCenterRow>
+      ),
+    }),
     columnHelper.accessor('clientIP', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
-      header: 'Client IP',
+      header: 'IP Address',
+      cell: (info) => info.getValue(),
+    }),
+    columnHelper.accessor('userAgent', {
+      // enableResizing: false, // prevent this column from being resized
+      // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
+      header: 'User Agent',
       cell: (info) => info.getValue(),
     }),
     columnHelper.accessor('createdAt', {
@@ -66,16 +81,6 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
     columnHelper.accessor('updatedAt', {
       header: 'Updated',
       cell: (info) => format(new Date(info.getValue()), 'yyyy-MM-dd HH:mm:ss'),
-    }),
-
-    columnHelper.display({
-      id: 'status', // Required since there is no accessor key
-      header: 'Status', // Optional (can also be () => null if you want a blank header)
-      cell: ({ row }) => (
-        <VCenterRow className="gap-x-2">
-          <StatusBadge job={row.original} />
-        </VCenterRow>
-      ),
     }),
 
     columnHelper.display({
