@@ -1,5 +1,9 @@
+import { useEdbAuth } from '@/components/edb/auth/edb-auth'
+import { API_ADMIN_JOBS_URL } from '@/components/edb/edb'
 import { TrashIcon } from '@/components/icons/trash-icon'
 import { VCenterRow } from '@/components/layout/v-center-row'
+import { httpFetch } from '@/lib/http/http-fetch'
+import { bearerHeaders } from '@/lib/http/urls'
 import {
   columnResizingFeature,
   columnSizingFeature,
@@ -16,6 +20,8 @@ const features = tableFeatures({ columnResizingFeature, columnSizingFeature })
 const columnHelper = createColumnHelper<typeof features, IJob>()
 
 export function JobsTable({ jobs }: { jobs: IJob[] }) {
+  const { fetchAccessToken } = useEdbAuth()
+
   const { deleteJob } = useJobs() // Assuming useJobs is a custom hook that provides deleteJob function
 
   const columns = columnHelper.columns([
@@ -64,6 +70,30 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       cell: ({ row }) => (
         <VCenterRow className="gap-x-2">
           <StatusBadge job={row.original} />
+          {row.original.status === 'error' && row.original.user && (
+            <button
+              onClick={async () => {
+                try {
+                  const accessToken = await fetchAccessToken()
+
+                  if (!accessToken) {
+                    return null
+                  }
+
+                  httpFetch.post(
+                    `${API_ADMIN_JOBS_URL}/${row.original.id}/retry`,
+                    {
+                      headers: bearerHeaders(accessToken),
+                    }
+                  )
+                } catch (e) {
+                  console.error('retry job error', e)
+                }
+              }}
+            >
+              Retry
+            </button>
+          )}
         </VCenterRow>
       ),
     }),
