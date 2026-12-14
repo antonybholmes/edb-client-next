@@ -23,7 +23,7 @@ import {
   COLOR_MEDIUM_SEA_GREEN,
   COLOR_RED,
 } from '@/lib/color/color'
-import { deepMerge } from '@/lib/deepmerge'
+import { reconcile } from '@/lib/deepmerge'
 
 interface IFilters {
   q: {
@@ -274,7 +274,7 @@ export const useGseaSettingsStore = create<IGseaSettingsStore>()(
       merge: (persisted, current) =>
         // conform saved settings to the current shape: saved values win where
         // key and type still match, defaults fill missing or invalid values
-        deepMerge(current, persisted),
+        reconcile(current, persisted),
     }
   )
 )

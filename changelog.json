@@ -4115,5 +4115,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-12-11T16:06:24.541Z"
+  },
+  {
+    "version": "26.12.14",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Refined deepmerge. added reconcile for merging zustand store settings",
+          "date": "2026-12-14T16:01:12.686Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-14T16:01:12.686Z"
   }
 ]

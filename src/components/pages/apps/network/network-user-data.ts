@@ -1,5 +1,5 @@
 import { config } from '@/config'
-import { deepMerge } from '@/lib/deepmerge'
+import { reconcile } from '@/lib/deepmerge'
 import { useMemo } from 'react'
 
 import { create } from 'zustand'
@@ -61,7 +61,7 @@ export const useUserDataStore = create<IUserDataStore>()(
       merge: (persisted, current) =>
         // conform saved settings to the current shape: saved values win where
         // key and type still match, defaults fill missing or invalid values
-        deepMerge(current, persisted),
+        reconcile(current, persisted),
     }
   )
 )

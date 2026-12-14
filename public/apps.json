@@ -3,11 +3,11 @@
     "name": "Admin Jobs",
     "description": "Admin Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.11.22",
+    "version": "26.12.14.24",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-11T23:46:42.422Z",
-    "hash": "b3ef25d43b15eebdf73d167c49078408ee9c281135c9d2846f89f9353f3ab1b4",
-    "build": 22
+    "modified": "2026-12-14T16:01:11.768Z",
+    "hash": "e3bc81b7b2d4b15eb5af83209be6c560a1b28932d92b64945e2086fb6c2eba52",
+    "build": 24
   },
   {
     "name": "Annotate",
@@ -97,11 +97,11 @@
     "name": "GSEA Plot",
     "description": "Beautiful GSEA plots.",
     "color": "#ffb366",
-    "version": "26.12.10.1108",
+    "version": "26.12.14.1110",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-10T23:47:49.229Z",
-    "hash": "202c7faa0c2b9b817316513a8a08502206df1f120ec3c129e0da044bd817de26",
-    "build": 1108
+    "modified": "2026-12-14T16:01:11.770Z",
+    "hash": "27e3888bf37d05d2fa4b7c4994eb67e4fedbdd61360b9775fb0ed92d772bb438",
+    "build": 1110
   },
   {
     "name": "GSEA Web",
@@ -159,11 +159,11 @@
     "name": "Jobs",
     "description": "Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.11.30",
+    "version": "26.12.14.32",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-11T21:19:42.231Z",
-    "hash": "49bf13968995facc54126c8d2723ee68fa8363686da0ace53eb20362b71c2165",
-    "build": 30
+    "modified": "2026-12-14T16:01:11.772Z",
+    "hash": "4c26c8b316814a4ea708bd28e69a4699f1c394a35354c88b743b663269b99d0c",
+    "build": 32
   },
   {
     "name": "Lollipop",
@@ -202,11 +202,11 @@
     "abbr": "Nw",
     "description": "Beautiful network graphs.",
     "color": "#4169E1",
-    "version": "26.12.11.206",
+    "version": "26.12.14.208",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-11T23:46:42.427Z",
-    "hash": "5d16cc585115899802f2c4cd4529d05e2f99a8b7c2a3da4ac64d81a1bccb808e",
-    "build": 206
+    "modified": "2026-12-14T16:01:11.773Z",
+    "hash": "a7dd4c420f5fb039a516460bb96670c31d91d5533f853ade5ebaa5935ba19c6a",
+    "build": 208
   },
   {
     "name": "Oncoplot",
@@ -353,10 +353,10 @@
       "#FC8961",
       "#FCFDBF"
     ],
-    "version": "26.12.08.62",
+    "version": "26.12.14.64",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-08T21:56:53.900Z",
-    "hash": "a833bd15f8a9f6fdf32ab9ca969706276d312866adf50c0f4f99795c90b52ecf",
-    "build": 62
+    "modified": "2026-12-14T16:01:11.776Z",
+    "hash": "734c4f268622dd76df3df1f981572b1ce3109b2dfb425d00716b2341b39c9382",
+    "build": 64
   }
 ]

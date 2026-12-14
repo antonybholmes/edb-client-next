@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.14 (Dec, 2026)
+
+### Changed
+
+- Refined deepmerge. added reconcile for merging zustand store settings.
+
+
 ## 26.12.11 (Dec, 2026)
 
 ### Changed

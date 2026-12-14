@@ -14,6 +14,7 @@ import { CollapseIcon } from '@/components/icons/collapse-icon'
 import { VCenterRow } from '@/components/layout/v-center-row'
 import { RadiusScaleModeSelectList } from '@/components/pages/apps/heatmap/props-panel/radius-scale-mode-selectlist'
 
+import { useDialogs } from '@/components/dialogs/dialogs'
 import { AxisPlotPropsPopover } from '@/components/plot/axes/props/axis-plot-props-popover'
 import { FontPopover } from '@/components/plot/font/font-popover'
 import { StrokeButton } from '@/components/plot/stroke-dropdown-menu'
@@ -29,7 +30,8 @@ import {
   ToggleGroup,
 } from '@/components/shadcn/ui/themed/baseui/toggle-group'
 import { IconButton } from '@/components/shadcn/ui/themed/icon-button'
-import { TEXT_SORT } from '@/consts'
+import { LinkButton } from '@/components/shadcn/ui/themed/link-button'
+import { TEXT_OK, TEXT_RESET, TEXT_SORT } from '@/consts'
 import { ColorMapName, getColorMap } from '@/lib/color/colormap'
 import { numSort } from '@/lib/math/math'
 import { round } from '@/lib/math/round'
@@ -37,6 +39,7 @@ import { produce } from 'immer'
 import { useState } from 'react'
 import { ColorMapMenu } from '../../../../../matcalc/color-map-menu'
 import { SORT_BY_ITEMS } from '../../../bubble/gsea-bubble-dialog'
+import APP_INFO from '../../manifest.json'
 import { useGseaBubbleContext } from '../gsea-bubble-provider'
 import { SortBy, useGseaBubbleSettings } from '../gsea-bubble-settings'
 import { MarginPopover } from './margin-popover'
@@ -44,7 +47,8 @@ import { MarginPopover } from './margin-popover'
 const TABS = ['plot', 'style', 'statistics', 'bubbles', 'size', 'groups']
 
 export function GseaBubbleDisplayPropsPanel() {
-  const { settings, updateSettings } = useGseaBubbleSettings()
+  const { settings, updateSettings, resetSettings } = useGseaBubbleSettings()
+  const { open: openDialog } = useDialogs()
   const { plots } = useGseaBubbleContext()
   const [collapsed, setCollapsed] = useState(false)
   const [openTabs, setOpenTabs] = useState(TABS)
@@ -89,6 +93,26 @@ export function GseaBubbleDisplayPropsPanel() {
         >
           <CollapseIcon collapsed={collapsed} size={14} />
         </IconButton>
+
+        <LinkButton
+          onClick={() => {
+            openDialog({
+              variant: 'warning',
+              payload: {
+                title: APP_INFO.name,
+                content: 'Are you sure you want to reset all settings?',
+                callback: (response) => {
+                  if (response === TEXT_OK) {
+                    resetSettings()
+                  }
+                },
+              },
+            })
+          }}
+          title="Reset settings to default"
+        >
+          {TEXT_RESET}
+        </LinkButton>
       </VCenterRow>
       <ScrollAccordion value={openTabs} onValueChange={setOpenTabs}>
         <AccordionItem value="plot">

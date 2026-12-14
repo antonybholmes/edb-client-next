@@ -12,6 +12,7 @@ import {
 } from '@/components/plot/svg-props'
 import { config } from '@/config'
 import { ColorMapName } from '@/lib/color/colormap'
+import { reconcile } from '@/lib/deepmerge'
 import { ILim } from '@/lib/math/math'
 import { useCallback } from 'react'
 
@@ -199,6 +200,7 @@ export const useGseaBubbleSettingsStore = create<IGseaBubbleSettingsStore>()(
     {
       name: SETTINGS_KEY, // name in localStorage
       storage: createJSONStorage(() => localStorage),
+      merge: (persisted, current) => reconcile(current, persisted),
     }
   )
 )

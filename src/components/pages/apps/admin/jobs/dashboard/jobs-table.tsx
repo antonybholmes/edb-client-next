@@ -25,6 +25,20 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       header: 'ID',
       cell: (info) => info.getValue(),
     }),
+    columnHelper.accessor('user', {
+      id: 'user-id',
+      // enableResizing: false, // prevent this column from being resized
+      // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
+      header: 'User ID',
+      cell: (info) => info.getValue()?.id,
+    }),
+    columnHelper.accessor('user', {
+      id: 'user-email',
+      // enableResizing: false, // prevent this column from being resized
+      // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
+      header: 'User Email',
+      cell: (info) => info.getValue()?.email,
+    }),
     columnHelper.accessor('name', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column

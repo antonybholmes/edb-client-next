@@ -27,6 +27,10 @@ export const JOB_TYPE_COLORS: Record<JobType, string> = {
   test: 'bg-gray-200',
 }
 
+export interface IUser extends IDBEntity {
+  email?: string
+}
+
 export interface IFile extends IDBEntity {
   user?: { id: string }
   filename: string
@@ -53,6 +57,7 @@ export interface IJob {
   name?: string
   clientIP?: string
   type: string
+  user?: IUser
   jobFiles?: IJobFile[]
   status: JobStatus
   createdAt: string

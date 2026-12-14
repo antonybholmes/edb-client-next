@@ -10,7 +10,7 @@ import {
 } from '@/components/plot/svg-props'
 import { config } from '@/config'
 import { ColorMap, getColorMap, type ICmap } from '@/lib/color/colormap'
-import { deepMerge } from '@/lib/deepmerge'
+import { reconcile } from '@/lib/deepmerge'
 import { useCallback, useMemo } from 'react'
 
 import { create } from 'zustand'
@@ -159,7 +159,7 @@ export const useVolcanoSettingsStore = create<IVolcanoSettingsStore>()(
     {
       name: SETTINGS_KEY, // name in localStorage
       storage: createJSONStorage(() => localStorage),
-      merge: (persisted, current) => deepMerge(current, persisted),
+      merge: (persisted, current) => reconcile(current, persisted),
     }
   )
 )
