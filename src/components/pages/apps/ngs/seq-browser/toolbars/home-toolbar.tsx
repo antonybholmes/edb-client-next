@@ -136,6 +136,8 @@ export function HomeToolbar() {
           size="toolbar"
           justify="start"
           direction="toolbar"
+          className="gap-px"
+          variant="default"
         >
           <GroupToggle key="transcript" value="transcript" className="px-2">
             Transcript
@@ -228,9 +230,11 @@ export function HomeToolbar() {
           }}
           size="toolbar"
           direction="toolbar"
+          variant="default"
           multiple={true}
+          className="gap-px"
         >
-          <GroupToggle value="canonical" className="w-24">
+          <GroupToggle value="canonical" className="w-18">
             Canonical
           </GroupToggle>
 

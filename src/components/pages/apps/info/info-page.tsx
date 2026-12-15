@@ -27,7 +27,7 @@ import { useEffect, useRef } from 'react'
 import { BaseImage } from '../../../base-image'
 import { HCenterCol } from '../../../layout/h-center-col'
 import { VCenterCol } from '../../../layout/v-center-col'
-import { BaseLink, BLANK_TARGET } from '../../../link/base-link'
+import { BLANK_TARGET } from '../../../link/base-link'
 import { ThemeIndexLink } from '../../../link/theme-index-link'
 import APP_INFO from './manifest.json'
 
@@ -73,7 +73,9 @@ export function InfoPage({ children }: IChildrenProps) {
               />
 
               <VCenterCol>
-                <span className="text-xl font-semibold">{config.name}</span>
+                <span className="text-xl font-semibold tracking-tight">
+                  {config.name}
+                </span>
                 <span className="text-sm text-foreground/50">
                   {config.description}
                 </span>
@@ -120,27 +122,30 @@ export function InfoPage({ children }: IChildrenProps) {
             )}
 
             <LineSeparator />
-            <CenterCol>
-              <p className="font-semibold">{config.name}</p>
-              <p>{formatString(config.copyright)}</p>
-              <CenterCol className="gap-2 mt-2">
-                <BaseLink
-                  href={config.author.github}
-                  aria-label="Visit GitHub repository"
-                >
-                  <img
+            <CenterCol className="text-xs gap-1">
+              <CenterCol className="text-xs gap-1">
+                <p className="font-semibold">{config.name}</p>
+                <p>{formatString(config.copyright)}</p>
+                <VCenterRow className="gap-4 justify-between w-full">
+                  <ThemeLink
+                    href={config.author.url}
+                    aria-label={`Visit homepage of ${config.author.name}`}
+                    //data-underline={true}
+                  >
+                    antonyholmes.dev
+                  </ThemeLink>
+                  <ThemeLink
+                    href={config.author.github}
+                    aria-label="Visit GitHub repository"
+                  >
+                    {config.author.github}
+                    {/* <img
                     src="/images/icons/GitHub_Invertocat_Black.svg"
                     alt="GitHub Logo"
                     className="w-6 h-6 inline-block aspect-square"
-                  />
-                </BaseLink>
-                <ThemeLink
-                  href={config.author.url}
-                  aria-label={`Visit homepage of ${config.author.name}`}
-                  //data-underline={true}
-                >
-                  antonyholmes.dev
-                </ThemeLink>
+                  /> */}
+                  </ThemeLink>
+                </VCenterRow>
               </CenterCol>
             </CenterCol>
           </Card>

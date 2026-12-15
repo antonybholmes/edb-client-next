@@ -24,7 +24,7 @@ export const config: Config = {
   appId: 'edb',
   domain: 'edb.rdf-lab.org',
   url: 'https://edb.rdf-lab.org',
-  description: 'Data science tools',
+  description: 'Data Science Tools',
   email: 'hello@antonyholmes.dev',
 
   author: {

@@ -7,17 +7,22 @@ import {
   tableFeatures,
 } from '@tanstack/react-table'
 import { format } from 'date-fns'
-import { StatusBadge } from './jobs-dashboard-page'
-import { IJob, useJobs } from './jobs-store'
+
+import { StatusBadge } from './job-cards'
+import { IJob } from './jobs-store'
 import { ResizeTable } from './resize-table'
 
 const features = tableFeatures({ columnResizingFeature, columnSizingFeature })
 
 const columnHelper = createColumnHelper<typeof features, IJob>()
 
-export function JobsTable({ jobs }: { jobs: IJob[] }) {
-  const { deleteJob } = useJobs() // Assuming useJobs is a custom hook that provides deleteJob function
-
+export function JobsTable({
+  jobs,
+  deleteJob,
+}: {
+  jobs: IJob[]
+  deleteJob: (id: string) => void
+}) {
   const columns = columnHelper.columns([
     columnHelper.accessor('id', {
       // enableResizing: false, // prevent this column from being resized
