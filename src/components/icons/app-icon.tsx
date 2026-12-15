@@ -102,7 +102,7 @@ export function AppTile({
 export function AppIcon({
   appInfo,
   size = 3,
-  borderSize = 1.2,
+  borderSize = 1.15,
   setHover,
   hover,
   animate = false,
@@ -237,8 +237,8 @@ export function AppIcon({
             width: `${innerSize}rem`,
             height: `${innerSize}rem`,
             //'--base-color': appInfo.color ?? 'lightslategray',
-            borderRadius: '45%',
-            //cornerShape: 'squircle',
+            borderRadius: `${innerSize}rem`,
+            cornerShape: 'superellipse(1.3)',
             backgroundImage: bgImage,
           } as CSSProperties
         }
@@ -246,11 +246,15 @@ export function AppIcon({
 
       <NoiseFilterIcon
         ref={noiseRef}
-        className="absolute w-full h-full z-20 rounded-full opacity-15"
-        style={{
-          width: `${innerSize}rem`,
-          height: `${innerSize}rem`,
-        }}
+        className="absolute w-full h-full z-20 opacity-15"
+        style={
+          {
+            width: `${innerSize}rem`,
+            height: `${innerSize}rem`,
+            borderRadius: `${innerSize}rem`,
+            cornerShape: 'superellipse(1.3)',
+          } as CSSProperties
+        }
       />
 
       <CenterRow

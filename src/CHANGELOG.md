@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Added squircle icons.
 - Bug fixes and updates.
 - Refined pagination comp and improved dashboard.
 - Refined deepmerge. added reconcile for merging zustand store settings.
