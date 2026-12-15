@@ -1,9 +1,5 @@
-import { useEdbAuth } from '@/components/edb/auth/edb-auth'
-import { API_ADMIN_JOBS_URL } from '@/components/edb/edb'
 import { TrashIcon } from '@/components/icons/trash-icon'
 import { VCenterRow } from '@/components/layout/v-center-row'
-import { httpFetch } from '@/lib/http/http-fetch'
-import { bearerHeaders } from '@/lib/http/urls'
 import {
   columnResizingFeature,
   columnSizingFeature,
@@ -12,19 +8,24 @@ import {
 } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { RotateCw } from 'lucide-react'
-import { StatusBadge } from '../../../jobs/dashboard/jobs-dashboard-page'
-import { IJob, useJobs } from '../../../jobs/dashboard/jobs-store'
+
+import { StatusBadge } from '../../../jobs/dashboard/job-cards'
+import { IJob } from '../../../jobs/dashboard/jobs-store'
 import { ResizeTable } from '../../../jobs/dashboard/resize-table'
 
 const features = tableFeatures({ columnResizingFeature, columnSizingFeature })
 
 const columnHelper = createColumnHelper<typeof features, IJob>()
 
-export function JobsTable({ jobs }: { jobs: IJob[] }) {
-  const { fetchAccessToken } = useEdbAuth()
-
-  const { deleteJob, refetchJobs } = useJobs() // Assuming useJobs is a custom hook that provides deleteJob function
-
+export function JobsTable({
+  jobs,
+  deleteJob,
+  retryJob,
+}: {
+  jobs: IJob[]
+  deleteJob: (id: string) => Promise<void>
+  retryJob: (id: string) => Promise<void>
+}) {
   const columns = columnHelper.columns([
     columnHelper.accessor('id', {
       // enableResizing: false, // prevent this column from being resized
@@ -37,7 +38,7 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
       header: 'User ID',
-      cell: (info) => info.getValue()?.id,
+      cell: (info) => info.getValue()?.id ?? 'Anonymous',
     }),
     columnHelper.accessor('user', {
       id: 'user-email',
@@ -46,13 +47,7 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       header: 'User Email',
       cell: (info) => info.getValue()?.email,
     }),
-    columnHelper.accessor('user', {
-      id: 'user-indentity',
-      // enableResizing: false, // prevent this column from being resized
-      // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
-      header: 'Identity',
-      cell: (info) => (info.getValue() ? 'authenticated' : 'anonymous'),
-    }),
+
     columnHelper.accessor('name', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
@@ -77,20 +72,7 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
               <button
                 onClick={async () => {
                   try {
-                    const accessToken = await fetchAccessToken()
-
-                    if (!accessToken) {
-                      return null
-                    }
-
-                    httpFetch.post(
-                      `${API_ADMIN_JOBS_URL}/${row.original.id}/retry`,
-                      {
-                        headers: bearerHeaders(accessToken),
-                      }
-                    )
-
-                    refetchJobs()
+                    retryJob(row.original.id)
                   } catch (e) {
                     console.error('retry job error', e)
                   }

@@ -19,19 +19,11 @@ import { ShortcutLayout } from '@/layouts/shortcut-layout'
 import { RotateCw } from 'lucide-react'
 
 import { ClientLayout } from '@/app/client-layout'
-import { useEdbAuth } from '@/components/edb/auth/edb-auth'
-import { API_ADMIN_JOBS_URL } from '@/components/edb/edb'
-import { httpFetch } from '@/lib/http/http-fetch'
-import { bearerHeaders } from '@/lib/http/urls'
-import { useQuery } from '@tanstack/react-query'
-import {
-  REFRESH_INTERVAL_MS,
-  SummaryCards,
-} from '../../../jobs/dashboard/jobs-dashboard-page'
-import { IJob, IJobSearchResults } from '../../../jobs/dashboard/jobs-store'
+import { REFRESH_INTERVAL_MS } from '../../../jobs/dashboard/jobs-dashboard-page'
+import { IJob, useJobsQuery } from '../../../jobs/dashboard/jobs-store'
 
 import { PaginationComponent } from '@/components/pagination-component'
-import { QueryBuilder } from '@/lib/http/query'
+import { SummaryCards } from '../../../jobs/dashboard/job-cards'
 import { JobsTable } from './jobs-table'
 import APP_INFO from './manifest.json'
 
@@ -44,44 +36,46 @@ export function AdminJobsDashboardPage() {
   const [currentPage, setCurrentPage] = useState<number>(1)
   const [pageSize, setPageSize] = useState<number>(20)
 
-  const { fetchAccessToken } = useEdbAuth()
-
   useEffect(() => {
     setAppInfo(APP_INFO)
   }, [setAppInfo])
 
-  function useJobsQuery() {
-    return useQuery({
-      queryKey: ['admin-jobs', currentPage, pageSize],
-      queryFn: async () => {
-        try {
-          const accessToken = await fetchAccessToken()
+  // function useJobsQuery() {
+  //   return useQuery({
+  //     queryKey: ['admin-jobs', currentPage, pageSize],
+  //     queryFn: async () => {
+  //       try {
+  //         const accessToken = await fetchAccessToken()
 
-          if (!accessToken) {
-            return null
-          }
+  //         if (!accessToken) {
+  //           return null
+  //         }
 
-          const queryParams = new QueryBuilder()
-          queryParams.append('page_size', pageSize)
-          queryParams.append('page', currentPage)
+  //         const queryParams = new QueryBuilder()
+  //         queryParams.append('page_size', pageSize)
+  //         queryParams.append('page', currentPage)
 
-          const res = await httpFetch.getJson<{ data: IJobSearchResults }>(
-            `${API_ADMIN_JOBS_URL}?${queryParams.toString()}`,
-            {
-              headers: bearerHeaders(accessToken),
-            }
-          )
+  //         const res = await httpFetch.getJson<{ data: IJobSearchResults }>(
+  //           `${API_ADMIN_JOBS_URL}?${queryParams.toString()}`,
+  //           {
+  //             headers: bearerHeaders(accessToken),
+  //           }
+  //         )
 
-          return res.data
-        } catch (e) {
-          console.error('gene search error', e)
-          throw e
-        }
-      },
-    })
-  }
+  //         return res.data
+  //       } catch (e) {
+  //         console.error('gene search error', e)
+  //         throw e
+  //       }
+  //     },
+  //   })
+  // }
 
-  const { data: jobSearchResults, refetch: refetchJobs } = useJobsQuery()
+  const { jobSearchResults, refetchJobs, deleteJob, retryJob } = useJobsQuery({
+    page: currentPage,
+    pageSize,
+    adminMode: true,
+  })
 
   // start a timer to periodically refetch job count and jobs
   useEffect(() => {
@@ -196,7 +190,11 @@ export function AdminJobsDashboardPage() {
               ))}
             </ul> */}
 
-            <JobsTable jobs={filteredJobs ?? []} />
+            <JobsTable
+              jobs={filteredJobs ?? []}
+              deleteJob={deleteJob}
+              retryJob={retryJob}
+            />
 
             <HCenterCol className="text-sm">
               {jobSearchResults && (

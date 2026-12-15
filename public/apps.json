@@ -3,11 +3,11 @@
     "name": "Admin Jobs",
     "description": "Admin Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.15.30",
+    "version": "26.12.15.32",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-15T18:52:57.155Z",
-    "hash": "7f54209ea9e6e113f2f859f8067860abefb1bcb825de3c30d43c7b5ac89e0f02",
-    "build": 30
+    "modified": "2026-12-15T21:55:49.281Z",
+    "hash": "2cf25c2e2c7d3a70a4e3aa7e9a437c3b981db1e49ffdc13d3e7e91329ce1308a",
+    "build": 32
   },
   {
     "name": "Annotate",
@@ -46,11 +46,11 @@
       "#000000",
       "#FFFFFF"
     ],
-    "version": "26.12.09.14",
+    "version": "26.12.15.16",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-09T23:48:28.886Z",
-    "hash": "9f7a6be8b49a5fc6313fc27516cb4ec8651c36a439f420892ca7b4a91a616e1f",
-    "build": 14
+    "modified": "2026-12-15T21:55:49.284Z",
+    "hash": "5c0ae10a5ea3fec119ea3dcffb0e3f781e539c4416618b994bd3218203221427",
+    "build": 16
   },
   {
     "name": "DNA",
@@ -159,11 +159,11 @@
     "name": "Jobs",
     "description": "Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.15.40",
+    "version": "26.12.15.42",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-15T18:52:57.158Z",
-    "hash": "50e0804f3af53eac00b7932c3ecb188480d15ff29ac70b4c5ea81c3a1adc9cc6",
-    "build": 40
+    "modified": "2026-12-15T21:55:49.284Z",
+    "hash": "2c464fecdac921f5e251a67cb3985d7931d094cb4ce2c00339f09b216c859e31",
+    "build": 42
   },
   {
     "name": "Lollipop",

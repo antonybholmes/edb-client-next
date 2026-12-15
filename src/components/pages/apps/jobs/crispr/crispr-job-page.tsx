@@ -51,6 +51,7 @@ import { Input } from '@/components/shadcn/ui/themed/baseui/input'
 import { format } from 'date-fns'
 import { OptsSidebarMenu } from '../../matcalc/data/opts-sidebar-menu'
 import { MatcalcDialogsRoot } from '../../matcalc/matcalc-dialogs'
+import { JobsList } from '../dashboard/jobs-list'
 import { HomeToolbar } from './toolbars/home-toolbar'
 import { ViewToolbar } from './toolbars/view-toolbar'
 
@@ -242,7 +243,8 @@ export function CrisprJobPage() {
               <TabbedDataFrames className="relative grow overflow-hidden" />
             </ResizablePanel>
           </ResizablePanelGroup>
-          <BaseCol></BaseCol>
+
+          <JobsList />
         </ResizableSidebar>
 
         <FooterSlotPortal slot="footer-right">

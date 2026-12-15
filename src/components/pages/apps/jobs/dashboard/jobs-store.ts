@@ -1,5 +1,6 @@
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
 import {
+  API_ADMIN_JOBS_URL,
   API_CRISPR_JOBS_URL,
   API_JOBS_URL,
   API_LIST_JOB_FILES_URL,
@@ -7,6 +8,7 @@ import {
 } from '@/components/edb/edb'
 import { IDBEntity, IRecordStats } from '@/interfaces/database'
 import { httpFetch } from '@/lib/http/http-fetch'
+import { QueryBuilder } from '@/lib/http/query'
 import { bearerHeaders } from '@/lib/http/urls'
 import { useQuery } from '@tanstack/react-query'
 
@@ -72,57 +74,63 @@ export interface ISignedUrl {
   text?: string
 }
 
-export function useJobs() {
+export function useJobsQuery(
+  opts: {
+    userIds?: string[]
+    types?: JobType[]
+    page?: number
+    pageSize?: number
+    adminMode?: boolean
+  } = {}
+) {
   const { fetchAccessToken } = useEdbAuth()
 
-  function useJobsQuery() {
-    return useQuery({
-      queryKey: ['jobs'],
-      queryFn: async () => {
-        try {
-          const accessToken = await fetchAccessToken()
+  const {
+    userIds = [],
+    types = [],
+    page = 1,
+    pageSize = 20,
+    adminMode = false,
+  } = opts
 
-          if (!accessToken) {
-            return null
-          }
+  const { data: jobSearchResults, refetch: refetchJobs } = useQuery({
+    queryKey: ['jobs', page, pageSize, types, userIds],
+    queryFn: async () => {
+      try {
+        const accessToken = await fetchAccessToken()
 
-          const res = await httpFetch.getJson<{ data: IJobSearchResults }>(
-            API_JOBS_URL,
-            {
-              headers: bearerHeaders(accessToken),
-            }
-          )
-
-          return res.data
-        } catch (e) {
-          console.error('gene search error', e)
-          throw e
+        if (!accessToken) {
+          return null
         }
-      },
-    })
-  }
 
-  //const { data: jobCount, refetch: refetchJobCount } = useJobCountQuery()
-  const { data: jobSearchResults, refetch: refetchJobs } = useJobsQuery()
+        const params = new QueryBuilder()
 
-  async function getJobFileUrl(
-    file: IJobFile
-  ): Promise<ISignedUrl | undefined> {
-    const accessToken = await fetchAccessToken()
+        if (userIds.length > 0) {
+          params.set('user_ids', userIds.join(','))
+        }
 
-    if (!accessToken) {
-      return
-    }
+        if (types.length > 0) {
+          params.set('types', types.join(','))
+        }
 
-    const res = await httpFetch.getJson<{
-      data: ISignedUrl
-    }>(API_LIST_JOB_FILES_URL + '/' + file.id + '/download', {
-      headers: bearerHeaders(accessToken),
-    })
+        params.set('page', page.toString())
+        params.set('page_size', pageSize.toString())
 
-    const downloadUrl = res.data
-    return downloadUrl
-  }
+        const url = adminMode
+          ? `${API_ADMIN_JOBS_URL}?${params.toString()}`
+          : `${API_JOBS_URL}?${params.toString()}`
+
+        const res = await httpFetch.getJson<{ data: IJobSearchResults }>(url, {
+          headers: bearerHeaders(accessToken),
+        })
+
+        return res.data
+      } catch (e) {
+        console.error('job search error', e)
+        throw e
+      }
+    },
+  })
 
   async function deleteJob(id: string) {
     const accessToken = await fetchAccessToken()
@@ -143,6 +151,44 @@ export function useJobs() {
     })
 
     refetchJobs()
+  }
+
+  async function retryJob(id: string) {
+    const accessToken = await fetchAccessToken()
+
+    if (!accessToken) {
+      return null
+    }
+
+    httpFetch.post(`${API_ADMIN_JOBS_URL}/${id}/retry`, {
+      headers: bearerHeaders(accessToken),
+    })
+    refetchJobs()
+  }
+
+  return { jobSearchResults, refetchJobs, deleteJob, deleteJobs, retryJob }
+}
+
+export function useJobs() {
+  const { fetchAccessToken } = useEdbAuth()
+
+  async function getJobFileUrl(
+    file: IJobFile
+  ): Promise<ISignedUrl | undefined> {
+    const accessToken = await fetchAccessToken()
+
+    if (!accessToken) {
+      return
+    }
+
+    const res = await httpFetch.getJson<{
+      data: ISignedUrl
+    }>(API_LIST_JOB_FILES_URL + '/' + file.id + '/download', {
+      headers: bearerHeaders(accessToken),
+    })
+
+    const downloadUrl = res.data
+    return downloadUrl
   }
 
   async function submitTestJob(name: string, file: File): Promise<IJob> {
@@ -179,10 +225,7 @@ export function useJobs() {
   return {
     //jobCount,
     //refetchJobCount,
-    jobSearchResults,
-    refetchJobs,
-    deleteJob,
-    deleteJobs,
+
     getJobFileUrl,
     submitTestJob,
     submitCrisprJob,

@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Support for jobs list in crispr page.
 - Resizable table ui improved.
 
 
