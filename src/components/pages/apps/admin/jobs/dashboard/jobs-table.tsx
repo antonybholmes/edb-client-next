@@ -11,6 +11,7 @@ import {
   tableFeatures,
 } from '@tanstack/react-table'
 import { format } from 'date-fns'
+import { RotateCw } from 'lucide-react'
 import { StatusBadge } from '../../../jobs/dashboard/jobs-dashboard-page'
 import { IJob, useJobs } from '../../../jobs/dashboard/jobs-store'
 import { ResizeTable } from '../../../jobs/dashboard/resize-table'
@@ -22,7 +23,7 @@ const columnHelper = createColumnHelper<typeof features, IJob>()
 export function JobsTable({ jobs }: { jobs: IJob[] }) {
   const { fetchAccessToken } = useEdbAuth()
 
-  const { deleteJob } = useJobs() // Assuming useJobs is a custom hook that provides deleteJob function
+  const { deleteJob, refetchJobs } = useJobs() // Assuming useJobs is a custom hook that provides deleteJob function
 
   const columns = columnHelper.columns([
     columnHelper.accessor('id', {
@@ -70,29 +71,62 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       cell: ({ row }) => (
         <VCenterRow className="gap-x-2">
           <StatusBadge job={row.original} />
-          {row.original.status === 'error' && row.original.user && (
-            <button
-              onClick={async () => {
-                try {
-                  const accessToken = await fetchAccessToken()
+          {(row.original.status === 'error' ||
+            row.original.status === 'completed') &&
+            row.original.user && (
+              <button
+                onClick={async () => {
+                  try {
+                    const accessToken = await fetchAccessToken()
 
-                  if (!accessToken) {
-                    return null
-                  }
-
-                  httpFetch.post(
-                    `${API_ADMIN_JOBS_URL}/${row.original.id}/retry`,
-                    {
-                      headers: bearerHeaders(accessToken),
+                    if (!accessToken) {
+                      return null
                     }
-                  )
-                } catch (e) {
-                  console.error('retry job error', e)
-                }
-              }}
+
+                    httpFetch.post(
+                      `${API_ADMIN_JOBS_URL}/${row.original.id}/retry`,
+                      {
+                        headers: bearerHeaders(accessToken),
+                      }
+                    )
+
+                    refetchJobs()
+                  } catch (e) {
+                    console.error('retry job error', e)
+                  }
+                }}
+                aria-label="Retry Job"
+                title="Retry Job"
+              >
+                <RotateCw size={16} />
+              </button>
+            )}
+        </VCenterRow>
+      ),
+    }),
+
+    columnHelper.accessor('createdAt', {
+      // enableResizing: false, // prevent this column from being resized
+      // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
+      header: 'Created',
+      cell: (info) => format(new Date(info.getValue()), 'yyyy-MM-dd HH:mm:ss'),
+    }),
+    columnHelper.display({
+      id: 'updatedAt', // Required since there is no accessor key
+      header: 'Updated', // Optional (can also be () => null if you want a blank header)
+
+      cell: ({ row }) => (
+        <VCenterRow className="gap-x-1">
+          <span>
+            {format(new Date(row.original.updatedAt), 'yyyy-MM-dd HH:mm:ss')}
+          </span>
+          {row.original.retryCount && (
+            <span
+              title="Retry Count"
+              className="rounded-full bg-destructive font-semibold text-white aspect-square w-4 h-4 shrink-0 inline-flex items-center justify-center text-xs"
             >
-              Retry
-            </button>
+              {row.original.retryCount}
+            </span>
           )}
         </VCenterRow>
       ),
@@ -115,17 +149,6 @@ export function JobsTable({ jobs }: { jobs: IJob[] }) {
       header: 'Error Message',
       cell: (info) => info.getValue(),
     }),
-    columnHelper.accessor('createdAt', {
-      // enableResizing: false, // prevent this column from being resized
-      // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
-      header: 'Created',
-      cell: (info) => format(new Date(info.getValue()), 'yyyy-MM-dd HH:mm:ss'),
-    }),
-    columnHelper.accessor('updatedAt', {
-      header: 'Updated',
-      cell: (info) => format(new Date(info.getValue()), 'yyyy-MM-dd HH:mm:ss'),
-    }),
-
     columnHelper.display({
       id: 'actions', // Required since there is no accessor key
       header: 'Actions', // Optional (can also be () => null if you want a blank header)

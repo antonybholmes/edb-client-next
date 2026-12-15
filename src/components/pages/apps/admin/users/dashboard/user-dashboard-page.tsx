@@ -465,7 +465,7 @@ export function AdminUserDashboardPage() {
               />
             </BaseCol>
 
-            <HCenterCol>
+            <HCenterCol className="text-xs">
               <PaginationComponent
                 currentPage={page}
                 setCurrentPage={(page) => {

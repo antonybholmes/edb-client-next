@@ -42,7 +42,7 @@ export function AdminJobsDashboardPage() {
   const [search, setSearch] = useState<string>('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [currentPage, setCurrentPage] = useState<number>(1)
-  const [pageSize, setPageSize] = useState<number>(10)
+  const [pageSize, setPageSize] = useState<number>(20)
 
   const { fetchAccessToken } = useEdbAuth()
 
@@ -198,14 +198,14 @@ export function AdminJobsDashboardPage() {
 
             <JobsTable jobs={filteredJobs ?? []} />
 
-            <HCenterCol>
+            <HCenterCol className="text-sm">
               {jobSearchResults && (
                 <PaginationComponent
+                  rounded="full"
                   itemCount={jobSearchResults.stats.count}
                   itemsPerPage={pageSize}
                   currentPage={currentPage}
                   setCurrentPage={(p) => {
-                    console.log(p)
                     setCurrentPage(p)
                   }}
                 />

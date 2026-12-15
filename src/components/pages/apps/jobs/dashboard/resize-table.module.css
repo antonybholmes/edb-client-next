@@ -8,15 +8,23 @@
     border-spacing: 0;
   }
 
-  tr {
-    @apply border-border/70 border-b;
+  thead {
+    th {
+      @apply h-8 text-center font-bold;
+    }
+
+    tr {
+      @apply border-border/70 border-b;
+    }
   }
 
-  th {
-    @apply relative h-8 p-1 text-center font-bold;
-  }
+  tbody {
+    tr {
+      @apply border-border/70 border-b;
+    }
 
-  td {
-    @apply truncate p-1;
+    td {
+      @apply truncate p-1.5;
+    }
   }
 }

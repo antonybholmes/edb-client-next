@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.15 (Dec, 2026)
+
+### Changed
+
+- Resizable table ui improved.
+
+
 ## 26.12.14 (Dec, 2026)
 
 ### Changed

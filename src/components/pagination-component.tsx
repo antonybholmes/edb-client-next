@@ -10,7 +10,11 @@ import {
   PaginationPrevious,
 } from './shadcn/ui/themed/pagination'
 
-interface IPaginationProps extends IDivProps {
+import { VariantProps } from 'class-variance-authority'
+import { buttonVariants } from './shadcn/ui/themed/baseui/button'
+
+interface IPaginationProps
+  extends IDivProps, VariantProps<typeof buttonVariants> {
   itemCount?: number
   itemsPerPage?: number
   currentPage?: number
@@ -32,6 +36,7 @@ export function PaginationComponent({
   setCurrentPage,
   alwaysShown = true,
   className,
+  rounded,
 }: IPaginationProps) {
   const pagesCount = Math.ceil(itemCount / itemsPerPage) //+ 40
   const isPaginationShown = alwaysShown ? true : pagesCount > 1
@@ -102,6 +107,7 @@ export function PaginationComponent({
               key={pageNumber}
               onClick={() => onPageNumberClick(pageNumber)}
               isActive={pageNumber === currentPage}
+              rounded={rounded}
             >
               {pageNumber}
             </PaginationLink>
@@ -125,11 +131,13 @@ export function PaginationComponent({
         <PaginationPrevious
           onClick={onPreviousPageClick}
           disabled={isCurrentPageFirst}
+          rounded={rounded}
         />
         {pageNumberComps}
         <PaginationNext
           onClick={onNextPageClick}
           disabled={isCurrentPageLast}
+          rounded={rounded}
         />
       </PaginationContent>
     </Pagination>

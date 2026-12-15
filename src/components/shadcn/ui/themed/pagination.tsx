@@ -35,13 +35,13 @@ PaginationItem.displayName = 'PaginationItem'
 
 type PaginationLinkProps = {
   isActive?: boolean
-} & IButtonProps &
-  ComponentProps<'button'>
+} & IButtonProps
 
 const PaginationLink = ({
   className,
   isActive,
   size = 'icon',
+  rounded,
   ...props
 }: PaginationLinkProps) => (
   <button
@@ -50,6 +50,7 @@ const PaginationLink = ({
       buttonVariants({
         variant: 'flat',
         justify: 'center',
+        rounded,
         size,
       }),
       className

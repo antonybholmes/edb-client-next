@@ -56,6 +56,7 @@ export interface IJob {
   clientIP?: string
   userAgent?: string
   errorMessage?: string
+  retryCount?: number
   createdAt: string
   updatedAt: string
 }

@@ -1,4 +1,5 @@
 import { ExtScrollCard } from '@/components/ext-scroll-card/ext-scroll-card'
+import { present } from '@/lib/dom-utils'
 import { cn } from '@/lib/shadcn-utils'
 import type {
   ColumnResizeDirection,
@@ -49,7 +50,8 @@ export function ResizeTable<T>({
 
   return (
     <ExtScrollCard className={cn(styles.resizeTable, className)}>
-      <table style={{ width: table.getCenterTotalSize() }}>
+      {/* Add right margin so that right most grab handle is not clipped. */}
+      <table style={{ width: table.getCenterTotalSize() }} className="mr-2">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
@@ -60,18 +62,24 @@ export function ResizeTable<T>({
                   style={{
                     width: header.getSize(),
                   }}
-                  className="relative   z-0"
+                  className="relative z-0"
                 >
                   {header.isPlaceholder ? null : (
                     <table.FlexRender header={header} />
                   )}
+
                   <div
+                    id="drag-handle"
                     onDoubleClick={() => header.column.resetSize()}
                     onMouseDown={header.getResizeHandler()}
                     onTouchStart={header.getResizeHandler()}
-                    className={`absolute z-10 -right-0.5 top-0 h-full cursor-col-resize touch-none select-none w-1 bg-background rounded-full border border-foreground opacity-0 hover:opacity-100 ${
-                      table.options.columnResizeDirection
-                    } ${header.column.getIsResizing() ? 'opacity-100 cursor-col-resize' : ''}`}
+                    data-is-resizing={present(header.column.getIsResizing())}
+                    className={cn(
+                      'absolute group z-10 right-[-5px] w-[9px] top-0.5 bottom-0.5 cursor-col-resize',
+                      'touch-none select-none',
+                      table.options.columnResizeDirection,
+                      header.column.getIsResizing() && 'cursor-col-resize'
+                    )}
                     style={{
                       transform:
                         columnResizeMode === 'onEnd' &&
@@ -84,7 +92,11 @@ export function ResizeTable<T>({
                             }px)`
                           : '',
                     }}
-                  />
+                  >
+                    <span className="absolute z-0 left-1/2 w-px -translate-x-1/2 border-l border-border h-full" />
+                    {/* Show a thicker handle on hover and while resizing. */}
+                    <span className="absolute z-10 left-1/2 w-full -translate-x-1/2 bg-background rounded-full border border-foreground/50 h-full opacity-0 group-hover:opacity-100 group-data-is-resizing:opacity-100" />
+                  </div>
                 </th>
               ))}
             </tr>
