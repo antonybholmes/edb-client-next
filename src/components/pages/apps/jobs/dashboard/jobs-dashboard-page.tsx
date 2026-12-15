@@ -53,7 +53,6 @@ export const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
   started: { bg: 'bg-amber-100', text: 'text-amber-500' },
   completed: { bg: 'bg-emerald-100', text: 'text-emerald-600' },
   error: { bg: 'bg-destructive', text: 'text-white' },
-  failed: { bg: 'bg-destructive', text: 'text-white' },
   canceled: { bg: 'bg-destructive', text: 'text-white' },
 }
 

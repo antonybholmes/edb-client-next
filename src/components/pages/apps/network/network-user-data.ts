@@ -1,5 +1,5 @@
 import { config } from '@/config'
-import { reconcile } from '@/lib/deepmerge'
+import { reconcile } from '@/lib/deep-merge'
 import { useMemo } from 'react'
 
 import { create } from 'zustand'

@@ -11,7 +11,7 @@ import { COLOR_BLACK, COLOR_GRAY } from '@/lib/color/color'
 import { ICmap } from '@/lib/color/colormap'
 import { useCallback } from 'react'
 
-import { reconcile } from '@/lib/deepmerge'
+import { reconcile } from '@/lib/deep-merge'
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { RadiusScaleMode } from '../heatmap/svg/cell-svg'

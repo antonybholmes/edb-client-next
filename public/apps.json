@@ -97,11 +97,11 @@
     "name": "GSEA Plot",
     "description": "Beautiful GSEA plots.",
     "color": "#ffb366",
-    "version": "26.12.14.1110",
+    "version": "26.12.14.1112",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-14T16:01:11.770Z",
-    "hash": "27e3888bf37d05d2fa4b7c4994eb67e4fedbdd61360b9775fb0ed92d772bb438",
-    "build": 1110
+    "modified": "2026-12-15T03:12:10.537Z",
+    "hash": "cb0ad59592a65f0f167372dd2da75fba17142d6c748c00d40ada062362d36090",
+    "build": 1112
   },
   {
     "name": "GSEA Web",
@@ -159,11 +159,11 @@
     "name": "Jobs",
     "description": "Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.14.36",
+    "version": "26.12.14.38",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-14T23:32:47.287Z",
-    "hash": "e658b67d3da836877b2f385171050229d14c9f99e07562a90354b4287fb87cfb",
-    "build": 36
+    "modified": "2026-12-15T03:12:10.544Z",
+    "hash": "c75d34d49ccad7017b6950cbe23497f8832408b8698aac217b4b1ef3e5bbaa69",
+    "build": 38
   },
   {
     "name": "Lollipop",
@@ -202,11 +202,11 @@
     "abbr": "Nw",
     "description": "Beautiful network graphs.",
     "color": "#4169E1",
-    "version": "26.12.14.208",
+    "version": "26.12.14.210",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-14T16:01:11.773Z",
-    "hash": "a7dd4c420f5fb039a516460bb96670c31d91d5533f853ade5ebaa5935ba19c6a",
-    "build": 208
+    "modified": "2026-12-15T03:12:10.549Z",
+    "hash": "eab0e18ba96c128ce53ee97266223a50c9e1e1f8d1bff505abb9ee7086b86a1a",
+    "build": 210
   },
   {
     "name": "Oncoplot",
@@ -353,10 +353,10 @@
       "#FC8961",
       "#FCFDBF"
     ],
-    "version": "26.12.14.64",
+    "version": "26.12.14.66",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-14T16:01:11.776Z",
-    "hash": "734c4f268622dd76df3df1f981572b1ce3109b2dfb425d00716b2341b39c9382",
-    "build": 64
+    "modified": "2026-12-15T03:12:10.558Z",
+    "hash": "5e20b1c26f050b56341e75cfa8ca648c05216978770369adee112e4709012c36",
+    "build": 66
   }
 ]

@@ -10,7 +10,7 @@ import {
 } from '@/components/plot/svg-props'
 import { config } from '@/config'
 import { ColorMap, getColorMap, type ICmap } from '@/lib/color/colormap'
-import { reconcile } from '@/lib/deepmerge'
+import { reconcile } from '@/lib/deep-merge'
 import { useCallback, useMemo } from 'react'
 
 import { create } from 'zustand'

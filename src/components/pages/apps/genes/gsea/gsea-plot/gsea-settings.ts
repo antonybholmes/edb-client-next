@@ -23,7 +23,7 @@ import {
   COLOR_MEDIUM_SEA_GREEN,
   COLOR_RED,
 } from '@/lib/color/color'
-import { reconcile } from '@/lib/deepmerge'
+import { reconcile } from '@/lib/deep-merge'
 
 interface IFilters {
   q: {

@@ -12,7 +12,7 @@ import {
 } from '@/components/plot/svg-props'
 import { config } from '@/config'
 import { ColorMapName } from '@/lib/color/colormap'
-import { reconcile } from '@/lib/deepmerge'
+import { reconcile } from '@/lib/deep-merge'
 import { ILim } from '@/lib/math/math'
 import { useCallback } from 'react'
 
