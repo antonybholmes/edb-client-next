@@ -71,7 +71,7 @@ export function AdminJobsDashboardPage() {
   //   })
   // }
 
-  const { jobSearchResults, refetchJobs, deleteJob, retryJob } = useJobsQuery({
+  const { jobSearchResults, refreshJobs, deleteJob, retryJob } = useJobsQuery({
     page: currentPage,
     pageSize,
     adminMode: true,
@@ -81,11 +81,11 @@ export function AdminJobsDashboardPage() {
   useEffect(() => {
     const interval = setInterval(() => {
       //refetchJobCount()
-      refetchJobs()
+      refreshJobs()
     }, REFRESH_INTERVAL_MS) // every 60 seconds
 
     return () => clearInterval(interval)
-  }, [refetchJobs])
+  }, [refreshJobs])
 
   useEffect(() => {
     if (!jobSearchResults) {
@@ -123,7 +123,7 @@ export function AdminJobsDashboardPage() {
                   aria-label="Refresh"
                   onClick={() => {
                     //refetchJobCount()
-                    refetchJobs()
+                    refreshJobs()
                   }}
                   title="Refresh jobs"
                 >

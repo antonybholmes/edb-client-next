@@ -200,7 +200,7 @@ export function PlotSettingsPanel() {
             }}
             size="toolbar"
             className="gap-x-0.5"
-            variant="outline"
+            //variant="outline"
             aspect="icon"
           >
             <GroupToggle value="heatmap" title="Heatmap">

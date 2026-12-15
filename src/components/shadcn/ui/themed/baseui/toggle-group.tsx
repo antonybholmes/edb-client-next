@@ -33,7 +33,7 @@ export const toggleGroupVariants = cva('flex', {
 export function ToggleGroup({
   ref,
   className,
-  variant,
+  variant = 'app-theme',
   size,
   rounded,
   pad,

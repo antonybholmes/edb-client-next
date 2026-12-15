@@ -3,11 +3,11 @@
     "name": "Admin Jobs",
     "description": "Admin Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.15.32",
+    "version": "26.12.15.34",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-15T21:55:49.281Z",
-    "hash": "2cf25c2e2c7d3a70a4e3aa7e9a437c3b981db1e49ffdc13d3e7e91329ce1308a",
-    "build": 32
+    "modified": "2026-12-15T22:50:23.331Z",
+    "hash": "d466b9f907ea8cabd9434a5d48b83760cd893d3134d7de1268e9dd746adde3d2",
+    "build": 34
   },
   {
     "name": "Annotate",
@@ -46,11 +46,11 @@
       "#000000",
       "#FFFFFF"
     ],
-    "version": "26.12.15.16",
+    "version": "26.12.15.18",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-15T21:55:49.284Z",
-    "hash": "5c0ae10a5ea3fec119ea3dcffb0e3f781e539c4416618b994bd3218203221427",
-    "build": 16
+    "modified": "2026-12-15T22:50:23.334Z",
+    "hash": "534cd9e0d7ae56c27270a0fde45250d41bd0f4b6165577854fa9d2d3e674d110",
+    "build": 18
   },
   {
     "name": "DNA",
@@ -97,11 +97,11 @@
     "name": "GSEA Plot",
     "description": "Beautiful GSEA plots.",
     "color": "#ffb366",
-    "version": "26.12.14.1112",
+    "version": "26.12.15.1114",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-15T03:12:10.537Z",
-    "hash": "cb0ad59592a65f0f167372dd2da75fba17142d6c748c00d40ada062362d36090",
-    "build": 1112
+    "modified": "2026-12-15T22:50:23.333Z",
+    "hash": "30520fbb6e535ba7b3083655a45ea08d2568bece848df723ec05bf7ad849d2c2",
+    "build": 1114
   },
   {
     "name": "GSEA Web",
@@ -121,11 +121,11 @@
       "#0000ff",
       "#ff5050"
     ],
-    "version": "26.12.08.44",
+    "version": "26.12.15.46",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-08T21:56:53.818Z",
-    "hash": "cdec9aa8281e2d61b8cb9868a846387970d6d3205b50d205172c87c36378ad39",
-    "build": 44
+    "modified": "2026-12-15T22:50:23.334Z",
+    "hash": "3a259bdfb7505b5bce7396a407010694b5e94e9f1c7b8d88d6bc554064e5ff57",
+    "build": 46
   },
   {
     "name": "History Viewer",
@@ -159,11 +159,11 @@
     "name": "Jobs",
     "description": "Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.15.42",
+    "version": "26.12.15.44",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-15T21:55:49.284Z",
-    "hash": "2c464fecdac921f5e251a67cb3985d7931d094cb4ce2c00339f09b216c859e31",
-    "build": 42
+    "modified": "2026-12-15T22:50:23.335Z",
+    "hash": "87b0a2f7b06534104a82b58b96c3211475d3426437c204804c21c4389b1d1536",
+    "build": 44
   },
   {
     "name": "Lollipop",

@@ -45,7 +45,10 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 import { FileDropZoneInput } from '@/components/file-dropzone-input'
 import { BaseCol } from '@/components/layout/base-col'
 import { VCenterRow } from '@/components/layout/v-center-row'
-import { useJobs } from '@/components/pages/apps/jobs/dashboard/jobs-store'
+import {
+  useJobs,
+  useJobsQuery,
+} from '@/components/pages/apps/jobs/dashboard/jobs-store'
 import { Button } from '@/components/shadcn/ui/themed/baseui/button'
 import { Input } from '@/components/shadcn/ui/themed/baseui/input'
 import { format } from 'date-fns'
@@ -54,6 +57,8 @@ import { MatcalcDialogsRoot } from '../../matcalc/matcalc-dialogs'
 import { JobsList } from '../dashboard/jobs-list'
 import { HomeToolbar } from './toolbars/home-toolbar'
 import { ViewToolbar } from './toolbars/view-toolbar'
+
+const REFRESH_DELAY_MS = 3000
 
 export function CrisprJobPage() {
   const { setAppInfo } = useAppInfo()
@@ -69,6 +74,10 @@ export function CrisprJobPage() {
   const { autoSave } = useSVG()
 
   const { addDFSize } = useFooter()
+
+  const { jobSearchResults, refreshJobs, deleteJob } = useJobsQuery({
+    types: ['crispr'],
+  })
 
   const { submitCrisprJob } = useJobs()
 
@@ -197,6 +206,10 @@ export function CrisprJobPage() {
                       try {
                         const job = await submitCrisprJob(name, selectedFile)
 
+                        // wait 4 seconds and then run refreshJobs to give
+                        // the job time to appear in the jobs list.
+                        setTimeout(refreshJobs, REFRESH_DELAY_MS)
+
                         openDialog({
                           variant: 'success',
                           payload: {
@@ -244,7 +257,11 @@ export function CrisprJobPage() {
             </ResizablePanel>
           </ResizablePanelGroup>
 
-          <JobsList />
+          <JobsList
+            jobs={jobSearchResults?.jobs ?? []}
+            refreshJobs={refreshJobs}
+            deleteJob={deleteJob}
+          />
         </ResizableSidebar>
 
         <FooterSlotPortal slot="footer-right">

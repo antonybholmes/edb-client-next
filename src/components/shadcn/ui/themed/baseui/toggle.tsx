@@ -24,7 +24,7 @@ export const toggleVariants = cva(TOGGLE_CLS, {
         'border-2 border-transparent text-xs data-pressed:bg-app-theme/5 data-pressed:border-app-theme/50 hover:border-app-theme/25 rounded-theme items-center justify-center flex gap-2',
       gray: 'border border-transparent bg-transparent data-[state=off]:hover:bg-faint text-xs data-pressed:bg-faint data-pressed:border-border',
       'app-theme':
-        'overflow-hidden text-xs aria-[pressed=false]:hover:bg-app-theme/20 data-pressed:bg-app-theme/40',
+        'overflow-hidden text-xs aria-[pressed=false]:hover:bg-app-theme/10 data-pressed:bg-app-theme/30',
       group:
         'hover:bg-muted/50 data-pressed:text-theme focus-visible:z-10 focus:z-10 outline-2 -outline-offset-2 outline-transparent focus-visible:outline-ring border border-border',
       flat: 'data-pressed:font-medium data-pressed:bg-background data-pressed:shadow-sm',
@@ -62,7 +62,7 @@ export const toggleVariants = cva(TOGGLE_CLS, {
     },
   },
   defaultVariants: {
-    variant: 'default',
+    variant: 'app-theme',
     size: 'md',
     rounded: 'theme',
     justify: 'center',

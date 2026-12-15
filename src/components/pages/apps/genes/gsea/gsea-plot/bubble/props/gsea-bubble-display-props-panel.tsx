@@ -218,14 +218,15 @@ export function GseaBubbleDisplayPropsPanel() {
                   )
                 }}
                 className="gap-x-px"
-                variant="outline"
+                //rounded="none"
+                //variant="app-theme"
                 //aspect="icon"
               >
-                <GroupToggle value="p" title="P-value" className="w-12">
+                <GroupToggle value="p" title="P-value" className="w-14">
                   P-value
                 </GroupToggle>
 
-                <GroupToggle value="nes" title="NES" className="w-12">
+                <GroupToggle value="nes" title="NES" className="w-10">
                   NES
                 </GroupToggle>
               </ToggleGroup>

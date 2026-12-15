@@ -41,7 +41,7 @@ export function JobsDashboardPage() {
   const [search, setSearch] = useState<string>('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
 
-  const { jobSearchResults, refetchJobs, deleteJob } = useJobsQuery()
+  const { jobSearchResults, refreshJobs, deleteJob } = useJobsQuery()
 
   useEffect(() => {
     setAppInfo(APP_INFO)
@@ -51,11 +51,11 @@ export function JobsDashboardPage() {
   useEffect(() => {
     const interval = setInterval(() => {
       //refetchJobCount()
-      refetchJobs()
+      refreshJobs()
     }, REFRESH_INTERVAL_MS) // every 60 seconds
 
     return () => clearInterval(interval)
-  }, [refetchJobs])
+  }, [refreshJobs])
 
   useEffect(() => {
     if (!jobSearchResults) {
@@ -118,7 +118,7 @@ export function JobsDashboardPage() {
                   aria-label="Refresh"
                   onClick={() => {
                     //refetchJobCount()
-                    refetchJobs()
+                    refreshJobs()
                   }}
                   title="Refresh jobs"
                 >

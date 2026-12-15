@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 
-import { useAppInfo } from '@/components/edb/edb-settings'
 import { BaseCol } from '@/components/layout/base-col'
 import { VCenterRow } from '@/components/layout/v-center-row'
 import { SearchBox } from '@/components/search-box'
@@ -15,8 +14,7 @@ import { SideBarHeader } from '@/components/sidebar/resizable-sidebar'
 import { VScrollPanel } from '@/components/v-scroll-panel'
 import { RotateCw } from 'lucide-react'
 import { JobDetailsSmallCard } from './job-details-small-card'
-import { IJob, JobStatus, useJobsQuery } from './jobs-store'
-import APP_INFO from './manifest.json'
+import { IJob, JobStatus } from './jobs-store'
 
 export const REFRESH_INTERVAL_MS = 60000 * 2 // 2 minutes
 
@@ -29,36 +27,32 @@ export const STATUS_COLOR: Record<JobStatus, { bg: string; text: string }> = {
   canceled: { bg: 'bg-destructive', text: 'text-white' },
 }
 
-export function JobsList() {
-  const { setAppInfo } = useAppInfo()
-
+export function JobsList({
+  jobs,
+  refreshJobs,
+  deleteJob,
+}: {
+  jobs: IJob[]
+  refreshJobs: () => void
+  deleteJob: (job: string) => void
+}) {
   const [filteredJobs, setFilteredJobs] = useState<IJob[]>([])
   const [search, setSearch] = useState<string>('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
-
-  const { jobSearchResults, refetchJobs, deleteJob } = useJobsQuery()
-
-  useEffect(() => {
-    setAppInfo(APP_INFO)
-  }, [setAppInfo])
 
   // start a timer to periodically refetch job count and jobs
   useEffect(() => {
     const interval = setInterval(() => {
       //refetchJobCount()
-      refetchJobs()
+      refreshJobs()
     }, REFRESH_INTERVAL_MS) // every 60 seconds
 
     return () => clearInterval(interval)
-  }, [refetchJobs])
+  }, [refreshJobs])
 
   useEffect(() => {
-    if (!jobSearchResults) {
-      return
-    }
-
     setFilteredJobs(
-      jobSearchResults.jobs.filter(
+      jobs.filter(
         (job) =>
           (statusFilter === 'all' || job.status === statusFilter) &&
           (search === '' ||
@@ -68,7 +62,7 @@ export function JobsList() {
             job.status.toLowerCase().includes(search.toLowerCase()))
       )
     )
-  }, [jobSearchResults, statusFilter, search])
+  }, [jobs, statusFilter, search])
 
   //logger.debug('form', csrfToken)
 
@@ -110,7 +104,7 @@ export function JobsList() {
             aria-label="Refresh"
             onClick={() => {
               //refetchJobCount()
-              refetchJobs()
+              refreshJobs()
             }}
             title="Refresh jobs"
           >

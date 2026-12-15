@@ -93,7 +93,7 @@ export function useJobsQuery(
     adminMode = false,
   } = opts
 
-  const { data: jobSearchResults, refetch: refetchJobs } = useQuery({
+  const { data: jobSearchResults, refetch: refreshJobs } = useQuery({
     queryKey: ['jobs', page, pageSize, types, userIds],
     queryFn: async () => {
       try {
@@ -139,7 +139,7 @@ export function useJobsQuery(
       headers: bearerHeaders(accessToken),
     })
 
-    refetchJobs()
+    refreshJobs()
   }
 
   async function deleteJobs(ids: string[]) {
@@ -150,7 +150,7 @@ export function useJobsQuery(
       body: JSON.stringify({ ids }),
     })
 
-    refetchJobs()
+    refreshJobs()
   }
 
   async function retryJob(id: string) {
@@ -163,10 +163,10 @@ export function useJobsQuery(
     httpFetch.post(`${API_ADMIN_JOBS_URL}/${id}/retry`, {
       headers: bearerHeaders(accessToken),
     })
-    refetchJobs()
+    refreshJobs()
   }
 
-  return { jobSearchResults, refetchJobs, deleteJob, deleteJobs, retryJob }
+  return { jobSearchResults, refreshJobs, deleteJob, deleteJobs, retryJob }
 }
 
 export function useJobs() {
