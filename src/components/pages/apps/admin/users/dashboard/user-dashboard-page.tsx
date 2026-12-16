@@ -1,7 +1,6 @@
 'use client'
 
 import {
-  API_ADMIN_ADD_USER_URL,
   API_ADMIN_GROUPS_URL,
   API_ADMIN_USER_STATS_URL,
   API_ADMIN_USERS_URL,
@@ -140,10 +139,10 @@ export function AdminUserDashboardPage() {
 
     const csrfToken = await getCSRFToken()
 
-    const res = await httpFetch.postJson<{ data: IEdbUser[] }>(
+    const res = await httpFetch.getJson<{ data: IEdbUser[] }>(
       API_ADMIN_USERS_URL,
       {
-        body: { offset: (page - 1) * itemsPerPage, records: itemsPerPage },
+        //body: { offset: (page - 1) * itemsPerPage, records: itemsPerPage },
         headers: csfrWithTokenHeaders(csrfToken, accessToken),
       }
     )
@@ -353,7 +352,7 @@ export function AdminUserDashboardPage() {
     const csrfToken = await getCSRFToken()
 
     try {
-      await httpFetch.post(API_ADMIN_ADD_USER_URL, {
+      await httpFetch.post(API_ADMIN_USERS_URL, {
         body: { ...user },
         headers: csfrWithTokenHeaders(csrfToken, accessToken),
       })
