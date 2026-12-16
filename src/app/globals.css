@@ -112,9 +112,9 @@
 }
 
 :root {
-  --edb-body: oklch(0.985 0.002 247.839);
+  --edb-body: var(--color-slate-50);
   --edb-background: white;
-  --edb-foreground: oklch(27.8% 0.033 256.848);
+  --edb-foreground: var(--color-slate-800);
   --edb-alt-foreground: oklch(55.1% 0.027 264.364);
   --edb-card: white;
   --edb-card-foreground: rgb(31 41 55);
@@ -125,22 +125,22 @@
   --edb-primary-alt: oklch(0.37 0.03 260);
   --edb-primary-foreground: white;
 
-  --edb-theme: oklch(62.3% 0.214 259.815);
+  --edb-theme: color-mix(in srgb, var(--color-blue-600) 70%, transparent);
   --edb-theme-muted: oklch(74.6% 0.16 232.661);
   --edb-theme-alt: oklch(54.6% 0.245 262.881);
 
   /* The module color allows for accenting apps, it defaults to the theme color */
   --edb-app-theme: var(--edb-theme);
 
-  --edb-shortcuts: rgb(229 231 235);
+  --edb-shortcuts: var(--color-slate-100);
 
-  --edb-faint: oklch(0.967 0.003 264.542);
-  --edb-muted: oklch(87.2% 0.01 258.338 / 0.7);
+  --edb-faint: var(--color-slate-100);
+  --edb-muted: var(--color-slate-200);
 
-  --edb-border: oklch(0.872 0.01 258.338);
-  --edb-border-dark: oklch(0.707 0.022 261.325);
+  --edb-border: var(--color-slate-300);
+  --edb-border-dark: var(--color-slate-400);
 
-  --edb-destructive: oklch(0.704 0.191 22.216);
+  --edb-destructive: var(--color-red-500);
   --edb-warning: oklch(0.879 0.169 91.605);
   --edb-destructive-alt: rgb(220 38 38);
   --edb-destructive-foreground: white;
@@ -149,7 +149,7 @@
   --edb-input: rgb(241 245 249);
   --edb-ring: oklch(0.81 0.1 252);
 
-  --radius-theme: 0.375rem;
+  --radius-theme: var(--radius-xl);
   --radius-menu: 0.375rem;
   --radius-card: 0.75rem;
   --sidebar: hsl(0 0% 98%);
@@ -173,21 +173,17 @@
 }
 
 .dark {
-  --edb-body: oklch(0.27 0 0);
-  --edb-background: oklch(0.37 0 0);
-  --edb-alt-background: oklch(20.5% 0 0);
-  --edb-foreground: white;
+  --edb-body: var(--color-slate-800);
+  --edb-background: var(--color-slate-800);
+  --edb-alt-background: var(--color-slate-700);
+  --edb-foreground: var(--color-slate-100);
   --edb-card: rgb(38 38 38);
   --edb-card-foreground: rgb(248 250 252);
   --edb-popover: rgb(38 38 38);
   --edb-popover-foreground: white;
-  --edb-primary: rgb(37 99 235);
-  --edb-primary-foreground: white;
 
-  --edb-theme: oklch(80.9% 0.105 251.813);
-  --edb-theme-muted: rgb(96 165 250);
-  --edb-faint: oklch(0.44 0 0);
-  --edb-muted: oklch(0.44 0 0);
+  --edb-faint: var(--color-slate-700);
+  --edb-muted: var(--color-slate-600);
 
   --edb-overlay: rgb(2 6 23);
   --edb-border: rgb(115 115 115);

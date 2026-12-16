@@ -1,27 +1,25 @@
 import { cn } from '@/lib/shadcn-utils'
-import {
-  CENTERED_ROW_CLS,
-  FOCUS_INSET_RING_CLS,
-  ICON_BUTTON_CLS,
-} from '@/theme'
+import { FOCUS_INSET_RING_CLS, ICON_BUTTON_CLS } from '@/theme'
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { type ComponentProps } from 'react'
 
 const TOGGLE_CLS = cn(
   FOCUS_INSET_RING_CLS,
-  'disabled:pointer-events-none disabled:opacity-50 trans-color overflow-hidden truncate'
+  'flex disabled:pointer-events-none disabled:opacity-50 trans-color overflow-hidden truncate'
 )
 
-export const toggleVariants = cva(cn(TOGGLE_CLS, CENTERED_ROW_CLS), {
+export const toggleVariants = cva(TOGGLE_CLS, {
   variants: {
     variant: {
       default: cn('hover:bg-muted/50 data-pressed:bg-muted/70'),
       outline:
         'border-2 border-transparent text-xs data-pressed:bg-app-theme/5 data-pressed:border-app-theme/50 hover:border-app-theme/25 rounded-theme items-center justify-center flex gap-2',
       gray: 'border border-transparent bg-transparent data-[state=off]:hover:bg-faint text-xs data-pressed:bg-faint data-pressed:border-border',
-      'app-theme':
-        'overflow-hidden text-xs aria-[pressed=false]:hover:bg-app-theme/10 data-pressed:bg-app-theme/50 data-pressed:font-semibold data-pressed:text-white/90',
+      'app-theme': cn(
+        'flex items-center justify-center gap-1',
+        'overflow-hidden text-xs aria-[pressed=false]:hover:bg-app-theme/10 data-pressed:bg-app-theme/50 data-pressed:font-semibold data-pressed:text-white/90'
+      ),
       group:
         'hover:bg-muted/50 data-pressed:text-theme focus-visible:z-10 focus:z-10 outline-2 -outline-offset-2 outline-transparent focus-visible:outline-ring border border-border',
       flat: 'data-pressed:font-medium data-pressed:bg-background data-pressed:shadow-sm',

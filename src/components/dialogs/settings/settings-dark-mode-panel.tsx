@@ -15,8 +15,8 @@ export function SettingsDarkModePanel() {
       onValueChange={(value) =>
         setTheme(value[0] as 'dark' | 'light' | 'automatic')
       }
-      variant="outline"
-      rounded="lg"
+      //variant="outline"
+      //rounded="lg"
     >
       <GroupToggle
         value="dark"

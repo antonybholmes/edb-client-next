@@ -4161,5 +4161,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-12-15T18:52:58.181Z"
+  },
+  {
+    "version": "26.12.16",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "Admin user urls refined",
+          "date": "2026-12-16T18:46:53.895Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-16T18:46:53.895Z"
   }
 ]

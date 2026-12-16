@@ -5,6 +5,7 @@ import {
   NAME_PATTERN,
   TEXT_EMAIL_ERROR,
   TEXT_USERNAME_REQUIRED,
+  USERNAME_PATTERN,
 } from '@/layouts/signin-layout'
 
 import {
@@ -15,7 +16,13 @@ import {
   type IEdbUser,
 } from '@/components/edb/edb'
 
-import { useEffect, useRef, useState, type BaseSyntheticEvent } from 'react'
+import {
+  ReactNode,
+  useEffect,
+  useRef,
+  useState,
+  type BaseSyntheticEvent,
+} from 'react'
 
 import { FormInputError } from '@/components/input-error'
 import {
@@ -33,7 +40,7 @@ import { SIGNIN_METHOD_MAP, useEdbAuth } from '@/components/edb/auth/edb-auth'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { csfrHeaders } from '@/lib/http/urls'
 
-import { useForm } from 'react-hook-form'
+import { useForm, UseFormReturn } from 'react-hook-form'
 
 import { IS_DEV_MODE, TEXT_SAVE, TEXT_SIGNED_IN } from '@/consts'
 import { ReloadIcon } from '@/icons/reload-icon'
@@ -52,10 +59,13 @@ import {
   getCSRFToken,
 } from '@/components/edb/auth/csrf'
 import { flattenRoles } from '@/components/edb/rbac'
+import { BaseCol } from '@/components/layout/base-col'
+import { Card } from '@/components/shadcn/ui/themed/card'
 import { IconButton } from '@/themed/icon-button'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format } from 'date-fns'
 import { formatInTimeZone } from 'date-fns-tz'
+import { Camera, Check, Copy, Edit3, User } from 'lucide-react'
 import z from 'zod'
 import { PasswordCard } from './password-card'
 
@@ -110,16 +120,18 @@ export const UserFormSchema = z.object({
   apiKeys: z.array(z.string()),
 })
 
+type UserFormValues = z.infer<typeof UserFormSchema>
+
 export function MyAccountPage() {
   const btnRef = useRef<HTMLButtonElement>(null)
 
   const { open: openDialog } = useDialogs()
 
-  //const [account, setAccount] = useState<IAccount>({...DEFAULT_ACCOUNT})
-  //const { token: csrf, fetchToken } = useCSRF()
-  //const { signinMethod } = useEdbSignIn()
-  const { session, refreshSession, fetchUpdateToken, fetchAccessToken } =
-    useEdbAuth()
+  const [isEditing, setIsEditing] = useState(false)
+
+  const [copiedId, setCopiedId] = useState(false)
+
+  const { session, refreshSession, fetchAccessToken } = useEdbAuth()
 
   //const [roles, setRoles] = useState<string[]>([])
   //const roles = useMemo(() => rolesFromAccessToken(accessToken), [accessToken])
@@ -140,7 +152,7 @@ export function MyAccountPage() {
 
   const [accessToken, setAccessToken] = useState('')
 
-  const form = useForm({
+  const form = useForm<UserFormValues>({
     resolver: zodResolver(UserFormSchema),
     defaultValues: {
       ...DEFAULT_EDB_USER,
@@ -190,6 +202,17 @@ export function MyAccountPage() {
       })
     }
   }, [session])
+
+  function handleCancel() {
+    //setFormData(profile)
+    setIsEditing(false)
+  }
+
+  function handleCopyId() {
+    navigator.clipboard.writeText(form.getValues('id'))
+    setCopiedId(true)
+    setTimeout(() => setCopiedId(false), 2000)
+  }
 
   async function updateRemoteUser(username: string, name: string) {
     // force load of token in case it expired and needs
@@ -273,268 +296,437 @@ export function MyAccountPage() {
 
   return (
     <CenterLayout title={TEXT_MY_ACCOUNT}>
-      <ScrollAccordion
-        value={tabs}
-        //variant={variant}
-        // if user species onChange, let them handle which
-        // accordions are open, otherwise we'll do it internally
-        onValueChange={(v) => setTabs(v as string[])}
-        className="w-9/10 xl:w-2/3"
-        variant="settings"
-      >
-        <SettingsAccordionItem title={TEXT_MY_ACCOUNT} showBorder={false}>
-          <Form {...form}>
-            <form
-              className="flex flex-col gap-y-4 text-xs"
-              //onSubmit={form.handleSubmit(onSubmit)}
-            >
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center">
-                <Label className="font-medium" htmlFor="name">
-                  Name
-                </Label>
-                <div className="col-span-1 md:col-span-3">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    rules={{
-                      // required: {
-                      //   value: true,
-                      //   message: TEXT_NAME_REQUIRED,
-                      // },
-                      // minLength: {
-                      //   value: 1,
-                      //   message: TEXT_NAME_REQUIRED,
-                      // },
-                      pattern: {
-                        value: NAME_PATTERN,
-                        message: 'This does not seem like a valid name',
-                      },
-                    }}
-                    render={({ field }) => (
-                      <FormItem>
-                        <Input
-                          id="name"
-                          placeholder="Name..."
-                          readOnly={session?.user.isLocked}
-                          //variant="underline"
-                          {...field}
-                        />
+      <BaseCol className="grow w-7/10 gap-6">
+        <Card className="w-full p-6">
+          <VCenterRow className="gap-4 justify-between">
+            <VCenterRow className="gap-4">
+              <BaseCol className="relative group shrink-0">
+                <img
+                  src={form.getValues('pictureUrl')}
+                  //alt={session.user.name}
+                  className="w-20 h-20 rounded-full object-cover ring-4 ring-slate-50"
+                />
+                <button
+                  type="button"
+                  aria-label="Change avatar"
+                  className="absolute inset-0 flex items-center justify-center rounded-full bg-slate-900/50 text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                >
+                  <Camera className="w-5 h-5" />
+                </button>
+              </BaseCol>
+              <BaseCol>
+                <h2 className="text-xl font-semibold">
+                  {form.getValues('name')}
+                </h2>
 
-                        <FormInputError error={form.formState.errors.name} />
-                      </FormItem>
-                    )}
-                  />
+                <p className="text-sm text-foreground/70 font-medium">
+                  @{form.getValues('username')}
+                </p>
+
+                <div className="flex items-center gap-2 pt-0.5 text-xs text-foreground/70">
+                  <span>{form.getValues('email')}</span>
                 </div>
+              </BaseCol>
+            </VCenterRow>
 
-                <Label className="font-medium" htmlFor="email">
-                  Email
-                </Label>
-                <div className="col-span-1 md:col-span-3">
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    rules={{
-                      required: {
-                        value: true,
-                        message: 'An email address is required',
-                      },
-                      pattern: {
-                        value: EMAIL_PATTERN,
-                        message: TEXT_EMAIL_ERROR,
-                      },
-                    }}
-                    render={({ field }) => (
-                      <FormItem className="grow">
-                        <Input
-                          id="email"
-                          placeholder="Email..."
-                          autoComplete="email"
-                          readOnly
-                          //variant="underline"
-                          {...field}
-                        />
-                        <FormInputError error={form.formState.errors.email} />
-                      </FormItem>
-                    )}
-                  />
+            <VCenterRow className="gap-2 justify-end">
+              {!isEditing ? (
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  //type="button"
+                  onClick={() => setIsEditing(true)}
+                  className="text-sm font-medium"
+                >
+                  <Edit3 className="w-4 h-4 text-slate-500" />
+                  Edit Profile
+                </Button>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Button
+                    size="lg"
+                    variant="secondary"
+                    onClick={handleCancel}
+                    className="text-sm font-medium"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="primary"
+                    form="profile-form"
+                    className="text-sm font-medium"
+                  >
+                    Save Changes
+                  </Button>
                 </div>
-
-                <Label className="font-medium" htmlFor="pictureUrl">
-                  Picture
-                </Label>
-
-                <div className="col-span-1 md:col-span-3">
-                  <FormField
-                    control={form.control}
-                    name="pictureUrl"
-                    render={({ field }) => (
-                      <FormItem className="grow">
-                        <Input
-                          id="pictureUrl"
-                          placeholder="Picture URL..."
-                          readOnly
-                          //variant="underline"
-                          {...field}
-                        />
-                        <FormInputError error={form.formState.errors.email} />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                <Label className="font-medium" htmlFor="groups">
-                  Groups
-                </Label>
-                <FormField
-                  control={form.control}
-                  name="groups"
-                  render={({ field }) => (
-                    <FormItem className="col-span-1 md:col-span-3">
-                      <Textarea
-                        id="groups"
-                        value={textJoin(
-                          field.value.map((group) => group.name).sort()
-                        )}
-                        placeholder="Groups..."
-                        readOnly
-                        //variant="underline"
-                        className="h-16"
-                        //{...field}
-                      />
-                    </FormItem>
-                  )}
-                />
-
-                <Label className="font-medium" htmlFor="roles">
-                  Roles
-                </Label>
-                <FormField
-                  control={form.control}
-                  name="groups"
-                  render={({ field }) => (
-                    <FormItem className="col-span-1 md:col-span-3">
-                      <Textarea
-                        id="roles"
-                        value={textJoin(flattenRoles(field.value))}
-                        placeholder="Roles..."
-                        readOnly
-                        //variant="underline"
-                        className="h-16"
-                        //{...field}
-                      />
-                    </FormItem>
-                  )}
-                />
-
-                {IS_DEV_MODE && (
-                  <>
-                    <Label className="font-medium" htmlFor="apiKeys">
-                      Access Token
-                    </Label>
-
-                    <FormItem className="col-span-1 md:col-span-3">
-                      <Textarea
-                        id="accessToken"
-                        value={accessToken}
-                        readOnly
-                        //variant="underline"
-                        className="h-16"
-                        //{...field}
-                      />
-                    </FormItem>
-                  </>
-                )}
-
-                <Label className="font-medium" htmlFor="apiKeys">
-                  API Keys
-                </Label>
-                <FormField
-                  control={form.control}
-                  name="apiKeys"
-                  render={({ field }) => (
-                    <FormItem className="col-span-1 md:col-span-3">
-                      <Textarea
-                        id="apiKeys"
-                        value={field.value.join(', ')}
-                        readOnly
-                        //variant="underline"
-                        className="h-16"
-                        //{...field}
-                      />
-                    </FormItem>
-                  )}
-                />
-
-                <Label className="font-medium" htmlFor="accountStatus">
-                  Account Status
-                </Label>
-
-                <FormField
-                  control={form.control}
-                  name="isLocked"
-                  render={({ field }) => (
-                    <FormItem className="col-span-1 md:col-span-3">
-                      <Input
-                        id="accountStatus"
-                        //variant="underline"
-                        value={field.value ? 'Locked' : 'Unlocked'}
-                        placeholder="Account Status"
-                        readOnly
-                      />
-                    </FormItem>
-                  )}
-                />
-
-                <Label className="font-medium" htmlFor="id">
-                  Account ID
-                </Label>
-
-                <FormField
-                  control={form.control}
-                  name="id"
-                  render={({ field }) => (
-                    <FormItem className="col-span-1 md:col-span-3">
-                      <Input
-                        id="id"
-                        //variant="underline"
-                        value={field.value}
-                        placeholder="Account ID"
-                        readOnly
-                      />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              <button ref={btnRef} type="submit" className="hidden" />
-            </form>
-          </Form>
-
-          <VCenterRow className="gap-x-2 justify-between">
-            <IconButton
-              size="md"
-              rounded="full"
-              onClick={() => {
-                refreshSession()
-              }}
-              title="Reload account information"
-            >
-              <ReloadIcon />
-            </IconButton>
-            <Button
-              variant="theme"
-              size="md"
-              //rounded="full"
-              className="w-18 text-sm"
-              ripple={true}
-              //className="w-full"
-              onClick={() => btnRef.current?.click()}
-            >
-              {TEXT_SAVE}
-            </Button>
+              )}
+            </VCenterRow>
           </VCenterRow>
+        </Card>
 
-          {/* <CardFooter>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
+          <Card className="p-6 col-span-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <DetailField
+                form={form}
+                isEditing={isEditing}
+                icon={<User className="w-4 h-4 text-slate-400" />}
+                label={'Name'}
+                value={form.getValues('name')}
+                inputValue={form.getValues('name')}
+                onChange={function (value: string): void {
+                  throw new Error('Function not implemented.')
+                }}
+                name={'name'}
+              />
+
+              <DetailField
+                form={form}
+                isEditing={isEditing}
+                icon={
+                  <span className="text-foreground/50 text-sm font-medium">
+                    @
+                  </span>
+                }
+                label={'Username'}
+                value={form.getValues('username')}
+                inputValue={form.getValues('username')}
+                onChange={function (value: string): void {
+                  throw new Error('Function not implemented.')
+                }}
+                name={'username'}
+              />
+            </div>
+          </Card>
+
+          <Card className="p-6">
+            <h3 className="text-base font-semibold text-slate-900">
+              Account Metadata
+            </h3>
+
+            <div>
+              <span className="block text-xs font-medium uppercase tracking-wider text-foreground/50 mb-1.5">
+                User ID
+              </span>
+              <div className="flex items-center justify-between bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">
+                <code className="text-xs font-mono">
+                  {form.getValues('id')}
+                </code>
+                <button
+                  type="button"
+                  onClick={handleCopyId}
+                  className="text-foreground/50 hover:text-foreground  trans-color cursor-pointer"
+                  title="Copy User ID"
+                >
+                  {copiedId ? (
+                    <Check className="w-4 h-4 text-emerald-600" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        <ScrollAccordion
+          value={tabs}
+          //variant={variant}
+          // if user species onChange, let them handle which
+          // accordions are open, otherwise we'll do it internally
+          onValueChange={(v) => setTabs(v as string[])}
+          className="w-9/10 xl:w-2/3"
+          variant="settings"
+        >
+          <SettingsAccordionItem title={TEXT_MY_ACCOUNT} showBorder={false}>
+            <Form {...form}>
+              <form
+                className="flex flex-col gap-y-4 text-xs"
+                //onSubmit={form.handleSubmit(onSubmit)}
+              >
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center">
+                  <Label className="font-medium" htmlFor="name">
+                    Name
+                  </Label>
+                  <div className="col-span-1 md:col-span-3">
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      rules={{
+                        // required: {
+                        //   value: true,
+                        //   message: TEXT_NAME_REQUIRED,
+                        // },
+                        // minLength: {
+                        //   value: 1,
+                        //   message: TEXT_NAME_REQUIRED,
+                        // },
+                        pattern: {
+                          value: NAME_PATTERN,
+                          message: 'This does not seem like a valid name',
+                        },
+                      }}
+                      render={({ field }) => (
+                        <FormItem>
+                          <Input
+                            id="name"
+                            placeholder="Name..."
+                            readOnly={session?.user.isLocked}
+                            //variant="underline"
+                            {...field}
+                          />
+
+                          <FormInputError error={form.formState.errors.name} />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <Label className="font-medium" htmlFor="username">
+                    Username
+                  </Label>
+                  <div className="col-span-1 md:col-span-3">
+                    <FormField
+                      control={form.control}
+                      name="username"
+                      rules={{
+                        required: {
+                          value: true,
+                          message: 'A username is required',
+                        },
+                        pattern: {
+                          value: USERNAME_PATTERN,
+                          message: 'This does not seem like a valid username',
+                        },
+                      }}
+                      render={({ field }) => (
+                        <FormItem className="grow">
+                          <Input
+                            id="username"
+                            placeholder="Username..."
+                            autoComplete="username"
+                            readOnly
+                            //variant="underline"
+                            {...field}
+                          />
+                          <FormInputError
+                            error={form.formState.errors.username}
+                          />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <Label className="font-medium" htmlFor="email">
+                    Email
+                  </Label>
+                  <div className="col-span-1 md:col-span-3">
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      rules={{
+                        required: {
+                          value: true,
+                          message: 'An email address is required',
+                        },
+                        pattern: {
+                          value: EMAIL_PATTERN,
+                          message: TEXT_EMAIL_ERROR,
+                        },
+                      }}
+                      render={({ field }) => (
+                        <FormItem className="grow">
+                          <Input
+                            id="email"
+                            placeholder="Email..."
+                            autoComplete="email"
+                            readOnly
+                            //variant="underline"
+                            {...field}
+                          />
+                          <FormInputError error={form.formState.errors.email} />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <Label className="font-medium" htmlFor="pictureUrl">
+                    Picture
+                  </Label>
+
+                  <div className="col-span-1 md:col-span-3">
+                    <FormField
+                      control={form.control}
+                      name="pictureUrl"
+                      render={({ field }) => (
+                        <FormItem className="grow">
+                          <Input
+                            id="pictureUrl"
+                            placeholder="Picture URL..."
+                            readOnly
+                            //variant="underline"
+                            {...field}
+                          />
+                          <FormInputError error={form.formState.errors.email} />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <Label className="font-medium" htmlFor="groups">
+                    Groups
+                  </Label>
+                  <FormField
+                    control={form.control}
+                    name="groups"
+                    render={({ field }) => (
+                      <FormItem className="col-span-1 md:col-span-3">
+                        <Textarea
+                          id="groups"
+                          value={textJoin(
+                            field.value.map((group) => group.name).sort()
+                          )}
+                          placeholder="Groups..."
+                          readOnly
+                          //variant="underline"
+                          className="h-16"
+                          //{...field}
+                        />
+                      </FormItem>
+                    )}
+                  />
+
+                  <Label className="font-medium" htmlFor="roles">
+                    Roles
+                  </Label>
+                  <FormField
+                    control={form.control}
+                    name="groups"
+                    render={({ field }) => (
+                      <FormItem className="col-span-1 md:col-span-3">
+                        <Textarea
+                          id="roles"
+                          value={textJoin(flattenRoles(field.value))}
+                          placeholder="Roles..."
+                          readOnly
+                          //variant="underline"
+                          className="h-16"
+                          //{...field}
+                        />
+                      </FormItem>
+                    )}
+                  />
+
+                  {IS_DEV_MODE && (
+                    <>
+                      <Label className="font-medium" htmlFor="apiKeys">
+                        Access Token
+                      </Label>
+
+                      <FormItem className="col-span-1 md:col-span-3">
+                        <Textarea
+                          id="accessToken"
+                          value={accessToken}
+                          readOnly
+                          //variant="underline"
+                          className="h-16"
+                          //{...field}
+                        />
+                      </FormItem>
+                    </>
+                  )}
+
+                  <Label className="font-medium" htmlFor="apiKeys">
+                    API Keys
+                  </Label>
+                  <FormField
+                    control={form.control}
+                    name="apiKeys"
+                    render={({ field }) => (
+                      <FormItem className="col-span-1 md:col-span-3">
+                        <Textarea
+                          id="apiKeys"
+                          value={field.value.join(', ')}
+                          readOnly
+                          //variant="underline"
+                          className="h-16"
+                          //{...field}
+                        />
+                      </FormItem>
+                    )}
+                  />
+
+                  <Label className="font-medium" htmlFor="accountStatus">
+                    Account Status
+                  </Label>
+
+                  <FormField
+                    control={form.control}
+                    name="isLocked"
+                    render={({ field }) => (
+                      <FormItem className="col-span-1 md:col-span-3">
+                        <Input
+                          id="accountStatus"
+                          //variant="underline"
+                          value={field.value ? 'Locked' : 'Unlocked'}
+                          placeholder="Account Status"
+                          readOnly
+                        />
+                      </FormItem>
+                    )}
+                  />
+
+                  <Label className="font-medium" htmlFor="id">
+                    Account ID
+                  </Label>
+
+                  <FormField
+                    control={form.control}
+                    name="id"
+                    render={({ field }) => (
+                      <FormItem className="col-span-1 md:col-span-3">
+                        <Input
+                          id="id"
+                          //variant="underline"
+                          value={field.value}
+                          placeholder="Account ID"
+                          readOnly
+                        />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <button ref={btnRef} type="submit" className="hidden" />
+              </form>
+            </Form>
+
+            <VCenterRow className="gap-x-2 justify-between">
+              <IconButton
+                size="md"
+                rounded="full"
+                onClick={() => {
+                  refreshSession()
+                }}
+                title="Reload account information"
+              >
+                <ReloadIcon />
+              </IconButton>
+              <Button
+                variant="theme"
+                size="md"
+                //rounded="full"
+                className="w-18 text-sm"
+                ripple={true}
+                //className="w-full"
+                onClick={() => btnRef.current?.click()}
+              >
+                {TEXT_SAVE}
+              </Button>
+            </VCenterRow>
+
+            {/* <CardFooter>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-center w-full">
                 <div></div>
                 <div className="col-span-1">
@@ -549,66 +741,137 @@ export function MyAccountPage() {
                 </div>
               </div>
             </CardFooter> */}
-        </SettingsAccordionItem>
+          </SettingsAccordionItem>
 
-        <SettingsAccordionItem title="Password">
-          <PasswordCard />
-        </SettingsAccordionItem>
+          <SettingsAccordionItem title="Password">
+            <PasswordCard />
+          </SettingsAccordionItem>
 
-        <SettingsAccordionItem title="Session">
-          {authProviders.length > 0 && (
-            <>
-              <p className="text-sm">
-                {TEXT_SIGNED_IN} using{' '}
-                <strong>
-                  {SIGNIN_METHOD_MAP[
-                    authProviders[0]!.name as keyof typeof SIGNIN_METHOD_MAP
-                  ] ?? 'Default'}
-                </strong>{' '}
-                at{' '}
-                <strong>
-                  {format(
-                    new Date(authProviders[0]!.updatedAt) ?? now,
-                    'MMM, dd yyyy HH:mm:ss'
-                  )}
-                </strong>
-              </p>
-              <p className="text-sm">
-                Session expires{' '}
-                <strong>
-                  {format(session?.expiresAt ?? now, 'MMM, dd yyyy')}{' '}
-                  {format(session?.expiresAt ?? now, 'HH:mm:ss')} (
-                  {formatInTimeZone(
-                    session?.expiresAt ?? now,
-                    'UTC',
-                    'HH:mm:ss'
-                  )}{' '}
-                  UTC)
-                </strong>
-              </p>
-            </>
-          )}
+          <SettingsAccordionItem title="Session">
+            {authProviders.length > 0 && (
+              <>
+                <p className="text-sm">
+                  {TEXT_SIGNED_IN} using{' '}
+                  <strong>
+                    {SIGNIN_METHOD_MAP[
+                      authProviders[0]!.name as keyof typeof SIGNIN_METHOD_MAP
+                    ] ?? 'Default'}
+                  </strong>{' '}
+                  at{' '}
+                  <strong>
+                    {format(
+                      new Date(authProviders[0]!.updatedAt) ?? now,
+                      'MMM, dd yyyy HH:mm:ss'
+                    )}
+                  </strong>
+                </p>
+                <p className="text-sm">
+                  Session expires{' '}
+                  <strong>
+                    {format(session?.expiresAt ?? now, 'MMM, dd yyyy')}{' '}
+                    {format(session?.expiresAt ?? now, 'HH:mm:ss')} (
+                    {formatInTimeZone(
+                      session?.expiresAt ?? now,
+                      'UTC',
+                      'HH:mm:ss'
+                    )}{' '}
+                    UTC)
+                  </strong>
+                </p>
+              </>
+            )}
 
-          {IS_DEV_MODE && (
-            <VCenterRow className="gap-x-2 justify-between text-sm">
-              <span>
-                CSRF Token: <strong>{csrf}</strong>
-              </span>
+            {IS_DEV_MODE && (
+              <VCenterRow className="gap-x-2 justify-between text-sm">
+                <span>
+                  CSRF Token: <strong>{csrf}</strong>
+                </span>
 
-              <IconButton
-                rounded="full"
-                onClick={async () => {
-                  setCsrf(await fetchCSRFTokenFromServer())
-                }}
-                title="Generate a new CSRF token"
-              >
-                <ReloadIcon />
-              </IconButton>
-            </VCenterRow>
-          )}
-        </SettingsAccordionItem>
-      </ScrollAccordion>
+                <IconButton
+                  rounded="full"
+                  onClick={async () => {
+                    setCsrf(await fetchCSRFTokenFromServer())
+                  }}
+                  title="Generate a new CSRF token"
+                >
+                  <ReloadIcon />
+                </IconButton>
+              </VCenterRow>
+            )}
+          </SettingsAccordionItem>
+        </ScrollAccordion>
+      </BaseCol>
     </CenterLayout>
+  )
+}
+
+function DetailField({
+  icon,
+  label,
+  value,
+  isEditing,
+  form,
+  inputValue,
+  onChange,
+  type = 'text',
+  name,
+}: {
+  icon: ReactNode
+  label: string
+  value: string
+  isEditing: boolean
+  form: UseFormReturn<UserFormValues>
+  inputValue: string
+  onChange: (value: string) => void
+  type?: string
+  name: keyof UserFormValues
+}) {
+  return (
+    <BaseCol className="gap-y-1">
+      <Label
+        className="flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-foreground/50"
+        htmlFor={name}
+      >
+        {icon}
+        {label}
+      </Label>
+      <FormField
+        control={form.control}
+        name={name}
+        render={({ field }) => (
+          <FormItem>
+            {isEditing ? (
+              <Input
+                id={name}
+                //variant="underline"
+                value={field.value.toString()}
+                placeholder="Account ID"
+                readOnly
+              />
+            ) : (
+              <p className="text-sm font-medium text-slate-900">{value}</p>
+            )}
+          </FormItem>
+        )}
+      />
+    </BaseCol>
+
+    // <div>
+    //   <label className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-slate-400 mb-1.5">
+    //     {icon}
+    //     {label}
+    //   </label>
+    //   {isEditing ? (
+    //     <input
+    //       type={type}
+    //       value={inputValue}
+    //       onChange={(e) => onChange(e.target.value)}
+    //       className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none transition-colors"
+    //     />
+    //   ) : (
+    //     <p className="text-sm font-medium text-slate-900">{value}</p>
+    //   )}
+    // </div>
   )
 }
 

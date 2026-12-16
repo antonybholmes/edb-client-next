@@ -181,11 +181,11 @@
     "abbr": "Mc",
     "description": "Scientific graphing and statistics.",
     "color": "#40bf80",
-    "version": "26.12.11.2248",
+    "version": "26.12.16.2250",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-12-11T21:24:28.450Z",
-    "hash": "60cd13cf1cb620013a1f6d4688d9edb7cf3de4c422852e8861220f42a18592ec",
-    "build": 2248
+    "modified": "2026-12-16T23:59:23.947Z",
+    "hash": "b789ed2789f24a65b013314eead97c9883b2ba71b2791e014d83d3682ca1670a",
+    "build": 2250
   },
   {
     "name": "Motifs",
@@ -316,12 +316,12 @@
   {
     "name": "Users",
     "description": "User dashboard for admins.",
-    "version": "26.12.16.40",
+    "version": "26.12.16.42",
     "color": "#000000",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-16T18:46:52.986Z",
-    "hash": "2c442dfe93ed17e24361256c586e0d31fd1d7d28e2fbcd92fd0df0041b0765fd",
-    "build": 40
+    "modified": "2026-12-16T23:59:23.943Z",
+    "hash": "f8524cdbeadadae2d437448a6c3c9a390c19f03c596904d9a46c74e5826b5251",
+    "build": 42
   },
   {
     "name": "Variants",

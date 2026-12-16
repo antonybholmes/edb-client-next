@@ -218,16 +218,6 @@ export function AppIcon({
         onHover(false)
       }}
     >
-      {/* <span
-        ref={bgRef}
-        className={cn(APP_BG_CLS, 'z-0 opacity-10')}
-        style={{
-          width: `${size}rem`,
-          height: `${size}rem`,
-          backgroundColor: bgColor,
-        }}
-      /> */}
-
       <span
         ref={ref}
         className={cn(APP_BG_CLS, 'z-10')}
@@ -236,7 +226,6 @@ export function AppIcon({
           {
             width: `${innerSize}rem`,
             height: `${innerSize}rem`,
-            //'--base-color': appInfo.color ?? 'lightslategray',
             borderRadius: `${innerSize}rem`,
             cornerShape: 'superellipse(1.3)',
             backgroundImage: bgImage,
@@ -257,10 +246,7 @@ export function AppIcon({
         }
       />
 
-      <CenterRow
-        className="relative z-30"
-        //style={{ fontSize: `${Math.max(0.8, size * 0.3)}rem` }}
-      >
+      <CenterRow className="relative z-30">
         <span className="font-bold text-white/90">
           {abbr[0]!.toUpperCase()}
         </span>

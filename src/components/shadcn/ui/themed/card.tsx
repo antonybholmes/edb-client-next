@@ -30,11 +30,11 @@ export const CenteredCardContainer = forwardRef<
 ))
 CenteredCardContainer.displayName = 'CenteredCardContainer'
 
-export const variants = cva('border border-border/25', {
+export const variants = cva('border border-border/50', {
   variants: {
     variant: {
-      default: 'bg-background p-3',
-      content: 'bg-white p-2',
+      default: 'bg-background min-p-3',
+      content: 'bg-white min-p-2',
       simple: 'bg-background',
     },
 
@@ -53,6 +53,7 @@ export const variants = cva('border border-border/25', {
       none: '',
     },
     shadow: {
+      sm: 'shadow-sm',
       xl: 'shadow-xl',
       none: '',
     },
@@ -61,7 +62,7 @@ export const variants = cva('border border-border/25', {
     variant: 'default',
     gap: 'default',
     rounded: 'xl',
-    shadow: 'none',
+    shadow: 'sm',
   },
 })
 

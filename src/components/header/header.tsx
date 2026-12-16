@@ -3,6 +3,7 @@ import { cn } from '@/lib/shadcn-utils'
 import { type ReactNode } from 'react'
 
 import type { IDivProps } from '@/interfaces/div-props'
+import { AppHeaderIcon } from './app-header-icon'
 import { HeaderMenuGrid } from './header-menu-grid'
 
 export interface IHeaderChildrenProps {
@@ -24,6 +25,8 @@ export function Header({
     <header className={cn('grid grid-cols-8 md:grid-cols-4', className)}>
       <VCenterRow id="header-left">
         <HeaderMenuGrid />
+
+        <AppHeaderIcon />
 
         {leftHeaderChildren}
       </VCenterRow>
