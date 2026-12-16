@@ -3,13 +3,6 @@ import axios from 'axios'
 import type { IFetchOptions, IHttpRequest } from './request'
 
 class AxiosRequest implements IHttpRequest {
-  post(url: string, options: IFetchOptions = {}): Promise<Response> {
-    return axios.post(url, options?.body, {
-      headers: (options?.headers as RawAxiosRequestHeaders) ?? {},
-      withCredentials: options.withCredentials ?? false,
-    })
-  }
-
   async postJson<T>(url: string, options: IFetchOptions): Promise<T> {
     const res = await axios.post(url, options?.body, {
       headers: (options?.headers as RawAxiosRequestHeaders) ?? {},
@@ -50,6 +43,20 @@ class AxiosRequest implements IHttpRequest {
     return axios.get(url, {
       headers: (options?.headers as RawAxiosRequestHeaders) ?? {},
       withCredentials: options?.withCredentials ?? false,
+    })
+  }
+
+  async post(url: string, options: IFetchOptions = {}): Promise<Response> {
+    return axios.post(url, options?.body, {
+      headers: (options?.headers as RawAxiosRequestHeaders) ?? {},
+      withCredentials: options.withCredentials ?? false,
+    })
+  }
+
+  async put(url: string, options: IFetchOptions = {}): Promise<Response> {
+    return axios.put(url, options?.body, {
+      headers: (options?.headers as RawAxiosRequestHeaders) ?? {},
+      withCredentials: options.withCredentials ?? false,
     })
   }
 

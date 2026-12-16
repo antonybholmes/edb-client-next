@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.16 (Dec, 2026)
+
+### Changed
+
+- Admin user urls refined.
+
+
 ## 26.12.15 (Dec, 2026)
 
 ### Changed

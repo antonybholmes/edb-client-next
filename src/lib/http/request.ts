@@ -11,6 +11,7 @@ export interface IFetchOptions {
 export interface IHttpRequest {
   get(url: string, options: IFetchOptions): Promise<Response>
   post(url: string, options: IFetchOptions): Promise<Response>
+  put(url: string, options: IFetchOptions): Promise<Response>
   getText(url: string, options: IFetchOptions): Promise<string>
   getJson<T>(url: string, options: IFetchOptions): Promise<T>
   postJson<T>(url: string, options: IFetchOptions): Promise<T>
@@ -127,6 +128,18 @@ class FetchRequest implements IHttpRequest {
   // }
 
   async post(url: string, options: IFetchOptions = {}): Promise<Response> {
+    return this.send(url, 'POST', options)
+  }
+
+  async put(url: string, options: IFetchOptions = {}): Promise<Response> {
+    return this.send(url, 'PUT', options)
+  }
+
+  async send(
+    url: string,
+    method: 'POST' | 'PUT',
+    options: IFetchOptions = {}
+  ): Promise<Response> {
     let {
       headers = {},
       body = null,
@@ -146,7 +159,7 @@ class FetchRequest implements IHttpRequest {
     }
 
     const response = await fetch(url, {
-      method: 'POST',
+      method,
       headers: headers as HeadersInit,
       body: body as BodyInit,
       credentials: this.credentials(withCredentials),

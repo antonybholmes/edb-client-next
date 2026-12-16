@@ -149,21 +149,21 @@
   {
     "name": "Info",
     "description": "Information about Experiments web client.",
-    "version": "26.12.10.114",
+    "version": "26.12.16.116",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-12-10T23:47:49.231Z",
-    "hash": "5bb726ad4d02b506bad708caf3dfffc608a22776a3abd6e3673d9c34d692ad2e",
-    "build": 114
+    "modified": "2026-12-16T18:46:52.990Z",
+    "hash": "ba9a374f6cc6d2f9f20d3cf42ead04912908a90a738325edadbe8d433286e935",
+    "build": 116
   },
   {
     "name": "Jobs",
     "description": "Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.15.44",
+    "version": "26.12.16.46",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-15T22:50:23.335Z",
-    "hash": "87b0a2f7b06534104a82b58b96c3211475d3426437c204804c21c4389b1d1536",
-    "build": 44
+    "modified": "2026-12-16T18:46:52.990Z",
+    "hash": "1c363bdbb7f037cb2eea0b2f33485e2b8f712eadd07f8d78bf050a0ca060b874",
+    "build": 46
   },
   {
     "name": "Lollipop",
@@ -264,11 +264,11 @@
     "name": "Seq Browser",
     "description": "Plot Next Generation Sequencing Data.",
     "color": "#FF0000",
-    "version": "26.12.08.1222",
+    "version": "26.12.16.1224",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-08T21:56:53.864Z",
-    "hash": "23cfcd323b2f6a92b6d93bbacf9af389c3eb418bee44dc983a01d47cb78a3f2f",
-    "build": 1222
+    "modified": "2026-12-16T18:46:52.992Z",
+    "hash": "dde9a3735cc7fc0c22f267ffb6dd55fe222547e1e55d91a72e5881406558d910",
+    "build": 1224
   },
   {
     "name": "Single Cell",
@@ -316,12 +316,12 @@
   {
     "name": "Users",
     "description": "User dashboard for admins.",
-    "version": "26.12.15.38",
+    "version": "26.12.16.40",
     "color": "#000000",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-15T18:52:57.155Z",
-    "hash": "3cf26990a23bacf78dcea7b1b5a4f4715893f8578c14086102cf544d78b115d2",
-    "build": 38
+    "modified": "2026-12-16T18:46:52.986Z",
+    "hash": "2c442dfe93ed17e24361256c586e0d31fd1d7d28e2fbcd92fd0df0041b0765fd",
+    "build": 40
   },
   {
     "name": "Variants",

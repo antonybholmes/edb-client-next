@@ -3,7 +3,6 @@
 import {
   API_ADMIN_ADD_USER_URL,
   API_ADMIN_GROUPS_URL,
-  API_ADMIN_UPDATE_USER_URL,
   API_ADMIN_USER_STATS_URL,
   API_ADMIN_USERS_URL,
   DEFAULT_EDB_USER,
@@ -376,13 +375,10 @@ export function AdminUserDashboardPage() {
     const csrfToken = await getCSRFToken()
 
     try {
-      await httpFetch.post(
-        API_ADMIN_UPDATE_USER_URL, ///${user.uuid}`,
-        {
-          body: { ...user, groups: user.selectedGroups },
-          headers: csfrWithTokenHeaders(csrfToken, accessToken),
-        }
-      )
+      await httpFetch.put(`${API_ADMIN_USERS_URL}/${user.id}`, {
+        body: { ...user, groups: user.selectedGroups },
+        headers: csfrWithTokenHeaders(csrfToken, accessToken),
+      })
 
       await loadUsers()
 
@@ -405,7 +401,7 @@ export function AdminUserDashboardPage() {
     const csrfToken = await getCSRFToken()
 
     try {
-      await httpFetch.delete(`${API_ADMIN_USERS_URL}/${user.id}/delete`, {
+      await httpFetch.delete(`${API_ADMIN_USERS_URL}/${user.id}`, {
         headers: csfrWithTokenHeaders(csrfToken, accessToken),
       })
 

@@ -224,7 +224,7 @@ export const API_ADMIN_URL = `${EDB_API_URL}/admin`
 export const API_ADMIN_GROUPS_URL = `${API_ADMIN_URL}/groups`
 export const API_ADMIN_USERS_URL = `${API_ADMIN_URL}/users`
 export const API_ADMIN_ADD_USER_URL = `${API_ADMIN_USERS_URL}/add`
-export const API_ADMIN_UPDATE_USER_URL = `${API_ADMIN_USERS_URL}/update`
+//export const API_ADMIN_UPDATE_USER_URL = `${API_ADMIN_USERS_URL}/update`
 
 export const API_ADMIN_USER_STATS_URL = `${API_ADMIN_USERS_URL}/stats`
 export const API_ADMIN_JOBS_URL = `${API_ADMIN_URL}/jobs`

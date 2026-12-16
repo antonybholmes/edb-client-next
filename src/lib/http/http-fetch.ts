@@ -31,6 +31,10 @@ class HttpFetch implements IHttpRequest {
     return this._backend.post(url, options)
   }
 
+  put(url: string, options: IFetchOptions = {}): Promise<Response> {
+    return this._backend.put(url, options)
+  }
+
   getText(url: string, options: IFetchOptions = {}): Promise<string> {
     return this._backend.getText(url, options)
   }
