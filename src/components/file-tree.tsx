@@ -158,7 +158,7 @@ const TreeNode = ({
     <li id={currentPath}>
       <VCenterRow
         data-selected={present(selectedId === currentPath)}
-        className="gap-x-1 hover:bg-muted/50 data-selected:bg-muted/50 rounded-md px-2"
+        className="gap-x-1 hover:bg-muted data-selected:bg-muted rounded-md px-2"
       >
         <button
           onClick={() => {

@@ -70,7 +70,7 @@ import {
 import { useHistory } from '../history/history-provider/history-provider'
 
 export const GROUP_CLS = `group rounded-theme group gap-x-1 opacity-80 py-1 px-2
-hover:opacity-100 trans-opacity hover:bg-muted/50 data-[focus=true]:bg-muted/50`
+hover:opacity-100 trans-opacity hover:bg-muted data-[focus=true]:bg-muted`
 
 export const GROUP_CONTENT_CLS = `flex flex-row items-center grow relative 
   w-full overflow-hidden py-2 pl-1 pr-2 gap-x-2 rounded-theme 
@@ -189,7 +189,7 @@ function GroupRowItem({
       >
         <VCenterRow
           data-hover={present(hover)}
-          className="gap-x-1 px-1 py-2 h-full min-h-8 data-hover:bg-muted/20 rounded-theme"
+          className="gap-x-1 px-1 py-2 h-full min-h-8 data-hover:bg-muted rounded-theme"
           onPointerEnter={() => setHover(true)}
           onPointerLeave={() => setHover(false)}
         >

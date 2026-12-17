@@ -61,8 +61,8 @@ export interface IProps extends IChildrenProps {
 }
 
 const TRIGGER_CLS = `relative shrink-0 w-14 h-10 flex flex-col items-center 
-  justify-center data-active:bg-muted/50 data-active:font-bold
-  hover:bg-muted/25 rounded-theme gap-y-1`
+  justify-center data-active:bg-muted data-active:font-bold
+  hover:bg-muted rounded-theme gap-y-1`
 
 const DOT_CLS = 'rounded-xs w-5 h-1  border border-foreground'
 

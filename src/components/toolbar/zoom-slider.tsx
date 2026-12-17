@@ -15,6 +15,7 @@ import { Slider } from '@/components/shadcn/ui/themed/baseui/slider/slider'
 import { DEFAULT_ZOOM_CHANNEL_NAME, useZoom } from '@/providers/zoom-provider'
 
 import { useDebounceCallback } from '@/hooks/debounce'
+import { present } from '@/lib/dom-utils'
 import { findNearest } from '@/lib/search'
 import { ChevronDown, Minus, Plus } from 'lucide-react'
 import { VCenterRow } from '../layout/v-center-row'
@@ -97,8 +98,11 @@ export function ZoomSelect({
 
   return (
     <VCenterRow
-      data-open={open}
-      className="gap-x-1 border border-border rounded-md bg-background h-6 pl-1.5 overflow-hidden focus-within:border-border hover:border-border data-open:border-border"
+      data-open={present(open)}
+      className={cn(
+        'gap-x-1  h-7 pl-2 overflow-hidden rounded-sm',
+        'hover:bg-muted data-open:bg-muted'
+      )}
     >
       <Input
         variant="plain"
@@ -125,7 +129,7 @@ export function ZoomSelect({
         }}
       >
         <BaseSelectTrigger
-          className="flex flex-col items-center justify-center data-popup-open:bg-app-theme/30 w-5 h-6"
+          className="flex flex-col items-center justify-center focus-within:bg-subdued hover:bg-subdued data-popup-open:bg-subdued h-full aspect-4/5"
           aria-label="Show zoom levels"
         >
           <ChevronDown size={16} />

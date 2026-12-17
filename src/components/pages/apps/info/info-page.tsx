@@ -17,22 +17,20 @@ import { SignInLayout } from '@/layouts/signin-layout'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { useQuery } from '@tanstack/react-query'
 
-import { useAppInfo } from '@/components/edb/edb-settings'
 import { CenterCol } from '@/components/layout/center-col'
 import { IS_DEV_MODE } from '@/consts'
 import { useBreakpointSizeObserver } from '@/hooks/resize-observer'
 import { formatString } from '@/lib/text/format-string'
 import { format } from 'date-fns'
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { BaseImage } from '../../../base-image'
 import { HCenterCol } from '../../../layout/h-center-col'
 import { VCenterCol } from '../../../layout/v-center-col'
 import { BLANK_TARGET } from '../../../link/base-link'
 import { ThemeIndexLink } from '../../../link/theme-index-link'
-import APP_INFO from './manifest.json'
 
 export function InfoPage({ children }: IChildrenProps) {
-  const { setAppInfo } = useAppInfo()
+  //const { setAppInfo } = useAppInfo()
 
   const { data: serverInfo } = useQuery({
     queryKey: ['server-about'],
@@ -44,9 +42,9 @@ export function InfoPage({ children }: IChildrenProps) {
 
   const ref = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    setAppInfo(APP_INFO)
-  }, [setAppInfo])
+  // useEffect(() => {
+  //   setAppInfo(APP_INFO)
+  // }, [setAppInfo])
 
   const breakPoint = useBreakpointSizeObserver(ref)
 

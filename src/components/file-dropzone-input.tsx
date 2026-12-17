@@ -77,7 +77,7 @@ export function FileDropZoneInput({
           value={selectedFile ? selectedFile.name : ''}
           placeholder={isDragging ? 'Drop file here...' : label}
           onClick={handleBrowseClick}
-          className={cn('bg-muted/60 h-button-lg px-3')}
+          className={cn('bg-muted h-button-lg px-3')}
         />
       </FileDropZonePanel>
 

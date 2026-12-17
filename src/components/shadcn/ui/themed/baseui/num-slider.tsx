@@ -110,6 +110,7 @@ export function NumSlider({
         w={inputW}
         h="xs"
         variant="flat"
+        rounded="md"
       />
       <Slider
         value={_v}

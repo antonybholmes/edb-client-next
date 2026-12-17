@@ -389,8 +389,10 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
   }
 
   async function signInWithAuth0(token: string): Promise<IEdbSession | null> {
+    const timeZone = 'Europe/London' // Intl.DateTimeFormat().resolvedOptions().timeZone
+
     await httpFetch.post(SESSION_AUTH0_SIGNIN_URL, {
-      headers: bearerHeaders(token),
+      headers: { ...bearerHeaders(token), Timezone: timeZone },
       withCredentials: true,
     })
 

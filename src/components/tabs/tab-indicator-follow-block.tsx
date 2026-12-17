@@ -49,7 +49,7 @@ interface IProps extends IClassProps {
 }
 
 export function TabIndicatorFollowBlock({
-  color = 'bg-muted/50',
+  color = 'bg-muted',
   rounded = true,
   className,
 }: IProps) {

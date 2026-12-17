@@ -75,7 +75,7 @@ function _IosTabs({ id, maxNameLength = -1, defaultWidth = 4.5 }: IProps) {
         setTab(v)
       }}
       orientation="horizontal"
-      className="bg-muted/40 rounded-full text-xs p-0.5"
+      className="bg-muted rounded-full text-xs p-0.5"
     >
       <TabsList
         ref={tabListRef}

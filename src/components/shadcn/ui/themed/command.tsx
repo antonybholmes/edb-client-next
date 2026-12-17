@@ -168,8 +168,8 @@ export function CommandItem({
 }
 
 export function CheckedCommandItem({
-  variant = 'app-theme',
-  rounded = 'theme',
+  variant = 'default',
+  rounded = 'md',
   checked = false,
   children,
   ...props

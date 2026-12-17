@@ -121,11 +121,11 @@
       "#0000ff",
       "#ff5050"
     ],
-    "version": "26.12.17.48",
+    "version": "26.12.17.50",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.195Z",
-    "hash": "6b8424b860bbac25a4b95744696205e571e1674c72ee0917904bfa2fca761b6a",
-    "build": 48
+    "modified": "2026-12-17T23:44:28.781Z",
+    "hash": "d249c77c0a846f6df325f9c59302d42554ac9b85fa6c58adf4b900658e6019ef",
+    "build": 50
   },
   {
     "name": "History Viewer",
@@ -148,12 +148,13 @@
   },
   {
     "name": "Info",
+    "abbr": "Inf",
     "description": "Information about Experiments web client.",
-    "version": "26.12.17.118",
+    "version": "26.12.17.120",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.195Z",
-    "hash": "250a805360f07575c8d2b59c56656a50e0970724667320d52e8910915151f359",
-    "build": 118
+    "modified": "2026-12-17T23:44:28.784Z",
+    "hash": "8a26db436ede96e6628a35af9e2a4b66756220b0c997537cfe558fdcb5d2c7cb",
+    "build": 120
   },
   {
     "name": "Jobs",
@@ -170,22 +171,22 @@
     "abbr": "Lp",
     "description": "Create lollipop plots.",
     "color": "#DA70D6",
-    "version": "26.12.17.1186",
+    "version": "26.12.17.1188",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.199Z",
-    "hash": "1cb542c2f7646adfc3e9fd1b8e653e6b1c28cbc95b67d0681b4c84f4236bc80f",
-    "build": 1186
+    "modified": "2026-12-17T23:44:28.822Z",
+    "hash": "1d70ccb576297d0991e77477bbc6e05ce134eb8033345526a36b4c04026488eb",
+    "build": 1188
   },
   {
     "name": "Matcalc",
     "abbr": "Mc",
     "description": "Scientific graphing and statistics.",
     "color": "#40bf80",
-    "version": "26.12.17.2252",
+    "version": "26.12.17.2254",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.197Z",
-    "hash": "e5c1d622eba46d8d6d149e00d25ac55fdee83535109a0e0f163ae64a32e87132",
-    "build": 2252
+    "modified": "2026-12-17T23:44:28.798Z",
+    "hash": "d0831f0b79e478fca2c9f466e98ccb7d0a7b274cdc871e0f7c21eff415971a64",
+    "build": 2254
   },
   {
     "name": "Motifs",
@@ -202,11 +203,11 @@
     "abbr": "Nw",
     "description": "Beautiful network graphs.",
     "color": "#4169E1",
-    "version": "26.12.17.212",
+    "version": "26.12.17.214",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.198Z",
-    "hash": "960503b153702de703ae7bdf3750a43cc2cdee3f38550dd5cd9e20b0c9e13462",
-    "build": 212
+    "modified": "2026-12-17T23:44:28.803Z",
+    "hash": "9fb04c78ae19848f39f081070fa4b4875ad22c2ad04652ca909b7c5e61198907",
+    "build": 214
   },
   {
     "name": "Oncoplot",
@@ -264,11 +265,11 @@
     "name": "Seq Browser",
     "description": "Plot Next Generation Sequencing Data.",
     "color": "#FF0000",
-    "version": "26.12.17.1226",
+    "version": "26.12.17.1228",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.198Z",
-    "hash": "3020355e83e29de93c78b02875c22a18597f86f0286231381f9455e839723232",
-    "build": 1226
+    "modified": "2026-12-17T23:44:28.813Z",
+    "hash": "918e8248cc75ac4558b760a06e955b6cfa63cc2d21a2254ec17040be4854e82e",
+    "build": 1228
   },
   {
     "name": "Single Cell",
@@ -337,11 +338,11 @@
     "name": "Venn",
     "description": "Venn diagrams and overlap heatmaps.",
     "color": "#00008B",
-    "version": "26.12.17.1022",
+    "version": "26.12.17.1024",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.201Z",
-    "hash": "30ff6f2270b352fab97bf2cf18a8a51ebaff2de3c7b661701d47d6df126531c4",
-    "build": 1022
+    "modified": "2026-12-17T23:44:28.845Z",
+    "hash": "4450bd449a99a25f996037f8ad75ecef5546b318c50fdea58fbb7b3837c0015d",
+    "build": 1024
   },
   {
     "name": "Volcano",

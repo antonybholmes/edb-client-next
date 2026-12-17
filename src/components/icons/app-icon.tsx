@@ -3,6 +3,7 @@
 import { useReducedMotion } from '@/hooks/reduced-motion'
 import type { IDivProps } from '@/interfaces/div-props'
 import type { IAppInfo } from '@/lib/app-info'
+import { COLOR_BLACK } from '@/lib/color/color'
 import { linspace } from '@/lib/math/linspace'
 import { cn } from '@/lib/shadcn-utils'
 import { capitalCase } from '@/lib/text/capital-case'
@@ -179,7 +180,9 @@ export function AppIcon({
 
   const bgImage = useMemo(() => {
     if (!Array.isArray(appInfo.color)) {
-      return `linear-gradient(135deg, ${appInfo.color} 0%, color-mix(in srgb, ${appInfo.color}, transparent 60%) 100%)`
+      const color = appInfo.color ?? COLOR_BLACK
+
+      return `linear-gradient(135deg, ${color} 0%, color-mix(in srgb, ${color}, transparent 60%) 100%)`
     }
 
     const stops = linspace(0, 100, appInfo.color.length)

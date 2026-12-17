@@ -45,6 +45,8 @@
 
   --color-faint: var(--edb-faint);
   --color-muted: var(--edb-muted);
+  --color-subdued: var(--edb-subdued);
+
   --color-accent: var(--edb-app-theme);
 
   --color-popover: var(--edb-popover);
@@ -85,12 +87,14 @@
   --spacing-button-sm: var(--size-button-sm);
   --spacing-button-lg: var(--size-button-lg);
   --spacing-button-header: var(--size-button-header);
+  --spacing-footer: var(--size-footer);
 
   --spacing-toolbar-button: var(--size-toolbar-button);
   --spacing-large-toolbar-button-width: var(--size-large-toolbar-button-width);
   --spacing-large-toolbar-button-height: var(
     --size-large-toolbar-button-height
   );
+  --spacing-menu: var(--size-menu);
 
   --animate-hover-bounce: hover-bounce 1s ease-in-out infinite;
 
@@ -136,7 +140,8 @@
   --edb-shortcuts: var(--color-slate-100);
 
   --edb-faint: var(--color-slate-50);
-  --edb-muted: var(--color-slate-200);
+  --edb-muted: color-mix(in srgb, var(--color-slate-200) 70%, transparent);
+  --edb-subdued: color-mix(in srgb, var(--color-slate-300) 70%, transparent);
 
   --edb-border: var(--color-slate-200);
   --edb-border-dark: var(--color-slate-400);
@@ -168,6 +173,8 @@
   --size-button-lg: 2.25rem;
   --size-button-header: 2.8rem;
   --size-toolbar-button: 1.8rem;
+  --size-footer: 2rem;
+  --size-menu: 2rem;
 
   --size-large-toolbar-button-width: 3rem;
   --size-large-toolbar-button-height: 4rem;
@@ -185,6 +192,7 @@
 
   --edb-faint: var(--color-slate-700);
   --edb-muted: var(--color-slate-600);
+  --edb-subdued: var(--color-slate-500);
 
   --edb-overlay: rgb(2 6 23);
   --edb-border: rgb(115 115 115);

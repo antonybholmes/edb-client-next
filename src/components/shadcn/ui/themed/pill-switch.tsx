@@ -52,8 +52,8 @@ const TOGGLE_CLS = cn(
 // )
 
 // const TOGGLE_DISABLED_CLS = cn(
-//   "data-[state=checked]:bg-muted/25",
-//   "data-[state=unchecked]:bg-muted/25",
+//   "data-[state=checked]:bg-muted",
+//   "data-[state=unchecked]:bg-muted",
 // )
 
 const THUMB_CLS = cn(

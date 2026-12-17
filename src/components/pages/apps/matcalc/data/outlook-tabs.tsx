@@ -155,7 +155,7 @@ function _OutlookTabs({
                   })
                 }
               }}
-              className="flex flex-row gap-x-2 items-center text-foreground/70 data-active:text-foreground data-active:font-medium relative shrink-0 hover:bg-muted/20 rounded-theme group"
+              className="flex flex-row gap-x-2 items-center text-foreground/70 data-active:text-foreground data-active:font-medium relative shrink-0 hover:bg-muted rounded-theme group"
               style={{
                 height: `${defaultHeight}rem`,
                 minWidth: `${defaultHeight}rem`,

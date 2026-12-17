@@ -156,8 +156,8 @@ export function Autocomplete({
 }
 
 const AUTOCOMPLETE_LI_CLS = cn(
-  'flex flex-row items-center hover:bg-muted/50 min-h-9 rounded-sm',
-  'focus-visible:bg-muted/50 data-focus:bg-muted/50',
+  'flex flex-row items-center hover:bg-muted min-h-9 rounded-sm',
+  'focus-visible:bg-muted data-focus:bg-muted',
   'outline-none flex flex-row items-center px-4 gap-x-2 overflow-hidden'
 )
 

@@ -169,7 +169,7 @@ export function GroupDialog({ group, onResponse }: IProps) {
           {/* <ActionDialogRow>
             <VCenterRow className="col-span-4 text-xs text-alt-foreground flex-wrap gap-1.5">
               {cols.map((c) => (
-                <span key={c} className="bg-muted/50 p-1 px-2 rounded-full">
+                <span key={c} className="bg-muted p-1 px-2 rounded-full">
                   {c}
                 </span>
               ))}

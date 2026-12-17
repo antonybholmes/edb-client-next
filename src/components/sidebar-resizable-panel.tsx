@@ -7,7 +7,7 @@ import { ResizablePanel } from './shadcn/ui/themed/resizable'
 
 const CLS = `flex flex-row items-center gap-x-0.5 w-full px-0.5
   shrink-0 grow-0 h-7 border-t border-b border-transparent
-  data-open:hover:bg-muted/25  
+  data-open:hover:bg-muted  
   data-open:border-b-border 
   data-open:hover:border-b-border/70
   data-first:border-t-border 

@@ -434,7 +434,7 @@ export function NetworkDisplayPropsPanel() {
                   )
                 }}
                 w="sm"
-                variant="toolbar"
+                variant="material"
               >
                 {POSITIONS.map((position) => (
                   <SelectItem key={position.value} value={position.value}>

@@ -17,14 +17,14 @@ import {
 
 export const CONTAINER_CLS = cn(
   'min-w-0 flex flex-row items-center',
-  'disabled:cursor-not-allowed data-readonly:bg-muted/30 overflow-hidden'
+  'disabled:cursor-not-allowed data-readonly:bg-muted overflow-hidden'
 )
 
 export const inputVariants = cva(CONTAINER_CLS, {
   variants: {
     variant: {
-      default: 'bg-background border border-border  px-2',
-      flat: 'hover:bg-background border border-transparent hover:border-border px-1 focus-within:bg-background focus-within:border-border',
+      default: 'bg-background border border-border px-2',
+      flat: 'hover:bg-background border border-transparent hover:border-border px-2 focus-within:bg-background focus-within:border-border',
       dialog: cn(
         'bg-background border border-border hover:border-ring shadow-sm px-3',
         FOCUS_INSET_RING_CLS
@@ -32,13 +32,13 @@ export const inputVariants = cva(CONTAINER_CLS, {
       plain: '',
       trans: 'bg-white/20 hover:bg-white/30 text-white fill-white',
       header: cn(
-        'border border-transparent bg-muted/75 stroke-foreground px-2',
+        'border border-transparent bg-muted stroke-foreground px-2',
         'hover:bg-background hover:shadow-xs hover:border-border',
         'data-focus:bg-background data-focus:shadow-xs',
         'data-focus:border-border trans-color'
       ),
       alt: cn(
-        'bg-muted/50 hover:bg-muted/70 px-2 stroke-foreground border-2',
+        'bg-muted hover:bg-muted px-2 stroke-foreground border-2',
         'border-transparent data-focus:border-ring'
       ),
       underline: 'bg-background border-b border-border hover:border-ring px-1',

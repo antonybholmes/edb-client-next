@@ -17,8 +17,8 @@ import { useHistory } from './history-provider/history-provider'
 
 const TRIGGER_CLS = cn(
   'flex flex-col px-2.5 h-11 items-start gap-x-1 ml-2  justify-center',
-  'relative shrink-0 data-[selected=false]:hover:bg-muted/25',
-  'data-[selected=true]:bg-muted/50 rounded-theme'
+  'relative shrink-0 data-[selected=false]:hover:bg-muted',
+  'data-[selected=true]:bg-muted rounded-theme'
 )
 
 function HistoryTabsContent() {

@@ -57,15 +57,15 @@ export const BASE_ALT_CLS = cn(
 )
 
 export const BASE_FLAT_BUTTON_CLS = cn(
-  'hover:bg-muted/70 data-[checked=false]:hover:bg-muted/70',
-  'data-checked:bg-muted/70 data-[state=open]:bg-muted/70',
-  'aria-[expanded=true]:bg-muted/70 data-popup-open:bg-muted/70'
+  'hover:bg-muted data-[checked=false]:hover:bg-muted',
+  'data-checked:bg-muted data-[state=open]:bg-muted',
+  'aria-[expanded=true]:bg-muted data-popup-open:bg-muted'
 )
 
 export const BASE_FLAT_ALT_BUTTON_CLS = cn(
-  'hover:bg-muted/70 data-[checked=false]:hover:bg-muted/70',
-  'data-checked:bg-muted/70 data-[state=open]:bg-muted/70',
-  'aria-[expanded=true]:bg-muted/70 data-popup-open:bg-muted/70'
+  'hover:bg-muted data-[checked=false]:hover:bg-muted',
+  'data-checked:bg-muted data-[state=open]:bg-muted',
+  'aria-[expanded=true]:bg-muted data-popup-open:bg-muted'
 )
 
 export const BASE_FLAT_APP_THEME_BUTTON_CLS = cn(
@@ -75,8 +75,8 @@ export const BASE_FLAT_APP_THEME_BUTTON_CLS = cn(
 )
 
 export const BASE_MUTED_LIGHT_CLS = cn(
-  'border border-transparent data-[checked=false]:hover:bg-muted/50',
-  'data-checked:bg-muted/50 data-[state=open]:bg-muted/50'
+  'border border-transparent data-[checked=false]:hover:bg-muted',
+  'data-checked:bg-muted data-[state=open]:bg-muted'
 )
 
 export const THEME_MUTED_CLS = cn(
@@ -89,8 +89,8 @@ export const THEME_MUTED_CLS = cn(
 //   'data-[mode=flat]:bg-accent data-[mode=flat]:hover:bg-accent hover:bg-accent'
 
 // export const BASE_TOOLBAR_CLS = cn(
-//   'border border-transparent data-[checked=false]:hover:bg-muted/50',
-//   'data-checked:bg-muted/50 data-[state=open]:bg-muted/50'
+//   'border border-transparent data-[checked=false]:hover:bg-muted',
+//   'data-checked:bg-muted data-[state=open]:bg-muted'
 // )
 
 // export const BASE_MUTED_THEME_CLS = cn(
@@ -99,15 +99,15 @@ export const THEME_MUTED_CLS = cn(
 // )
 
 // const BASE_ACCENT_CLS =
-//   'hover:bg-muted/30 data-checked:bg-muted/30 data-[state=open]:bg-muted/30'
+//   'hover:bg-muted data-checked:bg-muted data-[state=open]:bg-muted'
 
 export const BASE_MENU_CLS = cn(
   'focus:bg-muted',
   'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
   'fill-foreground stroke-foreground',
-  'hover:bg-muted'
-  //'data-checked:bg-muted/50 data-checked:border-border',
-  //'data-[state=checked]:bg-muted/50 data-[state=checked]:border-border'
+  'hover:bg-muted data-[popup-open]:bg-muted'
+  //'data-checked:bg-muted data-checked:border-border',
+  //'data-[state=checked]:bg-muted data-[state=checked]:border-border'
 )
 
 export const BASE_THEME_MENU_CLS = cn(
@@ -120,7 +120,7 @@ export const BASE_THEME_MENU_CLS = cn(
 
 export const THEME_MENU_CLS = cn(
   BASE_THEME_MENU_CLS,
-  'data-[selected=true]:bg-muted/50 data-[selected=true]:border-border',
+  'data-[selected=true]:bg-muted data-[selected=true]:border-border',
   'focus:text-white focus:fill-white focus:stroke-white',
   'hover:text-white hover:fill-white hover:stroke-white',
   'focus:bg-theme/50 hover:bg-theme/50 data-[popup-open]:bg-theme/50'

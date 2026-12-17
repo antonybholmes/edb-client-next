@@ -8,7 +8,7 @@ import { useState, type ComponentProps, type ReactNode } from 'react'
 
 export const TEXTAREA_GROUP_CLS = cn(
   FOCUS_INSET_RING_CLS,
-  'relative data-[readonly=true]:bg-muted/40'
+  'relative data-[readonly=true]:bg-muted'
 )
 
 export const textareaVariants = cva(TEXTAREA_GROUP_CLS, {

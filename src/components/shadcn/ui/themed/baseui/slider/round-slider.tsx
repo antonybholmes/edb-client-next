@@ -150,7 +150,7 @@ export function RoundSlider({
       >
         <SliderPrimitive.Track
           data-focus={present(focus)}
-          className="relative h-1 grow rounded-full bg-muted/70 data-focus:bg-muted group-hover:bg-muted trans-color"
+          className="relative h-1 grow rounded-full bg-muted data-focus:bg-muted group-hover:bg-muted trans-color"
         >
           <SliderPrimitive.Indicator
             data-focus={present(focus)}

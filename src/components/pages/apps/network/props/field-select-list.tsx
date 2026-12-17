@@ -7,7 +7,7 @@ import type { ComponentProps } from 'react'
 import { useNetwork } from '../network'
 
 export function FieldSelectList({
-  variant = 'toolbar',
+  variant = 'material',
   ...props
 }: ComponentProps<typeof SelectList>) {
   const { nodes, setNodeLabelField } = useNetwork() // Assuming you have a context to provide these values

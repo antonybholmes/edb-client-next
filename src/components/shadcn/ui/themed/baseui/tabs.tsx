@@ -19,14 +19,14 @@ export const TRIGGER_SELECTED_CLS =
 
 export const BASE_TRIGGER_CLS = cn(
   FOCUS_RING_CLS,
-  'flex disabled:opacity-50 hover:bg-muted/30',
+  'flex disabled:opacity-50 hover:bg-muted',
   'overflow-hidden'
 )
 
 export const TRIGGER_CLS = cn(
   FOCUS_RING_CLS,
   BASE_TRIGGER_CLS,
-  'h-button-md data-active:font-medium data-active:bg-muted/50 items-center'
+  'h-button-md data-active:font-medium data-active:bg-muted items-center'
 )
 
 export const SAFARI_CLS = cn(
@@ -34,13 +34,13 @@ export const SAFARI_CLS = cn(
   BASE_TRIGGER_CLS,
   FOCUS_INSET_RING_CLS,
   'text-alt-foreground data-active:text-app-theme font-medium',
-  'flex-col gap-y-1 min-h-11 data-active:bg-muted/50',
+  'flex-col gap-y-1 min-h-11 data-active:bg-muted',
   'items-center justify-center text-xs trans-color'
 )
 
 export const SIDEBAR_CLS = cn(
   BASE_TRIGGER_CLS,
-  'flex-row items-center px-2 h-10 data-active:bg-muted/50'
+  'flex-row items-center px-2 h-10 data-active:bg-muted'
 )
 
 export const SIDEBAR_THEME_CLS = cn(
@@ -82,7 +82,7 @@ export const tabVariants = cva('flex relative', {
         'data-[orientation=horizontal]:flex-row data-[orientation=vertical]:flex-col',
       muted: TABS_CLS,
       sidebar: '',
-      ios: '[flex-row bg-muted/50 rounded-full p-px',
+      ios: '[flex-row bg-muted rounded-full p-px',
     },
   },
   defaultVariants: {

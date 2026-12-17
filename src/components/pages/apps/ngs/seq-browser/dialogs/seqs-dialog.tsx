@@ -523,7 +523,7 @@ function CartItems({
                     key={ti}
                     className="flex flex-row gap-y-0.5 gap-x-2 group"
                   >
-                    <VCenterRow className="px-2 py-1 gap-x-2 grow group-hover:bg-muted/50 overflow-hidden rounded-theme">
+                    <VCenterRow className="px-2 py-1 gap-x-2 grow group-hover:bg-muted overflow-hidden rounded-theme">
                       <Checkbox
                         checked={selectedMap.get(track.id) ?? false}
                         onCheckedChange={(state) => {

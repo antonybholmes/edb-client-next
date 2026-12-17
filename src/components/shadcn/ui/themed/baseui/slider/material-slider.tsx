@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ISliderProps } from './round-slider'
 
 const THUMB_CLS = cn(
-  'h-5 w-[4px] shrink-0 rounded-full bg-app-theme cursor-pointer'
+  'h-5 w-[3px] shrink-0 rounded-full bg-app-theme cursor-pointer'
 )
 
 export function MaterialSlider({
@@ -32,6 +32,73 @@ export function MaterialSlider({
   const { reducedMotion } = useReducedMotion()
 
   const thumbRef = useRef<HTMLDivElement | null>(null)
+  const track1Ref = useRef<HTMLSpanElement | null>(null)
+  const track2Ref = useRef<HTMLSpanElement | null>(null)
+
+  const timelineRef = useRef<gsap.core.Timeline | null>(null)
+
+  useEffect(() => {
+    if (!thumbRef.current || !track1Ref.current) {
+      return
+    }
+
+    timelineRef.current = gsap
+      .timeline({ paused: true })
+      // .to(
+      //   thumbRef.current,
+      //   {
+      //     width: 6,
+      //     duration: 0.3,
+      //     ease: 'power.out',
+      //   },
+      //   0
+      // )
+      .to(
+        track1Ref.current,
+        {
+          height: '1rem',
+          borderRadius: '0.25rem',
+          // borderTopLeftRadius: '0.4rem',
+          // borderBottomLeftRadius: '0.4rem',
+          // borderTopRightRadius: '0.2rem',
+          // borderBottomRightRadius: '0.2rem',
+          backgroundColor: 'var(--color-app-theme)',
+          duration: 0.3,
+          ease: 'power2.out',
+        },
+        0
+      )
+      .to(
+        track2Ref.current,
+        {
+          height: '1rem',
+          borderRadius: '0.25rem',
+          // borderTopLeftRadius: '0.2rem',
+          // borderBottomLeftRadius: '0.2rem',
+          // borderTopRightRadius: '0.4rem',
+          // borderBottomRightRadius: '0.4rem',
+          duration: 0.3,
+          ease: 'power2.out',
+        },
+        0
+      )
+
+    return () => {
+      timelineRef.current?.kill()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!timelineRef.current || reducedMotion) {
+      return
+    }
+
+    if (hover) {
+      timelineRef.current.play()
+    } else {
+      timelineRef.current.reverse()
+    }
+  }, [hover, reducedMotion])
 
   const [_v, setV] = useState<number>(
     Array.isArray(value) ? value[0] : value || 0
@@ -47,32 +114,6 @@ export function MaterialSlider({
     const v = Array.isArray(value) ? value[0] : value || 0
     setV(v)
   }, [value])
-
-  useEffect(() => {
-    if (!thumbRef.current || reducedMotion) {
-      return
-    }
-
-    // if (reducedMotion) {
-    //   gsap.set(thumbRef.current, {
-    //     //scaleY: hover ? 1.1 : 1,
-    //     //opacity: hover ? 0.6 : 1,
-    //     ease: 'power2.out',
-    //     duration: 0.3,
-    //   })
-
-    //   return
-    // }
-
-    gsap.to(thumbRef.current, {
-      //scaleX: hover ? 2 : 1,
-      zIndex: 50,
-      width: hover ? '8px' : '4px',
-      //opacity: hover ? 0.6 : 1,
-      ease: 'power3.out',
-      duration: 0.3,
-    })
-  }, [hover])
 
   useEffect(() => {
     if (prevValueRef.current !== debouncedV) {
@@ -116,7 +157,7 @@ export function MaterialSlider({
       >
         <SliderPrimitive.Track
           data-focus={present(focus)}
-          className="relative h-3 grow"
+          className="relative h-5 w-full"
         >
           {/* <SliderPrimitive.Indicator
             data-focus={present(focus)}
@@ -124,9 +165,16 @@ export function MaterialSlider({
           /> */}
 
           <span
+            ref={track1Ref}
             data-hover={present(hover)}
-            className="h-full bg-app-theme/70 data-hover:bg-app-theme absolute rounded-l-sm rounded-r-xs trans-color"
-            style={{ width: `calc(${p * 100}% - 6px)` }}
+            className="bg-app-theme/70 h-2 absolute top-1/2 -translate-y-1/2"
+            style={{
+              width: `calc(${p * 100}% - 6px)`,
+              borderTopLeftRadius: '0.25rem',
+              borderBottomLeftRadius: '0.25rem',
+              borderTopRightRadius: '0.125rem',
+              borderBottomRightRadius: '0.125rem',
+            }}
           />
 
           <SliderPrimitive.Thumb
@@ -138,8 +186,15 @@ export function MaterialSlider({
           />
 
           <span
-            className="h-full bg-app-theme/20 absolute z-0 rounded-l-xs rounded-r-sm right-0"
-            style={{ width: `calc(${(1 - p) * 100}% - 6px)` }}
+            ref={track2Ref}
+            className="bg-app-theme/20 h-2 absolute z-0 right-0 top-1/2 -translate-y-1/2"
+            style={{
+              width: `calc(${(1 - p) * 100}% - 6px)`,
+              borderTopLeftRadius: '0.125rem',
+              borderBottomLeftRadius: '0.125rem',
+              borderTopRightRadius: '0.25rem',
+              borderBottomRightRadius: '0.25rem',
+            }}
           />
 
           {ticks &&

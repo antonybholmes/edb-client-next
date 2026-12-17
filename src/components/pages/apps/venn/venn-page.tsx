@@ -445,7 +445,7 @@ function VennPage() {
 
       <HeaderSlotPortal slot="header-center">
         {/* <ToggleGroup
-          className="text-xs bg-muted/50 p-0.5 rounded-full"
+          className="text-xs bg-muted p-0.5 rounded-full"
           value={[settings.view.tab]}
           onValueChange={(v) => {
             updateSettings(
@@ -524,7 +524,7 @@ function VennPage() {
               >
                 {/* <HCenterRow className="pb-2">
                   <ToggleGroup
-                    className="text-xs gap-x-px bg-muted/50 p-0.75 rounded-[0.7rem]"
+                    className="text-xs gap-x-px bg-muted p-0.75 rounded-[0.7rem]"
                     value={[settings.view.tab]}
                     onValueChange={(v) => {
                       updateSettings(

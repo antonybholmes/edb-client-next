@@ -5,6 +5,7 @@ export function IconButton({
   variant = 'flat',
   size = 'icon',
   aspect = 'icon',
+  rounded = 'md',
   pad = 'none',
   className = '',
   children,
@@ -18,6 +19,7 @@ export function IconButton({
       pad={pad}
       // ripple={ripple}
       aspect={aspect}
+      rounded={rounded}
       className={className}
       {...props}
     >

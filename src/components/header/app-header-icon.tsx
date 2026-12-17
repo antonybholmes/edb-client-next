@@ -4,6 +4,7 @@ import { config } from '@/config'
 
 import { useAppInfo } from '@/components/edb/edb-settings'
 import { useReducedMotion } from '@/hooks/reduced-motion'
+import { COLOR_BLACK } from '@/lib/color/color'
 import gsap from 'gsap'
 import { useEffect, useRef, useState } from 'react'
 import { BaseImage } from '../base-image'
@@ -99,7 +100,7 @@ export function AppHeaderIcon({
   const color = appInfo
     ? Array.isArray(appInfo.color)
       ? appInfo.color[0]
-      : appInfo.color
+      : (appInfo.color ?? COLOR_BLACK)
     : null
 
   return (

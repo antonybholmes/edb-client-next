@@ -132,7 +132,7 @@ export const accordionTriggerVariants = cva(
     variants: {
       variant: {
         default:
-          'gap-x-0.5 rounded-md hover:bg-muted/30 text-foreground/70 hover:text-foreground focus-visible:text-foreground data-[state=open]:text-foreground p-1.5',
+          'gap-x-0.5 rounded-md hover:bg-muted text-foreground/70 hover:text-foreground focus-visible:text-foreground data-[state=open]:text-foreground p-1.5',
         settings: 'gap-x-1 py-1.5',
         none: '',
       },

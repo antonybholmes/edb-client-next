@@ -48,7 +48,9 @@ export function MaterialCheckbox({
       const timeline = gsap.timeline().set(
         ref.current,
         {
-          backgroundColor: checked ? 'var(--edb-app-theme)' : 'transparent',
+          backgroundColor: checked
+            ? 'var(--color-app-theme)'
+            : 'var(--color-background)',
           delay: checked ? 0 : 0.3,
         },
         0

@@ -11,7 +11,7 @@ const BUTTON_CLS = `flex w-4 h-3 min-h-0 overflow-hidden shrink-0
   flex-row justify-center items-center
   disabled:text-foreground/50
   enabled:focus-visible:text-app-theme
-  enabled:hover:bg-muted/50
+  enabled:hover:bg-muted
   outline-none trans-color`
 
 const UP_BUTTON_CLS = cn(BUTTON_CLS, 'rounded-t-sm')

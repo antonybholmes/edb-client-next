@@ -2,9 +2,9 @@
   "name": "Seq Browser",
   "description": "Plot Next Generation Sequencing Data.",
   "color": "#FF0000",
-  "version": "26.12.17.1226",
+  "version": "26.12.17.1228",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-12-17T17:58:15.198Z",
-  "hash": "3020355e83e29de93c78b02875c22a18597f86f0286231381f9455e839723232",
-  "build": 1226
+  "modified": "2026-12-17T23:44:28.813Z",
+  "hash": "918e8248cc75ac4558b760a06e955b6cfa63cc2d21a2254ec17040be4854e82e",
+  "build": 1228
 }

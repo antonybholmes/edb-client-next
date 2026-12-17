@@ -36,7 +36,7 @@ export function OptionalDropdownButton({
   onMainClick,
   size = 'icon',
   align = 'start',
-  rounded = 'theme',
+  //rounded = 'theme',
   menuClassName = '',
   children,
   ...props
@@ -56,7 +56,7 @@ export function OptionalDropdownButton({
               onClick={() => onMainClick()}
               size={size}
               checked={open}
-              rounded={rounded}
+
               title={props['title'] ?? ''}
               aria-label={props['aria-label']}
               className="rounded-r-none"
@@ -67,7 +67,7 @@ export function OptionalDropdownButton({
             <DropDownButton
               checked={open}
               // ripple={false}
-              rounded={rounded}
+
               className="rounded-l-none"
               aria-label="Show dropdown menu"
               onClick={() => setOpen(true)}

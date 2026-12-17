@@ -24,12 +24,10 @@ import {
 } from './button'
 
 // Standard height for menu items
-export const MENU_H_CLS = 'h-7'
 
 export const DROPDOWN_MENU_ITEM_CLS = cn(
-  MENU_H_CLS,
   'flex items-center relative cursor-default select-none',
-  'gap-x-1 outline-hidden'
+  'gap-x-1 outline-hidden h-menu'
 )
 // export const BASE_DROPDOWN_CONTENT_CLS = cn(
 //   DROPDOWN_SHADOW_CLS,
@@ -200,7 +198,7 @@ export function DropdownMenuItemContent({ children }: IChildrenProps) {
 
 export function DropdownMenuItem({
   ref,
-  variant = 'app-theme',
+  variant = 'default',
   rounded = 'md',
   className,
   children,
@@ -223,7 +221,7 @@ export function DropdownMenuItem({
 export function DropdownMenuAnchorItem({
   ref,
   href,
-  variant,
+  variant = 'default',
   rounded = 'md',
   className,
   children,
@@ -256,7 +254,7 @@ export function DropdownMenuAnchorItem({
 
 export function DropdownMenuCheckboxItem({
   ref,
-  variant = 'app-theme',
+  variant = 'default',
   rounded = 'md',
   className,
   children,
@@ -388,7 +386,7 @@ DropdownMenuShortcut.displayName = 'DropdownMenuShortcut'
 
 export function DropdownMenuSubTrigger({
   ref,
-  variant = 'app-theme',
+  variant = 'default',
   rounded = 'md',
   className,
   inset,

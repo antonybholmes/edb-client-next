@@ -138,7 +138,7 @@ export function GexDialogSidePanel({
     <BaseCol className="m-1 mt-4 grow gap-y-3">
       <DialogToolbar justify="center">
         <Popover>
-          <PopoverTrigger className="font-bold text-xs flex flex-row items-center gap-x-4 w-48 justify-between hover:bg-muted/70 data-popup-open:bg-muted/70 rounded-theme p-2.5 trans-color">
+          <PopoverTrigger className="font-bold text-xs flex flex-row items-center gap-x-4 w-48 justify-between hover:bg-muted data-popup-open:bg-muted rounded-theme p-2.5 trans-color">
             <span>{`${settings.apps.gex.genome} ${technology ?? ''}`}</span>
             <ChevronUpDownIcon />
           </PopoverTrigger>
@@ -284,7 +284,7 @@ export function GexDialogSidePanel({
                   return (
                     <li
                       key={ds.id}
-                      className="group flex flex-row items-center gap-x-2 hover:bg-muted/30 px-2 py-1 rounded-theme"
+                      className="group flex flex-row items-center gap-x-2 hover:bg-muted px-2 py-1 rounded-theme"
                       data-selected={ds.id === dataset?.id}
                     >
                       <RadioGroupItem
@@ -295,9 +295,9 @@ export function GexDialogSidePanel({
                         <HardDrive
                           size={24}
                           strokeWidth={2}
-                          //className="group-data-[selected=true]:stroke-app-theme"
+                          className="text-foreground/50"
                         />
-                        <TruncateSpan className="h-8 grow">
+                        <TruncateSpan className="h-8 grow font-medium">
                           {ds.name}
                         </TruncateSpan>
                         <button

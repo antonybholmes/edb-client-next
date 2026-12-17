@@ -32,7 +32,7 @@ export function SliderWithValue({
   return (
     <VCenterRow className="gap-x-2">
       {side === 'left' && (
-        <span className="bg-muted/50 py-1 rounded-sm text-center min-w-10">
+        <span className="bg-muted py-1 rounded-sm text-center min-w-10">
           {v.toFixed(dp)}
         </span>
       )}

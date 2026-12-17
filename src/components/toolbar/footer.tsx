@@ -8,8 +8,8 @@ import { renderTab } from '../tabs/tab-provider'
 
 export const TOOLBAR_FOOTER_CLS = cn(
   CENTERED_ROW_CLS,
-  'px-2 h-7 text-xs text-alt-foreground overflow-hidden',
-  'justify-between grid grid-cols-4 shrink-0 w-full bg-body',
+  'px-2 h-footer shrink-0 text-xs text-alt-foreground overflow-hidden',
+  'justify-between grid grid-cols-4 shrink-0 w-full',
   'border-t border-transparent hover:border-border trans-color'
 )
 

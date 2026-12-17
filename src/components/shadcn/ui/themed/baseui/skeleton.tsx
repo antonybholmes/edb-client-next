@@ -58,7 +58,7 @@ export function SkeletonCard({
 
   return (
     <div
-      className={cn('bg-muted/80 overflow-hidden relative', className)}
+      className={cn('bg-muted overflow-hidden relative', className)}
       {...props}
     >
       {/* shimmer overlay */}

@@ -1,9 +1,9 @@
 import { cn } from '@/lib/shadcn-utils'
 import {
-    forwardRef,
-    type HTMLAttributes,
-    type TdHTMLAttributes,
-    type ThHTMLAttributes,
+  forwardRef,
+  type HTMLAttributes,
+  type TdHTMLAttributes,
+  type ThHTMLAttributes,
 } from 'react'
 
 const Table = forwardRef<HTMLTableElement, HTMLAttributes<HTMLTableElement>>(
@@ -65,7 +65,7 @@ const TableRow = forwardRef<
   <tr
     ref={ref}
     className={cn(
-      'border-b border-border trans-colors hover:bg-muted/50 data-[state=selected]:bg-muted/50',
+      'border-b border-border trans-colors hover:bg-muted data-[state=selected]:bg-muted',
       className
     )}
     {...props}
@@ -116,13 +116,12 @@ const TableCaption = forwardRef<
 TableCaption.displayName = 'TableCaption'
 
 export {
-    Table,
-    TableBody,
-    TableCaption,
-    TableCell,
-    TableFooter,
-    TableHead,
-    TableHeader,
-    TableRow
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
 }
-

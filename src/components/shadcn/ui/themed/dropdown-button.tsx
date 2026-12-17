@@ -6,7 +6,7 @@ export function DropDownButton({
   ripple = false,
   size = 'dropdown',
   pad = 'none',
-  rounded = 'theme',
+  rounded = 'md',
   className = '',
   children,
   ...props

@@ -42,7 +42,9 @@ export const triggerVariants = cva(
           'bg-background h-toolbar-button rounded-theme border border-border focus:border-app-theme/50 pl-2 pr-1',
           'hover:border-border data-[popup-open]:border-app-theme/50 aria-[expanded=true]:border-app-theme/50'
         ),
-        button: cn(BASE_FLAT_BUTTON_CLS, 'h-button rounded-theme'),
+        material: cn(
+          'bg-muted hover:bg-subdued data-[popup-open]:bg-muted h-7 rounded-md pl-2 pr-1'
+        ),
 
         footer: cn(BASE_FLAT_BUTTON_CLS, 'h-button-sm'),
         header: cn(BASE_FLAT_BUTTON_CLS, 'h-button-header px-2 pl-3'),
@@ -229,7 +231,7 @@ export function SelectLabel({
 
 export function SelectItem({
   ref,
-  variant = 'app-theme',
+  variant = 'default',
   rounded = 'md',
   className,
   children,
