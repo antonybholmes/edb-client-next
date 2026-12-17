@@ -57,9 +57,9 @@ export const BASE_ALT_CLS = cn(
 )
 
 export const BASE_FLAT_BUTTON_CLS = cn(
-  'hover:bg-muted/50 data-[checked=false]:hover:bg-muted/50',
-  'data-checked:bg-muted/50 data-[state=open]:bg-muted/50',
-  'aria-[expanded=true]:bg-muted/50 data-popup-open:bg-muted/50'
+  'hover:bg-muted/70 data-[checked=false]:hover:bg-muted/70',
+  'data-checked:bg-muted/70 data-[state=open]:bg-muted/70',
+  'aria-[expanded=true]:bg-muted/70 data-popup-open:bg-muted/70'
 )
 
 export const BASE_FLAT_ALT_BUTTON_CLS = cn(
@@ -120,7 +120,7 @@ export const BASE_THEME_MENU_CLS = cn(
 
 export const THEME_MENU_CLS = cn(
   BASE_THEME_MENU_CLS,
-  'data-[selected=true]:bg-muted/50 data-[selected=true]:border-border/50',
+  'data-[selected=true]:bg-muted/50 data-[selected=true]:border-border',
   'focus:text-white focus:fill-white focus:stroke-white',
   'hover:text-white hover:fill-white hover:stroke-white',
   'focus:bg-theme/50 hover:bg-theme/50 data-[popup-open]:bg-theme/50'

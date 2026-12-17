@@ -44,7 +44,6 @@ import { httpFetch } from '@/lib/http/http-fetch'
 
 import { ClientLayout } from '@/app/client-layout'
 import { useAppInfo, useEdbSettings } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { HeaderSlotPortal } from '@/components/header/header-portal'
 import { FileIcon } from '@/components/icons/computer/file-icon'
 import { BaseRow } from '@/components/layout/base-row'
@@ -440,7 +439,7 @@ function VennPage() {
   return (
     <>
       <HeaderSlotPortal>
-        <AppHeaderIcon />
+        {/* <AppHeaderIcon /> */}
         <AppInfoButton />
       </HeaderSlotPortal>
 

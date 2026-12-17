@@ -52,7 +52,6 @@ import { useGsea } from './gsea-web-store'
 
 import { ClientLayout } from '@/app/client-layout'
 import { ExtScrollCard } from '@/components/ext-scroll-card/ext-scroll-card'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { useSideTabs, useToolbarTabs } from '@/components/tabs/tab-provider'
 import { useSVG } from '@/providers/svg-provider'
 import { OptsSidebarMenu } from '../../../matcalc/data/opts-sidebar-menu'
@@ -254,7 +253,7 @@ export function GseaWebPage() {
 
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
         <Autocomplete

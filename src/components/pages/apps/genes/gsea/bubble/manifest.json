@@ -2,9 +2,9 @@
   "name": "GSEA Bubble",
   "description": "GSEA bubble plots.",
   "color": "#4169E1",
-  "version": "26.12.10.124",
+  "version": "26.12.17.126",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-12-10T23:47:49.228Z",
-  "hash": "edbb3e7dba4da2cf8941befaf944e84e5ff87e11e6fdc290194d5fcf9fa1ccb9",
-  "build": 124
+  "modified": "2026-12-17T17:58:15.193Z",
+  "hash": "303f35461b87f9a1f11c465f0db7f29d4e7c5699b9522f9a6bc37aca9534775e",
+  "build": 126
 }

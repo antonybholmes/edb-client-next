@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react'
 export function ToolbarButton({
   size = 'toolbar',
   pad = 'sm',
+  rounded = 'md',
   //pad = 'default',
   className = '',
   children,
@@ -15,7 +16,7 @@ export function ToolbarButton({
   return (
     <Button
       //variant="flat"
-      rounded="theme"
+      rounded={rounded}
       size={size}
       pad={pad}
       className={className}

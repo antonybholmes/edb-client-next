@@ -42,7 +42,6 @@ import APP_INFO from './manifest.json'
 
 import { useDialogs } from '@/components/dialogs/dialogs'
 import { ExtScrollCard } from '@/components/ext-scroll-card/ext-scroll-card'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 
 import { useAppInfo, useEdbSettings } from '@/components/edb/edb-settings'
 import { DownloadIcon } from '@/components/icons/computer/download-icon'
@@ -228,7 +227,7 @@ export function GseaBubblePage() {
     <>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
       </HeaderPortal>

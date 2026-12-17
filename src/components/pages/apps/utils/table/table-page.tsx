@@ -35,7 +35,6 @@ import { HistoryPanel } from '../../matcalc/history/history-panel'
 import { BaseCol } from '@/components/layout/base-col'
 
 import { useAppInfo } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { useSideTabs, useToolbarTabs } from '@/components/tabs/tab-provider'
@@ -164,7 +163,7 @@ export function TablePage() {
     <>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
       </HeaderPortal>

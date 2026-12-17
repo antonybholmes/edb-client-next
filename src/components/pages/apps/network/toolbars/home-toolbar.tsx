@@ -93,7 +93,7 @@ export function HomeToolbar() {
         <ToolbarCol>
           <ToolbarRow title="Width" smallTitle="W" titleCls="w-10">
             <NumericalInput
-              w="xxs"
+              w="xs"
               h="toolbar"
 
               value={settings.plot.size.w}
@@ -111,7 +111,7 @@ export function HomeToolbar() {
           </ToolbarRow>
           <ToolbarRow title="Height" smallTitle="H" titleCls="w-10">
             <NumericalInput
-              w="xxs"
+              w="xs"
               h="toolbar"
               value={settings.plot.size.h}
               placeholder="Height"

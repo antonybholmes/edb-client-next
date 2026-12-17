@@ -101,7 +101,7 @@ export function OutlookAccordionTrigger({ children }: IDivProps) {
   return (
     <button
       id={id}
-      className="flex flex-row items-center w-full text-xs font-semibold px-1 shrink-0 h-7 cursor-pointer border-t border-b border-border/50 hover:bg-muted/50 data-[state=open]:bg-muted/50"
+      className="flex flex-row items-center w-full text-xs font-semibold px-1 shrink-0 h-7 cursor-pointer border-t border-b border-border hover:bg-muted/50 data-[state=open]:bg-muted/50"
       data-state={id === selectedId ? 'open' : 'closed'}
       onClick={() => {
         onTabChange(id)

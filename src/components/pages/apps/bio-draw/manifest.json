@@ -1,10 +1,10 @@
 {
   "name": "Bio Draw",
   "description": "Biological diagrams",
-  "version": "26.12.02.574",
+  "version": "26.12.17.576",
   "copyright": "(C) ${START_YEAR:2025} Antony Holmes",
-  "modified": "2026-12-02T18:28:56.745Z",
-  "hash": "ec60e29085809265c83a03e32121ecfe96abaeeebdcf88bc2d639941a88ffdad",
-  "build": 574,
+  "modified": "2026-12-17T17:58:15.192Z",
+  "hash": "c5addbe1fbc90bb0f761f25b4a4ce95d9ac8626fca037edc349886a5faa474b3",
+  "build": 576,
   "color": "#000000"
 }

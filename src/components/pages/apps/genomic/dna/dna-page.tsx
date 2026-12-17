@@ -41,7 +41,6 @@ import { ZoomSlider } from '@/toolbar/zoom-slider'
 import { ClientLayout } from '@/app/client-layout'
 import { AssemblySelect } from '@/components/edb/assembly-select'
 import { useAppInfo } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import {
   HeaderPortal,
@@ -198,7 +197,7 @@ export function DNAPage() {
     <>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
         <></>

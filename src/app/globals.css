@@ -125,7 +125,8 @@
   --edb-primary-alt: oklch(0.37 0.03 260);
   --edb-primary-foreground: white;
 
-  --edb-theme: color-mix(in srgb, var(--color-blue-600) 70%, transparent);
+  /* --edb-theme: color-mix(in srgb, var(--color-blue-600) 70%, transparent); */
+  --edb-theme: var(--color-blue-500);
   --edb-theme-muted: oklch(74.6% 0.16 232.661);
   --edb-theme-alt: oklch(54.6% 0.245 262.881);
 
@@ -134,10 +135,10 @@
 
   --edb-shortcuts: var(--color-slate-100);
 
-  --edb-faint: var(--color-slate-100);
+  --edb-faint: var(--color-slate-50);
   --edb-muted: var(--color-slate-200);
 
-  --edb-border: var(--color-slate-300);
+  --edb-border: var(--color-slate-200);
   --edb-border-dark: var(--color-slate-400);
 
   --edb-destructive: var(--color-red-500);

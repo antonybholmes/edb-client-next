@@ -64,7 +64,6 @@ import { DownloadIcon } from '@/components/icons/computer/download-icon'
 import { useMotifSettings, type Mode } from './motifs-settings'
 
 import { useAppInfo } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { useSideTabs } from '@/components/tabs/tab-provider'
@@ -354,7 +353,7 @@ export function BioDrawPage() {
 
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
       </HeaderPortal>

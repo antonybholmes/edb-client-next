@@ -14,7 +14,7 @@ export function SettingsBlock({
       className={cn(
         'gap-y-2',
         className,
-        addBorder && 'pt-4 pb-8 border-t border-border/50'
+        addBorder && 'pt-4 pb-8 border-t border-border'
       )}
     >
       <h2 className="font-semibold text-lg">{title}</h2>

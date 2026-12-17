@@ -50,7 +50,7 @@ export function FeaturePropsPanel() {
       </Tabs>
       <OutlookTabs
         id="oncoplot-feature-props-panel"
-        className="border-t border-border/50 py-2"
+        className="border-t border-border py-2"
       />
     </BaseCol>
   )

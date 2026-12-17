@@ -112,6 +112,7 @@ export function FileMenu({
             //title="Open File Menu"
             size="xs"
             pad="sm"
+            rounded="md"
             onClick={() => onOpenChange?.(true)}
           >
             <span data-checked={present(open)} aria-label={TEXT_FILE}>

@@ -30,14 +30,17 @@ export const CenteredCardContainer = forwardRef<
 ))
 CenteredCardContainer.displayName = 'CenteredCardContainer'
 
-export const variants = cva('border border-border/50', {
+export const variants = cva('flex border border-border', {
   variants: {
     variant: {
-      default: 'bg-background min-p-3',
+      default: 'bg-background',
       content: 'bg-white min-p-2',
       simple: 'bg-background',
     },
-
+    pad: {
+      none: '',
+      toolbar: 'px-1.5 py-1',
+    },
     gap: {
       default: 'gap-y-4',
       lg: 'gap-y-6',
@@ -48,21 +51,28 @@ export const variants = cva('border border-border/50', {
     rounded: {
       sm: 'rounded-sm',
       lg: 'rounded-lg',
-      xl: 'rounded-xl',
+      theme: 'rounded-theme',
       '2xl': 'rounded-2xl',
       none: '',
     },
     shadow: {
+      xs: 'shadow-xs',
       sm: 'shadow-sm',
       xl: 'shadow-xl',
       none: '',
+    },
+    direction: {
+      row: 'flex-row',
+      col: 'flex-col',
     },
   },
   defaultVariants: {
     variant: 'default',
     gap: 'default',
-    rounded: 'xl',
-    shadow: 'sm',
+    pad: 'none',
+    rounded: 'theme',
+    shadow: 'xs',
+    direction: 'col',
   },
 })
 
@@ -71,12 +81,22 @@ export function Card({
   gap,
   rounded,
   shadow,
+  pad,
+  direction,
   className,
   ...props
 }: IDivProps & VariantProps<typeof variants>) {
   return (
-    <BaseCol
-      className={variants({ variant, gap, rounded, shadow, className })}
+    <div
+      className={variants({
+        variant,
+        gap,
+        rounded,
+        shadow,
+        direction,
+        pad,
+        className,
+      })}
       {...props}
     />
   )

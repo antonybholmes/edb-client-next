@@ -100,7 +100,7 @@ export const dialogBodyVariants = cva('', {
     bodyVariant: {
       default: 'px-5',
       opaque: 'bg-background',
-      card: 'mx-5 p-5 bg-background rounded-card border border-border/50',
+      card: 'mx-5 p-5 bg-background rounded-card border border-border',
     },
   },
   defaultVariants: {
@@ -112,7 +112,7 @@ export const dialogFooterVariants = cva('', {
   variants: {
     footerVariant: {
       default: 'p-5 pt-10',
-      line: 'mt-10 mx-5 py-5 border-t border-border/50',
+      line: 'mt-10 mx-5 py-5 border-t border-border',
       opaque: 'bg-background',
     },
   },

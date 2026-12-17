@@ -15,7 +15,7 @@ export const textareaVariants = cva(TEXTAREA_GROUP_CLS, {
   variants: {
     variant: {
       default:
-        'bg-background border border-border/50 rounded-theme hover:border-ring overflow-hidden p-1',
+        'bg-background border border-border rounded-theme hover:border-ring overflow-hidden p-1',
       dialog:
         'bg-background border border-border rounded-theme hover:border-ring shadow-sm p-3',
       underline:

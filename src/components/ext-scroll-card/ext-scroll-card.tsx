@@ -105,7 +105,7 @@ function _ExtScrollCard({
   return (
     <BaseCol className={cn('grow h-full', className)}>
       <div
-        className="bg-background rounded-t-xl border-t border-l border-r border-border/50 mr-4"
+        className="bg-background rounded-t-xl border-t border-l border-r border-border mr-4"
         style={{
           paddingTop: padding,
           paddingLeft: padding,
@@ -118,7 +118,7 @@ function _ExtScrollCard({
       <BaseRow className="grow">
         <BaseCol className="grow">
           <BaseCol
-            className="grow bg-background border-l border-r border-b border-border/50 rounded-b-xl"
+            className="grow bg-background border-l border-r border-b border-border rounded-b-xl"
             style={{
               paddingLeft: padding,
               paddingRight: padding,

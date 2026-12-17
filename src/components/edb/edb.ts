@@ -35,6 +35,7 @@ export interface IBasicEdbUser {
   username: string
   email: string
   name: string
+  timezone?: string
   pictureUrl?: string
   groups: IRBACGroup[]
   authProviders: IAuthProvider[]
@@ -47,6 +48,7 @@ export const DEFAULT_BASIC_EDB_USER: IBasicEdbUser = {
   name: '',
   groups: [],
   authProviders: [],
+  timezone: 'UTC',
 }
 
 // Adds properties obtained from querying the edb server

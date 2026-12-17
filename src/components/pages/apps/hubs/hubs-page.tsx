@@ -17,7 +17,6 @@ import { Autocomplete, AutocompleteLi } from '@/components/autocomplete'
 import { AssemblySelect } from '@/components/edb/assembly-select'
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
 import { useAppInfo, useEdbSettings } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { IndexArrowIcon } from '@/components/icons/index-arrow-icon'
@@ -160,7 +159,7 @@ export function HubsPage() {
             <AccordionItem
               key={institution}
               value={institution}
-              className="bg-background rounded-card border border-border/50"
+              className="bg-background rounded-card border border-border"
             >
               <AccordionTrigger variant="none" className="p-4">
                 {institution}
@@ -171,7 +170,7 @@ export function HubsPage() {
                   .map((platform) => {
                     return (
                       <BaseCol
-                        className="gap-y-2 border-t border-border/50 p-4"
+                        className="gap-y-2 border-t border-border p-4"
                         key={platform}
                       >
                         <h2 className=" text-lg">{platform}</h2>
@@ -238,7 +237,7 @@ export function HubsPage() {
     <ShortcutLayout signInRequired={false}>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
 

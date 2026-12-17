@@ -6,6 +6,7 @@ export function ToolbarIconButton({
   variant = 'flat',
   pad = 'none',
   aspect = 'icon',
+  rounded = 'md',
   className = '',
   children,
   ...props
@@ -17,6 +18,7 @@ export function ToolbarIconButton({
       size="toolbar"
       pad={pad}
       aspect={aspect}
+      rounded={rounded}
       className={className}
       {...props}
     >

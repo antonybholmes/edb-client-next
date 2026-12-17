@@ -19,18 +19,18 @@ type HelpWidgetStore = {
   toggle: () => void
 }
 
-export const useHelpWidgetStore = create<HelpWidgetStore>(set => ({
+export const useHelpWidgetStore = create<HelpWidgetStore>((set) => ({
   isOpen: false,
   url: '',
   open: () => set({ isOpen: true }),
   openHelp: (url: string) => set({ isOpen: true, url: url }),
   close: () => set({ isOpen: false }),
-  toggle: () => set(state => ({ isOpen: !state.isOpen })),
+  toggle: () => set((state) => ({ isOpen: !state.isOpen })),
 }))
 
 export function HelpWidget() {
   const { isOpen, url, close } = useHelpWidgetStore(
-    useShallow(state => ({
+    useShallow((state) => ({
       url: state.url,
       isOpen: state.isOpen,
       close: state.close,
@@ -40,7 +40,7 @@ export function HelpWidget() {
   if (!isOpen || url === '') return null
 
   return createPortal(
-    <BaseCol className="fixed bottom-8 right-4 min-w-100 w-1/5 min-h-50 h-2/3 bg-background border border-border/50 rounded-xl shadow-xl z-(--z-modal) overflow-hidden">
+    <BaseCol className="fixed bottom-8 right-4 min-w-100 w-1/5 min-h-50 h-2/3 bg-background border border-border rounded-xl shadow-xl z-(--z-modal) overflow-hidden">
       <VCenterRow className="justify-between p-2 pl-3">
         <VCenterRow className="gap-x-2">
           <span className="font-bold">{TEXT_HELP}</span>

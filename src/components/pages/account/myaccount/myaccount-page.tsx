@@ -1,11 +1,8 @@
 'use client'
 
 import {
-  EMAIL_PATTERN,
-  NAME_PATTERN,
   TEXT_EMAIL_ERROR,
   TEXT_USERNAME_REQUIRED,
-  USERNAME_PATTERN,
 } from '@/layouts/signin-layout'
 
 import {
@@ -17,6 +14,7 @@ import {
 } from '@/components/edb/edb'
 
 import {
+  ComponentProps,
   ReactNode,
   useEffect,
   useRef,
@@ -24,50 +22,36 @@ import {
   type BaseSyntheticEvent,
 } from 'react'
 
-import { FormInputError } from '@/components/input-error'
-import {
-  Form,
-  FormField,
-  FormItem,
-} from '@/components/shadcn/ui/themed/baseui/form'
+import { FormField, FormItem } from '@/components/shadcn/ui/themed/baseui/form'
 import { VCenterRow } from '@/layout/v-center-row'
 import { Button } from '@/themed/baseui/button'
 
-import { Label } from '@/components/shadcn/ui/themed/baseui/label'
 import { Input } from '@/themed/baseui/input'
 
-import { SIGNIN_METHOD_MAP, useEdbAuth } from '@/components/edb/auth/edb-auth'
+import { useEdbAuth } from '@/components/edb/auth/edb-auth'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { csfrHeaders } from '@/lib/http/urls'
 
 import { useForm, UseFormReturn } from 'react-hook-form'
 
-import { IS_DEV_MODE, TEXT_SAVE, TEXT_SIGNED_IN } from '@/consts'
-import { ReloadIcon } from '@/icons/reload-icon'
-import { Textarea } from '@/themed/textarea'
+import { IS_DEV_MODE } from '@/consts'
 
 import { ClientLayout } from '@/app/client-layout'
 import { textJoin } from '@/lib/text/text'
 
-import { ScrollAccordion } from '@/components/shadcn/ui/themed/baseui/accordion'
-import { SettingsAccordionItem } from '@/dialogs/settings/settings-dialog'
 import { CenterLayout } from '@/layouts/center-layout'
 
 import { useDialogs } from '@/components/dialogs/dialogs'
-import {
-  fetchCSRFTokenFromServer,
-  getCSRFToken,
-} from '@/components/edb/auth/csrf'
-import { flattenRoles } from '@/components/edb/rbac'
+import { getCSRFToken } from '@/components/edb/auth/csrf'
+import { flattenRoles, IRBACGroup } from '@/components/edb/rbac'
 import { BaseCol } from '@/components/layout/base-col'
 import { Card } from '@/components/shadcn/ui/themed/card'
-import { IconButton } from '@/themed/icon-button'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format } from 'date-fns'
-import { formatInTimeZone } from 'date-fns-tz'
-import { Camera, Check, Copy, Edit3, User } from 'lucide-react'
+import { Boxes, Calendar, Camera, Edit3, Globe, Key, User } from 'lucide-react'
 import z from 'zod'
-import { PasswordCard } from './password-card'
+import { CodeBlock } from './code-block'
+import { getCurrentShortOffset, getCurrentTimeZoneShortName } from './timezone'
 
 export const UserFormSchema = z.object({
   id: z.string(),
@@ -118,9 +102,12 @@ export const UserFormSchema = z.object({
 
   isLocked: z.boolean(),
   apiKeys: z.array(z.string()),
+  createdAt: z.string().optional(),
+  updatedAt: z.string().optional(),
+  timezone: z.string().optional(),
 })
 
-type UserFormValues = z.infer<typeof UserFormSchema>
+type UserFormValue = z.infer<typeof UserFormSchema>
 
 export function MyAccountPage() {
   const btnRef = useRef<HTMLButtonElement>(null)
@@ -128,8 +115,6 @@ export function MyAccountPage() {
   const { open: openDialog } = useDialogs()
 
   const [isEditing, setIsEditing] = useState(false)
-
-  const [copiedId, setCopiedId] = useState(false)
 
   const { session, refreshSession, fetchAccessToken } = useEdbAuth()
 
@@ -152,7 +137,7 @@ export function MyAccountPage() {
 
   const [accessToken, setAccessToken] = useState('')
 
-  const form = useForm<UserFormValues>({
+  const form = useForm<UserFormValue>({
     resolver: zodResolver(UserFormSchema),
     defaultValues: {
       ...DEFAULT_EDB_USER,
@@ -206,12 +191,6 @@ export function MyAccountPage() {
   function handleCancel() {
     //setFormData(profile)
     setIsEditing(false)
-  }
-
-  function handleCopyId() {
-    navigator.clipboard.writeText(form.getValues('id'))
-    setCopiedId(true)
-    setTimeout(() => setCopiedId(false), 2000)
   }
 
   async function updateRemoteUser(username: string, name: string) {
@@ -366,75 +345,147 @@ export function MyAccountPage() {
         </Card>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
-          <Card className="p-6 col-span-2">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <DetailField
-                form={form}
-                isEditing={isEditing}
-                icon={<User className="w-4 h-4 text-slate-400" />}
-                label={'Name'}
-                value={form.getValues('name')}
-                inputValue={form.getValues('name')}
-                onChange={function (value: string): void {
-                  throw new Error('Function not implemented.')
-                }}
-                name={'name'}
-              />
+          <BaseCol className="gap-6 col-span-2">
+            <Card className="p-6">
+              <div className="border-b border-border pb-4">
+                <h3 className="text-base font-semibold">
+                  Personal Information
+                </h3>
+                <p className="text-xs text-foreground/50 mt-0.5">
+                  Your public display details and primary contact methods.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={<User className="w-4 h-4 text-foreground/50" />}
+                  label={'Name'}
 
-              <DetailField
-                form={form}
-                isEditing={isEditing}
-                icon={
-                  <span className="text-foreground/50 text-sm font-medium">
-                    @
-                  </span>
-                }
-                label={'Username'}
-                value={form.getValues('username')}
-                inputValue={form.getValues('username')}
-                onChange={function (value: string): void {
-                  throw new Error('Function not implemented.')
-                }}
-                name={'username'}
-              />
-            </div>
-          </Card>
+                  name={'name'}
+                />
+
+                <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={
+                    <span className="text-foreground/50 text-sm font-medium">
+                      @
+                    </span>
+                  }
+                  label={'Username'}
+
+                  name={'username'}
+                />
+
+                <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={
+                    <span className="text-foreground/50 text-sm font-medium">
+                      @
+                    </span>
+                  }
+                  label={'Email'}
+
+                  name={'email'}
+                />
+
+                <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={<Boxes className="w-4 h-4 text-foreground/50" />}
+                  label={'Groups'}
+                  formatField={(v) =>
+                    textJoin(
+                      (v as { name: string }[])
+                        .map((group) => group.name)
+                        .sort()
+                    )
+                  }
+
+                  name={'groups'}
+                />
+
+                <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={<Boxes className="w-4 h-4 text-foreground/50" />}
+                  label={'Roles'}
+                  formatField={(v) => textJoin(flattenRoles(v as IRBACGroup[]))}
+                  name={'groups'}
+                />
+
+                <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={<Globe className="w-4 h-4 text-foreground/50" />}
+                  label={'Timezone'}
+
+                  formatField={(v) =>
+                    `${getCurrentTimeZoneShortName(v as string)} (${getCurrentShortOffset(v as string)})`
+                  }
+                  name={'timezone'}
+                />
+
+                <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={<Key className="w-4 h-4 text-foreground/50" />}
+                  formatField={(v) => (v ? 'Locked' : 'Unlocked')}
+                  label={'Account Status'}
+                  name={'isLocked'}
+                />
+              </div>
+            </Card>
+          </BaseCol>
 
           <Card className="p-6">
-            <h3 className="text-base font-semibold text-slate-900">
-              Account Metadata
-            </h3>
+            <h3 className="text-base font-semibold">Account Metadata</h3>
 
             <div>
-              <span className="block text-xs font-medium uppercase tracking-wider text-foreground/50 mb-1.5">
-                User ID
-              </span>
-              <div className="flex items-center justify-between bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">
-                <code className="text-xs font-mono">
-                  {form.getValues('id')}
-                </code>
-                <button
-                  type="button"
-                  onClick={handleCopyId}
-                  className="text-foreground/50 hover:text-foreground  trans-color cursor-pointer"
-                  title="Copy User ID"
-                >
-                  {copiedId ? (
-                    <Check className="w-4 h-4 text-emerald-600" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
+              <Label>User ID</Label>
+              <CodeBlock text={form.getValues('id')} title="Copy User ID" />
+            </div>
+
+            {IS_DEV_MODE && (
+              <BaseCol>
+                <Label htmlFor="accessToken">Access Token</Label>
+
+                <CodeBlock text={accessToken} title="Copy Access Token" />
+              </BaseCol>
+            )}
+
+            {IS_DEV_MODE && (
+              <BaseCol>
+                <Label htmlFor="csrfToken">CSRF Token</Label>
+
+                <CodeBlock text={csrf} title="Copy CSRF Token" />
+              </BaseCol>
+            )}
+
+            <div className="flex items-start gap-3">
+              <Calendar className="w-4 h-4 text-foreground/50 mt-0.5" />
+              <div>
+                <span className="block text-xs font-medium uppercase tracking-wider text-foreground/50">
+                  Member Since
+                </span>
+                <span className="text-sm font-medium mt-0.5 block">
+                  {format(
+                    form.getValues('createdAt')
+                      ? new Date(form.getValues('createdAt'))
+                      : new Date(),
+                    'MMM dd, yyyy'
                   )}
-                </button>
+                </span>
               </div>
             </div>
           </Card>
         </div>
 
-        <ScrollAccordion
+        {/* <ScrollAccordion
           value={tabs}
-          //variant={variant}
-          // if user species onChange, let them handle which
-          // accordions are open, otherwise we'll do it internally
+
           onValueChange={(v) => setTabs(v as string[])}
           className="w-9/10 xl:w-2/3"
           variant="settings"
@@ -454,14 +505,6 @@ export function MyAccountPage() {
                       control={form.control}
                       name="name"
                       rules={{
-                        // required: {
-                        //   value: true,
-                        //   message: TEXT_NAME_REQUIRED,
-                        // },
-                        // minLength: {
-                        //   value: 1,
-                        //   message: TEXT_NAME_REQUIRED,
-                        // },
                         pattern: {
                           value: NAME_PATTERN,
                           message: 'This does not seem like a valid name',
@@ -725,22 +768,6 @@ export function MyAccountPage() {
                 {TEXT_SAVE}
               </Button>
             </VCenterRow>
-
-            {/* <CardFooter>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-center w-full">
-                <div></div>
-                <div className="col-span-1">
-                   <Button
-                    variant="theme"
-                    size="lg"
-                    //className="w-full"
-                    onClick={() => btnRef.current?.click()}
-                  >
-                    Save Changes
-                  </Button> 
-                </div>
-              </div>
-            </CardFooter> */}
           </SettingsAccordionItem>
 
           <SettingsAccordionItem title="Password">
@@ -799,7 +826,7 @@ export function MyAccountPage() {
               </VCenterRow>
             )}
           </SettingsAccordionItem>
-        </ScrollAccordion>
+        </ScrollAccordion> */}
       </BaseCol>
     </CenterLayout>
   )
@@ -808,56 +835,57 @@ export function MyAccountPage() {
 function DetailField({
   icon,
   label,
-  value,
+
   isEditing,
   form,
-  inputValue,
-  onChange,
+
   type = 'text',
+  formatField,
   name,
 }: {
   icon: ReactNode
   label: string
-  value: string
+
   isEditing: boolean
-  form: UseFormReturn<UserFormValues>
-  inputValue: string
-  onChange: (value: string) => void
+  form: UseFormReturn<UserFormValue>
+  formatField?: (value: UserFormValue[keyof UserFormValue]) => string
+
   type?: string
-  name: keyof UserFormValues
+  name: keyof UserFormValue
 }) {
   return (
-    <BaseCol className="gap-y-1">
-      <Label
-        className="flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-foreground/50"
-        htmlFor={name}
-      >
+    <BaseCol className="gap-y-1 text-xs">
+      <Label htmlFor={name}>
         {icon}
         {label}
       </Label>
       <FormField
         control={form.control}
         name={name}
-        render={({ field }) => (
-          <FormItem>
-            {isEditing ? (
-              <Input
-                id={name}
-                //variant="underline"
-                value={field.value.toString()}
-                placeholder="Account ID"
-                readOnly
-              />
-            ) : (
-              <p className="text-sm font-medium text-slate-900">{value}</p>
-            )}
-          </FormItem>
-        )}
+        render={({ field }) => {
+          console.log(field.value, name)
+          const value = formatField?.(field.value) ?? field.value.toString()
+          return (
+            <FormItem>
+              {isEditing ? (
+                <Input
+                  id={name}
+                  //variant="underline"
+                  value={value}
+                  placeholder="Account ID"
+                  readOnly
+                />
+              ) : (
+                <p className="text-sm font-medium">{value}</p>
+              )}
+            </FormItem>
+          )
+        }}
       />
     </BaseCol>
 
     // <div>
-    //   <label className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-slate-400 mb-1.5">
+    //   <label className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-foreground/50 mb-1.5">
     //     {icon}
     //     {label}
     //   </label>
@@ -872,6 +900,17 @@ function DetailField({
     //     <p className="text-sm font-medium text-slate-900">{value}</p>
     //   )}
     // </div>
+  )
+}
+
+export function Label({ children, ...props }: ComponentProps<'label'>) {
+  return (
+    <label
+      className="flex items-center h-5 gap-1 text-xs font-medium uppercase tracking-wider text-foreground/50"
+      {...props}
+    >
+      {children}
+    </label>
   )
 }
 

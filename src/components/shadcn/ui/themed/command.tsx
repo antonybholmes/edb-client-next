@@ -47,7 +47,7 @@ const CommandInput = forwardRef<
   ComponentRef<typeof CommandPrimitive.Input>,
   ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...props }, ref) => (
-  <VCenterRow className="gap-x-2 border border-border/50 px-3 bg-background mt-1 mb-2 rounded-theme">
+  <VCenterRow className="gap-x-2 border border-border px-3 bg-background mt-1 mb-2 rounded-theme">
     <SearchIcon className="shrink-0 opacity-50" />
     <CommandPrimitive.Input
       ref={ref}

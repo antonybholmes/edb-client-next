@@ -62,7 +62,7 @@ export function InfoPage({ children }: IChildrenProps) {
 
           className="w-9/10 md:w-3/4 lg:w-1/2 2xl:w-1/3 mx-auto gap-y-12 mt-16"
         >
-          <Card className="text-sm w-full" shadow="xl" rounded="2xl">
+          <Card className="text-sm w-full p-6" shadow="xl" rounded="2xl">
             <VCenterRow className="gap-x-4 pt-2">
               <BaseImage
                 src="/favicon.svg"

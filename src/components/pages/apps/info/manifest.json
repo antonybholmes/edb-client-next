@@ -1,9 +1,9 @@
 {
   "name": "Info",
   "description": "Information about Experiments web client.",
-  "version": "26.12.16.116",
+  "version": "26.12.17.118",
   "copyright": "(C) ${START_YEAR:2023} Antony Holmes",
-  "modified": "2026-12-16T18:46:52.990Z",
-  "hash": "ba9a374f6cc6d2f9f20d3cf42ead04912908a90a738325edadbe8d433286e935",
-  "build": 116
+  "modified": "2026-12-17T17:58:15.195Z",
+  "hash": "250a805360f07575c8d2b59c56656a50e0970724667320d52e8910915151f359",
+  "build": 118
 }

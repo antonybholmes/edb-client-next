@@ -1,8 +1,8 @@
 import { cn } from '@/lib/shadcn-utils'
 import {
-    CENTERED_ROW_CLS,
-    FOCUS_INSET_RING_CLS,
-    ICON_BUTTON_CLS,
+  CENTERED_ROW_CLS,
+  FOCUS_INSET_RING_CLS,
+  ICON_BUTTON_CLS,
 } from '@/theme'
 import * as TogglePrimitive from '@radix-ui/react-toggle'
 import { cva, type VariantProps } from 'class-variance-authority'
@@ -18,7 +18,7 @@ export const toggleVariants = cva(TOGGLE_CLS, {
     variant: {
       default: cn(
         CENTERED_ROW_CLS,
-        'hover:bg-muted/50 data-[state=on]:bg-muted border border-transparent data-[state=on]:border-border/50'
+        'hover:bg-muted/50 data-[state=on]:bg-muted border border-transparent data-[state=on]:border-border'
       ),
       outline:
         'border border-transparent bg-transparent data-[state=on]:font-semibold text-xs data-[state=on]:bg-background data-[state=on]:shadow-xs data-[state=on]:border-border/75 rounded-theme overflow-hidden',

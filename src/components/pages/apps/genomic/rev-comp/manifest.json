@@ -2,9 +2,9 @@
   "name": "Rev Comp",
   "description": "Reverse Complement DNA.",
   "color": "#808080",
-  "version": "26.12.08.640",
+  "version": "26.12.17.642",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-12-08T21:56:53.814Z",
-  "hash": "34317d696c676a7960a18d145f6e4e97deed28e6796df60d887024501e7db54c",
-  "build": 640
+  "modified": "2026-12-17T17:58:15.194Z",
+  "hash": "ac520df192abb32caf67a4b74bd18f604dda192ffdc13b28397d097d1a9b5a12",
+  "build": 642
 }

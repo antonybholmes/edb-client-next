@@ -3,9 +3,9 @@
   "abbr": "Dna",
   "description": "Get DNA sequences",
   "color": "#FF4500",
-  "version": "26.12.08.842",
+  "version": "26.12.17.844",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-12-08T21:56:53.812Z",
-  "hash": "7b4b6aa2abf50c4d6b17e7f7b7ff3b6c54de1d48a7f974389f5b50654a53e8ef",
-  "build": 842
+  "modified": "2026-12-17T17:58:15.194Z",
+  "hash": "e02f8f2318c8b39aaf2c7eded74de6c5fb6494dc7585b919d909fb0089dc9233",
+  "build": 844
 }

@@ -35,11 +35,11 @@ export const triggerVariants = cva(
     variants: {
       variant: {
         default: cn(
-          'bg-background pl-1.5 pr-0.5 stroke-foreground border border-border/50 hover:border-app-theme/50',
-          'data-[popup-open]:border-app-theme/50 placeholder:text-foreground/50 rounded-theme min-h-8'
+          'bg-background pl-2 pr-1 stroke-foreground border border-border hover:border-app-theme/50',
+          'data-[popup-open]:border-app-theme/50 placeholder:text-foreground/50 rounded-theme min-h-8.5'
         ),
         toolbar: cn(
-          'bg-background h-toolbar-button rounded-theme border border-border/50 focus:border-app-theme/50 pl-2 pr-1',
+          'bg-background h-toolbar-button rounded-theme border border-border focus:border-app-theme/50 pl-2 pr-1',
           'hover:border-border data-[popup-open]:border-app-theme/50 aria-[expanded=true]:border-app-theme/50'
         ),
         button: cn(BASE_FLAT_BUTTON_CLS, 'h-button rounded-theme'),
@@ -183,7 +183,7 @@ export function SelectContent({
         // className={cn(
         //   ROUNDED_MD_CLS,
         //   GLASS_CLS,
-        //   'relative z-modal z-(--z-modal) min-w-48 max-h-96 overflow-hidden border border-border/50 text-popover-foreground',
+        //   'relative z-modal z-(--z-modal) min-w-48 max-h-96 overflow-hidden border border-border text-popover-foreground',
         //   'shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
         //   'data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
         //   'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2',
@@ -230,7 +230,7 @@ export function SelectLabel({
 export function SelectItem({
   ref,
   variant = 'app-theme',
-  rounded = 'theme',
+  rounded = 'md',
   className,
   children,
   ...props

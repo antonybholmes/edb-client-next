@@ -33,13 +33,13 @@ export const DROPDOWN_MENU_ITEM_CLS = cn(
 )
 // export const BASE_DROPDOWN_CONTENT_CLS = cn(
 //   DROPDOWN_SHADOW_CLS,
-//   'rounded-theme border border-border/50'
+//   'rounded-theme border border-border'
 // )
 
 //export const DROPDOWN_CONTENT_CLS = cn(GLASS_CLS, BASE_DROPDOWN_CONTENT_CLS)
 
 export const DROPDOWN_MENU_CONTENT_CLS = cn(
-  'rounded-lg border border-border/50 shadow-xl',
+  'rounded-theme border border-border shadow-xl',
   'flex flex-col text-xs min-h-0'
   // 'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
   // 'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
@@ -149,6 +149,7 @@ export const dropdownMenuItemVariants = cva(DROPDOWN_MENU_ITEM_CLS, {
     },
     rounded: {
       sm: 'rounded-sm',
+      md: 'rounded-md',
       theme: 'rounded-theme',
     },
     defaultVariants: {
@@ -161,7 +162,7 @@ export const dropdownMenuItemVariants = cva(DROPDOWN_MENU_ITEM_CLS, {
 export function BaseDropdownMenuItem({
   ref,
   variant,
-  rounded = 'theme',
+  rounded = 'md',
   className,
   children,
   ...props
@@ -200,7 +201,7 @@ export function DropdownMenuItemContent({ children }: IChildrenProps) {
 export function DropdownMenuItem({
   ref,
   variant = 'app-theme',
-  rounded = 'theme',
+  rounded = 'md',
   className,
   children,
   ...props
@@ -223,7 +224,7 @@ export function DropdownMenuAnchorItem({
   ref,
   href,
   variant,
-  rounded = 'theme',
+  rounded = 'md',
   className,
   children,
   ...props
@@ -256,7 +257,7 @@ export function DropdownMenuAnchorItem({
 export function DropdownMenuCheckboxItem({
   ref,
   variant = 'app-theme',
-  rounded = 'theme',
+  rounded = 'md',
   className,
   children,
   checked = false,
@@ -333,7 +334,7 @@ export function LineSeparator({
   return (
     <hr
       ref={ref}
-      className={cn('my-1 border-t border-border/50', className)}
+      className={cn('my-1 border-t border-border', className)}
       {...props}
     />
   )
@@ -388,7 +389,7 @@ DropdownMenuShortcut.displayName = 'DropdownMenuShortcut'
 export function DropdownMenuSubTrigger({
   ref,
   variant = 'app-theme',
-  rounded = 'theme',
+  rounded = 'md',
   className,
   inset,
   children,

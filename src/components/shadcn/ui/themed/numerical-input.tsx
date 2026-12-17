@@ -2,8 +2,6 @@ import { VCenterCol } from '@/components/layout/v-center-col'
 import { VCenterRow } from '@/components/layout/v-center-row'
 import { SvgBase } from '@/components/plot/svg-base'
 import { SvgPath } from '@/components/plot/svg-path'
-import { useDebounce } from '@/hooks/debounce'
-import { useUpdateEffect } from '@/hooks/update-effect'
 import { clamp } from '@/lib/math/clamp'
 import { cn } from '@/lib/shadcn-utils'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -89,14 +87,18 @@ export function NumericalInput({
   // spinner, and then debounce the updates to the outside
   const numValue = useRef<number>(value)
 
-  const [textValue, setTextValue] = useState<string>('')
+  // The internal text value of the input
+  const [text, setText] = useState<string>(value.toString())
+
+  // The textual representation of the number, including any suffix
+  const [numAsTextValue, setNumTextValue] = useState<string>('')
 
   const suffixRegex = useMemo(() => new RegExp(`${suffix}$`), [suffix])
 
   // debounce the text value, so we don't call onNumChange too frequently as user types
-  const debouncedTextValue = useDebounce(textValue, {
-    delayMs: 1000,
-  })
+  // const debouncedTextValue = useDebounce(textValue, {
+  //   delayMs: 1000,
+  // })
 
   function _clampValue(v: number): number {
     if (limit?.length === 2) {
@@ -107,10 +109,12 @@ export function NumericalInput({
   }
 
   /**
-   * Formats the number to the correct number of decimal places and removes trailing zeros if requested.
+   * Formats the number to the correct number of decimal places
+   * and removes trailing zeros if requested.
+   *
    * @param v
    */
-  function _setShowValue(v: number) {
+  function _formatTextValue(v: number) {
     let formattedValue = dp > -1 ? v.toFixed(dp) : v.toString()
 
     if (removeTrailingZeros && dp > 0) {
@@ -119,11 +123,11 @@ export function NumericalInput({
 
     formattedValue += suffix
 
-    if (formattedValue === textValue) {
+    if (formattedValue === numAsTextValue) {
       return
     }
 
-    setTextValue(formattedValue)
+    setNumTextValue(formattedValue)
   }
 
   // const debouncedNumValue = useDebounce(numValue, {
@@ -135,24 +139,24 @@ export function NumericalInput({
   useEffect(() => {
     const v = _clampValue(value)
 
-    _setShowValue(v)
+    _formatTextValue(v)
     numValue.current = v
   }, [value])
 
   // the internal number value is clamped to the limit
   //const _n = useRef(Number(value) || limit?.[0] || 0)
 
-  useUpdateEffect(() => {
-    if (debouncedTextValue === '') {
-      return
-    }
+  // useUpdateEffect(() => {
+  //   if (debouncedTextValue === '') {
+  //     return
+  //   }
 
-    _onChange(debouncedTextValue)
-  }, [debouncedTextValue])
+  //   _onChange(debouncedTextValue)
+  // }, [debouncedTextValue])
 
   const ariaLabel = props['aria-label'] ?? title ?? 'Numerical input'
 
-  function _onChange(text: string, triggerChanged: boolean = false) {
+  function _onTextChanged(text: string) {
     // remove commas for thousands separators, since they interfere with parsing
     let v = Number(text.replaceAll(',', ''))
 
@@ -166,17 +170,16 @@ export function NumericalInput({
 
     v = _clampValue(v)
 
-    _setShowValue(v) // ensure value is formatted correctly as user types
+    _formatTextValue(v) // ensure value is formatted correctly as user types
 
+    // only trigger updates if the value is different from the last value we sent to the parent
     if (v !== value) {
-      // only trigger updates if the value is different from the last value we sent to the parent
+      // since user entered some text, update the internal number value
       numValue.current = v
 
       onNumChange?.(v)
 
-      if (triggerChanged) {
-        onNumChanged?.(v)
-      }
+      onNumChanged?.(v)
     }
   }
 
@@ -187,7 +190,7 @@ export function NumericalInput({
     // but since this value is debounced, the onNumChange/onNumChanged callbacks won't be called until
     // user releases the button or stops typing for a moment.
 
-    _setShowValue(numValue.current)
+    _formatTextValue(numValue.current)
   }
 
   function startUpdating(delta: number) {
@@ -211,9 +214,9 @@ export function NumericalInput({
     // so the rest of the ui can respond
     //_onNumChanged(numValue.current)
 
-    const v = numValue.current
-    _setShowValue(v) // ensure value is formatted correctly after user finishes changing
-    onNumChanged?.(v)
+    //const v = numValue
+    //_formatTextValue(v) // ensure value is formatted correctly after user finishes changing
+    onNumChanged?.(numValue.current)
   }
 
   const handleKeyDown = (event: React.KeyboardEvent, delta: number) => {
@@ -233,11 +236,19 @@ export function NumericalInput({
   }
 
   return (
-    <VCenterRow className="gap-x-0.5" data-disabled={disabled}>
+    <VCenterRow
+      className="gap-x-0.5"
+      data-disabled={disabled}
+      onBlur={() => {
+        console.log('Input lost focus', text)
+        // Trigger text change handling when the input loses focus
+        _onTextChanged(text)
+      }}
+    >
       <Input
         id={id}
         name={name}
-        value={textValue}
+        value={numAsTextValue}
         type="number"
         h={h}
         step={step}
@@ -248,13 +259,12 @@ export function NumericalInput({
         className={className}
         variant={variant}
         inputCls="text-right"
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') {
-            _onChange(e.currentTarget.value, true)
-          }
+        onTextChange={setText}
+        onTextChanged={(v) => {
+          _onTextChanged(v)
         }}
 
-        onTextChange={setTextValue}
+        //onTextChange={setTextValue}
         placeholder={placeholder}
 
         aria-label={ariaLabel}

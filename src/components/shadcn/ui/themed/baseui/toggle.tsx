@@ -6,18 +6,18 @@ import { type ComponentProps } from 'react'
 
 const TOGGLE_CLS = cn(
   FOCUS_INSET_RING_CLS,
-  'flex disabled:pointer-events-none disabled:opacity-50 trans-color overflow-hidden truncate'
+  'flex items-center justify-center disabled:pointer-events-none disabled:opacity-50 trans-color overflow-hidden truncate'
 )
 
 export const toggleVariants = cva(TOGGLE_CLS, {
   variants: {
     variant: {
-      default: cn('hover:bg-muted/50 data-pressed:bg-muted/70'),
+      default: cn('hover:bg-muted/70 data-pressed:bg-muted'),
       outline:
         'border-2 border-transparent text-xs data-pressed:bg-app-theme/5 data-pressed:border-app-theme/50 hover:border-app-theme/25 rounded-theme items-center justify-center flex gap-2',
       gray: 'border border-transparent bg-transparent data-[state=off]:hover:bg-faint text-xs data-pressed:bg-faint data-pressed:border-border',
       'app-theme': cn(
-        'flex items-center justify-center gap-1',
+        'gap-1',
         'overflow-hidden text-xs aria-[pressed=false]:hover:bg-app-theme/10 data-pressed:bg-app-theme/50 data-pressed:font-semibold data-pressed:text-white/90'
       ),
       group:

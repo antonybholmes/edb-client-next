@@ -45,7 +45,6 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 import { AssemblySelect } from '@/components/edb/assembly-select'
 import { useAppInfo, useEdbSettings } from '@/components/edb/edb-settings'
 import { ExtScrollCard } from '@/components/ext-scroll-card/ext-scroll-card'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { BaseCol } from '@/components/layout/base-col'
 import { BaseRow } from '@/components/layout/base-row'
 import { Tabs, TabsContent } from '@/components/shadcn/ui/themed/baseui/tabs'
@@ -353,7 +352,7 @@ export function VariantsPage() {
     <>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
         <LocationAutocomplete

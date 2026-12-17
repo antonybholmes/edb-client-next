@@ -11,7 +11,7 @@ export function ColorDotButton({
   const lightMode = isLightColor(color)
 
   const border =
-    autoBorder && lightMode ? 'border-border/50' : 'border-transparent'
+    autoBorder && lightMode ? 'border-border' : 'border-transparent'
 
   return (
     <button

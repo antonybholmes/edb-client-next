@@ -5,7 +5,7 @@ import type { ComponentProps } from 'react'
 import * as ResizablePrimitive from 'react-resizable-panels'
 
 const THIN_LINE_HANDLE_CLS = cn(
-  'trans-color bg-border/50 group-data-auto-hide:bg-transparent z-0',
+  'trans-color bg-border group-data-auto-hide:bg-transparent z-0',
   'group-data-[separator=hover]:bg-transparent',
   'group-data-[separator=active]:bg-transparent',
   'pointer-events-none'

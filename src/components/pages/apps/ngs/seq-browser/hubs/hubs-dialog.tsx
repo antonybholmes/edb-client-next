@@ -295,7 +295,7 @@ function HubItems() {
           }}
         />
       )}
-      <BaseCol className="text-xs gap-y-2 pb-2 border-b border-border/50">
+      <BaseCol className="text-xs gap-y-2 pb-2 border-b border-border">
         <h2 className="font-semibold">Hubs</h2>
         <VCenterRow className="mx-1">
           <VCenterRow className="gap-x-1">

@@ -44,7 +44,6 @@ import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 
 import { useDialogs } from '@/components/dialogs/dialogs'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 
 import { AssemblySelect } from '@/components/edb/assembly-select'
 import { useAppInfo } from '@/components/edb/edb-settings'
@@ -159,7 +158,7 @@ export function AnnotationPage() {
       <ShortcutLayout signInRequired={false}>
         <HeaderPortal>
           <>
-            <AppHeaderIcon />
+            {/* <AppHeaderIcon /> */}
             <AppInfoButton />
           </>
           <></>

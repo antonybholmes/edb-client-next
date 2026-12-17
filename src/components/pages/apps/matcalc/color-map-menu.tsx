@@ -21,7 +21,7 @@ import { ReactNode, useState } from 'react'
 
 export const BUTTON_CLS = cn(
   'relative border border-transparent rounded-md aspect-square w-8 h-8',
-  'data-[checked=true]:border-app-theme data-[checked=false]:hover:border-border/50',
+  'data-[checked=true]:border-app-theme data-[checked=false]:hover:border-border',
   'data-[checked=false]:hover:scale-110 data-[checked=false]:hover:shadow-md trans-all',
   'data-[checked=true]:scale-110 data-[checked=false]:focus-visible:scale-110',
   'data-[checked=false]:focus-visible:border-border group flex items-center justify-center'

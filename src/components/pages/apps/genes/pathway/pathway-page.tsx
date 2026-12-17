@@ -51,7 +51,6 @@ import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderSlotPortal } from '@/components/header/header-portal'
 
 import { useAppInfo, useEdbSettings } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import {
   HistoryLayout,
   HistoryShowButton,
@@ -261,7 +260,7 @@ export function PathwayPage() {
       {/* <DialogsRoot /> */}
 
       <HeaderSlotPortal>
-        <AppHeaderIcon />
+        {/* <AppHeaderIcon /> */}
         <AppInfoButton />
       </HeaderSlotPortal>
 

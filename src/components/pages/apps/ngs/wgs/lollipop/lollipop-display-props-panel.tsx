@@ -472,7 +472,7 @@ export function LollipopDisplayPropsPanel({ ref }: IDivProps) {
                           {AMINO_ACIDS.map((aa, index) => (
                             <li
                               key={index}
-                              className="flex flex-row items-center justify-between gap-x-2 border-b border-border/50 pb-2"
+                              className="flex flex-row items-center justify-between gap-x-2 border-b border-border pb-2"
                             >
                               <VCenterRow className="shrink-0 gap-x-2">
                                 <Label className="shrink-0 w-4 text-center font-bold">

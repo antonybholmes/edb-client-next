@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react'
 import { ClientLayout } from '@/app/client-layout'
 
 import { useAppInfo } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { BaseCol } from '@/components/layout/base-col'
@@ -99,7 +98,7 @@ export function JobsDashboardPage() {
     <>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
       </HeaderPortal>

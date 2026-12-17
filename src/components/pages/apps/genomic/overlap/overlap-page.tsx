@@ -44,7 +44,6 @@ import { getFormattedShape } from '@/lib/dataframe/utils/dataframe-utils'
 import { ClientLayout } from '@/app/client-layout'
 import { useDialogs } from '@/components/dialogs/dialogs'
 import { useAppInfo } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderSlotPortal } from '@/components/header/header-portal'
 import type { ITab } from '@/components/tabs/tab-provider'
@@ -178,7 +177,7 @@ function OverlapPage() {
   return (
     <>
       <HeaderSlotPortal slot="header-left">
-        <AppHeaderIcon />
+        {/* <AppHeaderIcon /> */}
         <AppInfoButton />
       </HeaderSlotPortal>
 

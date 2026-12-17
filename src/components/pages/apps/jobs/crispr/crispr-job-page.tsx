@@ -32,8 +32,6 @@ import {
 
 import APP_INFO from './manifest.json'
 
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
-
 import { useAppInfo, useEdbSettings } from '@/components/edb/edb-settings'
 import { useToolbarTabs } from '@/components/tabs/tab-provider'
 import { useFooter } from '@/providers/footer-provider'
@@ -137,7 +135,7 @@ export function CrisprJobPage() {
     <>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
       </HeaderPortal>

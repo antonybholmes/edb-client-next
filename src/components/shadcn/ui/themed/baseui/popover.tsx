@@ -119,7 +119,7 @@ export function PopoverSpeechArrow() {
       <path
         d="M0,50 L50,0 L100,50"
         strokeWidth="4"
-        className="stroke-border/50"
+        className="stroke-border"
         strokeLinejoin="round"
         strokeLinecap="round"
         fill="none"

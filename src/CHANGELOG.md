@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.17 (Dec, 2026)
+
+### Changed
+
+- UI tweaks. Added timezone to user profiles.
+
+
 ## 26.12.16 (Dec, 2026)
 
 ### Changed

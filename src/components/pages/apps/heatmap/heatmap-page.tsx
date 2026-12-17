@@ -32,7 +32,6 @@ import {
 import APP_INFO from './manifest.json'
 
 import { ExtScrollCard } from '@/components/ext-scroll-card/ext-scroll-card'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 
 import { useAppInfo, useEdbSettings } from '@/components/edb/edb-settings'
 import { useToolbarTabs } from '@/components/tabs/tab-provider'
@@ -147,7 +146,7 @@ export function HeatmapPage() {
     <>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
       </HeaderPortal>

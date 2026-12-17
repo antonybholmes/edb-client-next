@@ -98,7 +98,7 @@ export function ZoomSelect({
   return (
     <VCenterRow
       data-open={open}
-      className="gap-x-1 border border-border/50 rounded-theme bg-background h-6 pl-1.5 overflow-hidden focus-within:border-border hover:border-border data-open:border-border"
+      className="gap-x-1 border border-border rounded-md bg-background h-6 pl-1.5 overflow-hidden focus-within:border-border hover:border-border data-open:border-border"
     >
       <Input
         variant="plain"

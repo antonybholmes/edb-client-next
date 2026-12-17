@@ -173,7 +173,7 @@ export const accordionHeaderVariants = cva('group flex flex-row items-center', {
     variant: {
       default: '',
       settings:
-        'text-base data-show-border:pt-4 data-show-border:border-t data-show-border:border-border/50',
+        'text-base data-show-border:pt-4 data-show-border:border-t data-show-border:border-border',
       sidebar:
         'h-6 rounded-theme overflow-hidden hover:bg-muted/50 bg-muted/30 text-xs trans-color pl-1 pr-2 gap-x-1',
       none: '',

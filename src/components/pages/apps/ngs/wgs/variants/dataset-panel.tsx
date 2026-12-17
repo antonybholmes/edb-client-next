@@ -215,8 +215,8 @@ export function DatasetPanel() {
         {datasets.length === 0 ? (
           <SkeletonRows className="w-3/4 mx-auto" />
         ) : (
-          <BaseCol className="bg-background/75 py-3 rounded-theme overflow-hidden mb-2 border border-border/50 grow">
-            <VCenterRow className="px-3 pb-2 border-b border-border/50 justify-between text-xs">
+          <BaseCol className="bg-background/75 py-3 rounded-theme overflow-hidden mb-2 border border-border grow">
+            <VCenterRow className="px-3 pb-2 border-b border-border justify-between text-xs">
               <span>{samples.length} samples</span>
             </VCenterRow>
             <VScrollPanel asChild={true}>

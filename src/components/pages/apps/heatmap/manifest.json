@@ -6,9 +6,9 @@
     "#0000ff",
     "#ff5050"
   ],
-  "version": "26.12.15.46",
+  "version": "26.12.17.48",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-12-15T22:50:23.334Z",
-  "hash": "3a259bdfb7505b5bce7396a407010694b5e94e9f1c7b8d88d6bc554064e5ff57",
-  "build": 46
+  "modified": "2026-12-17T17:58:15.195Z",
+  "hash": "6b8424b860bbac25a4b95744696205e571e1674c72ee0917904bfa2fca761b6a",
+  "build": 48
 }

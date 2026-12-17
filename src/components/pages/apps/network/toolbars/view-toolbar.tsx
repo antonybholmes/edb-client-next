@@ -89,7 +89,7 @@ export function ViewToolbar() {
                   )
                 }
               }}
-              //className="border border-border/50 overflow-hidden rounded-theme"
+              //className="border border-border overflow-hidden rounded-theme"
               size="toolbar"
             >
               <GroupToggle value="normal" className="px-2">

@@ -41,7 +41,6 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 import { getCSRFToken } from '@/components/edb/auth/csrf'
 import { useAppInfo } from '@/components/edb/edb-settings'
 import { flattenGroups, flattenRoles, IRBACGroup } from '@/components/edb/rbac'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { newUuid } from '@/lib/id'
@@ -420,7 +419,7 @@ export function AdminUserDashboardPage() {
     <>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
       </HeaderPortal>

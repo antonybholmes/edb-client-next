@@ -51,7 +51,7 @@ export function MAFPanel() {
 
   return (
     <BaseCol className="grow gap-y-4">
-      <VCenterRow className="border-b border-border/50 pb-1 gap-x-2 text-sm">
+      <VCenterRow className="border-b border-border pb-1 gap-x-2 text-sm">
         <span>Samples</span>
         <NumericalInput
           title="Samples"

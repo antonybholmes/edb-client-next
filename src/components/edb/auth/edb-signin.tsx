@@ -438,7 +438,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
                 className="rounded-full w-18 h-18 aspect-square"
               />
             ) : (
-              <VCenterRow className="w-20 h-20 aspect-square border border-border/50 rounded-full overflow-hidden justify-center relative">
+              <VCenterRow className="w-20 h-20 aspect-square border border-border rounded-full overflow-hidden justify-center relative">
                 <UserRound className="w-18 h-18 aspect-square absolute top-1/2 left-1/2 -translate-1/2 z-0 stroke-foreground rounded-full overflow-hidden" />
                 <span className="absolute w-full h-full backdrop-blur-sm bg-white/20 z-10" />
                 <span className=" absolute top-1/2 left-1/2 -translate-1/2 z-20 truncate text-3xl font-bold">

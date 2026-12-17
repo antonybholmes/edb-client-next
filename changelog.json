@@ -4178,5 +4178,18 @@
     },
     "author": "Antony Holmes",
     "date": "2026-12-16T18:46:53.895Z"
+  },
+  {
+    "version": "26.12.17",
+    "messages": {
+      "Changed": [
+        {
+          "msg": "UI tweaks. Added timezone to user profiles",
+          "date": "2026-12-17T17:58:16.097Z"
+        }
+      ]
+    },
+    "author": "Antony Holmes",
+    "date": "2026-12-17T17:58:16.097Z"
   }
 ]

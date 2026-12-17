@@ -31,7 +31,7 @@ export function ToolbarColButton({
   return (
     <Button
       //variant="flat"
-      rounded="theme"
+      rounded="md"
       size="none"
       pad="sm"
       className={cn(TOOLBAR_COL_BUTTON_CLS, className)}
@@ -65,7 +65,7 @@ export function ToolbarColSmallButton({
   return (
     <Button
       //variant="flat"
-      //rounded="theme"
+      rounded="md"
       size="toolbar"
       pad="none"
       className={cn(

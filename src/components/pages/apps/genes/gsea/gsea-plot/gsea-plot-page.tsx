@@ -33,7 +33,6 @@ import { Autocomplete, AutocompleteLi } from '@/components/autocomplete'
 import { useAppInfo, useEdbSettings } from '@/components/edb/edb-settings'
 import { ExtScrollCard } from '@/components/ext-scroll-card/ext-scroll-card'
 import { FileDropZonePanel } from '@/components/file-dropzone-panel'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { FileImageIcon } from '@/components/icons/computer/file-image-icon'
@@ -249,7 +248,7 @@ export function GseaPlotPage() {
     <>
       <HeaderPortal>
         <>
-          <AppHeaderIcon />
+          {/* <AppHeaderIcon /> */}
           <AppInfoButton />
         </>
         <Autocomplete

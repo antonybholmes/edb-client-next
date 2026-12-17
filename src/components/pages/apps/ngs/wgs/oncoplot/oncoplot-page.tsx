@@ -37,7 +37,6 @@ import { OncoplotPanel, PANEL_ID } from './oncoplot-panel'
 
 import { ClientLayout } from '@/app/client-layout'
 import { useAppInfo } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderSlotPortal } from '@/components/header/header-portal'
 import { FileIcon } from '@/components/icons/computer/file-icon'
@@ -359,7 +358,7 @@ function OncoplotPage() {
   return (
     <>
       <HeaderSlotPortal>
-        <AppHeaderIcon />
+        {/* <AppHeaderIcon /> */}
         <AppInfoButton />
       </HeaderSlotPortal>
 

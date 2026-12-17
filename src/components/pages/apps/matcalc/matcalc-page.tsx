@@ -67,7 +67,6 @@ import { HeatmapPanel } from './apps/heatmap/heatmap-panel'
 import { HistoryLayout, HistoryShowButton } from './history/history-layout'
 
 import { useAppInfo } from '@/components/edb/edb-settings'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { useMessages } from '@/providers/message-provider'
 import { HeatmapProvider } from '../heatmap/heatmap-provider'
 import { VolcanoProvider } from '../volcano/volcano-provider'
@@ -532,7 +531,7 @@ export function MatcalcPage() {
       <MatcalcDialogsRoot />
 
       <HeaderSlotPortal slot="header-left">
-        <AppHeaderIcon />
+        {/* <AppHeaderIcon /> */}
         <AppInfoButton />
       </HeaderSlotPortal>
 

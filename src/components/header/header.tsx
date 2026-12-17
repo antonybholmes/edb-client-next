@@ -23,12 +23,11 @@ export function Header({
 }: IHeaderProps) {
   return (
     <header className={cn('grid grid-cols-8 md:grid-cols-4', className)}>
-      <VCenterRow id="header-left">
+      <VCenterRow>
         <HeaderMenuGrid />
 
         <AppHeaderIcon />
-
-        {leftHeaderChildren}
+        <VCenterRow id="header-left">{leftHeaderChildren}</VCenterRow>
       </VCenterRow>
 
       <VCenterRow
@@ -38,11 +37,14 @@ export function Header({
         {children}
       </VCenterRow>
 
-      <VCenterRow
-        id="header-right"
-        className="justify-start hidden md:flex flex-row-reverse"
-      >
-        {headerRightChildren}
+      <VCenterRow className="justify-end">
+        <VCenterRow
+          id="header-right"
+          className="justify-start hidden md:flex flex-row-reverse"
+        ></VCenterRow>
+        <VCenterRow className="justify-start hidden md:flex flex-row-reverse">
+          {headerRightChildren}
+        </VCenterRow>
       </VCenterRow>
     </header>
   )

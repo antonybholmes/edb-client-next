@@ -18,7 +18,7 @@ export function PreviewCardContent({
       <PreviewCardPrimitive.Positioner sideOffset={sideOffset}>
         <PreviewCardPrimitive.Popup
           className={cn(
-            'overflow-hidden bg-background border border-border/50',
+            'overflow-hidden bg-background border border-border',
             'px-4 py-2 text-xs font-medium rounded-theme shadow-xl',
             'animate-in fade-in-0 zoom-in-95 data-ending-style:animate-out data-ending-style:fade-out-0',
             'data-ending-style:zoom-out-95',

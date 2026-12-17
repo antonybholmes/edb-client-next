@@ -33,7 +33,7 @@ export const toastVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-background/90 border border-border/50',
+        default: 'bg-background/90 border border-border',
         glass: 'bg-foreground/30',
         success: 'text-emerald-700 stroke-emerald-700',
         destructive: 'bg-destructive/70 text-white',

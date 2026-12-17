@@ -33,7 +33,6 @@ import type { AnnotationDataFrame } from '@/lib/dataframe/annotation-dataframe'
 import { ZoomSlider } from '@/toolbar/zoom-slider'
 
 import { useDialogs } from '@/components/dialogs/dialogs'
-import { AppHeaderIcon } from '@/components/header/app-header-icon'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderSlotPortal } from '@/components/header/header-portal'
 import { HeaderButton } from '@/layouts/header-button'
@@ -163,7 +162,7 @@ export function GeneConvPage() {
   return (
     <>
       <HeaderSlotPortal>
-        <AppHeaderIcon />
+        {/* <AppHeaderIcon /> */}
         <AppInfoButton />
       </HeaderSlotPortal>
 

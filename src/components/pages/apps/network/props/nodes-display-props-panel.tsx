@@ -134,6 +134,7 @@ export function NodesDisplayPropsPanel() {
               <Toggle
                 aspect="icon"
                 size="xs"
+                rounded="sm"
                 pressed={userData.labels.mode === 'exact'}
                 onPressedChange={(v) =>
                   updateUserData(
@@ -150,6 +151,7 @@ export function NodesDisplayPropsPanel() {
               <Toggle
                 aspect="icon"
                 size="xs"
+                rounded="sm"
                 pressed={settings.plot.nodes.labels.showAll}
                 onPressedChange={(v) =>
                   updateSettings(

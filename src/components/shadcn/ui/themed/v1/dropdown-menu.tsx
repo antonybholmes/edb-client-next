@@ -33,13 +33,13 @@ export const DROPDOWN_MENU_ITEM_CLS = cn(
 )
 // export const BASE_DROPDOWN_CONTENT_CLS = cn(
 //   DROPDOWN_SHADOW_CLS,
-//   'rounded-theme border border-border/50'
+//   'rounded-theme border border-border'
 // )
 
 //export const DROPDOWN_CONTENT_CLS = cn(GLASS_CLS, BASE_DROPDOWN_CONTENT_CLS)
 
 export const DROPDOWN_MENU_CONTENT_CLS = cn(
-  'rounded-lg border border-border/50 shadow-xl',
+  'rounded-lg border border-border shadow-xl',
   'flex flex-col text-xs z-(--z-modal) min-h-0',
   'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
   'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',

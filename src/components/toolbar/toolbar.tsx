@@ -40,6 +40,7 @@ import { IconButton } from '../shadcn/ui/themed/icon-button'
 import { TabIndicatorFollowH } from '../tabs/tab-indicator-follow-h'
 import { TabIndicatorSelectedH } from '../tabs/tab-indicator-selected-h'
 
+import { Card } from '../shadcn/ui/themed/card'
 import { ITab, TOOLBAR_TABS } from '../tabs/tab-provider'
 import { UnderlineTabs } from '../tabs/underline-tabs'
 import { ToolbarIconButton } from './toolbar-icon-button'
@@ -254,14 +255,14 @@ export function ToolbarTabContentPanel({
   )
 }
 
-const TAB_CONTENT_PANEL_CLS = cn(
-  'text-xs bg-background shadow-md border border-border/25 rounded-lg px-1.5 py-1 grow gap-x-2 justify-between'
-  //'group-data-[ribbon=single]:min-h-11',
-  //'group-data-[ribbon=single]:group-data-[show-labels=show]:min-h-15',
-  //'group-data-[ribbon=classic]:min-h-18',
-  //'group-data-[ribbon=classic]:group-data-[show-labels=auto]:min-h-24',
-  //'group-data-[ribbon=classic]:group-data-[show-labels=show]:min-h-24'
-)
+// const TAB_CONTENT_PANEL_CLS = cn(
+//   'text-xs bg-background shadow-md border border-border/25 rounded-lg px-1.5 py-1 grow gap-x-2 justify-between'
+//   //'group-data-[ribbon=single]:min-h-11',
+//   //'group-data-[ribbon=single]:group-data-[show-labels=show]:min-h-15',
+//   //'group-data-[ribbon=classic]:min-h-18',
+//   //'group-data-[ribbon=classic]:group-data-[show-labels=auto]:min-h-24',
+//   //'group-data-[ribbon=classic]:group-data-[show-labels=show]:min-h-24'
+// )
 
 export function ToolbarPanel({
   groupId = TOOLBAR_TABS,
@@ -281,7 +282,7 @@ export function ToolbarPanel({
       data-ribbon={settings.toolbars.ribbon.style}
       data-show-labels={settings.toolbars.groups.labels.mode}
     >
-      <BaseRow className={TAB_CONTENT_PANEL_CLS}>
+      <Card className="grow" direction="row" pad="toolbar">
         <ToolbarTabContentPanel groupId={groupId} />
 
         <BaseCol className="justify-end">
@@ -371,7 +372,7 @@ export function ToolbarPanel({
             </DropdownMenuContent>
           </DropdownMenu>
         </BaseCol>
-      </BaseRow>
+      </Card>
       {tabShortcutMenu && (
         <DropdownMenu open={showDropdown} onOpenChange={setShowDropdown}>
           <DropdownMenuTrigger

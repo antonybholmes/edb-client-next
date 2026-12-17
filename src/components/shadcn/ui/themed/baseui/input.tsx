@@ -23,8 +23,8 @@ export const CONTAINER_CLS = cn(
 export const inputVariants = cva(CONTAINER_CLS, {
   variants: {
     variant: {
-      default: 'bg-background border border-border/60 hover:border-border px-1',
-      flat: 'hover:bg-background border border-transparent hover:border-border/50 px-1 focus-within:bg-background focus-within:border-border/50',
+      default: 'bg-background border border-border  px-2',
+      flat: 'hover:bg-background border border-transparent hover:border-border px-1 focus-within:bg-background focus-within:border-border',
       dialog: cn(
         'bg-background border border-border hover:border-ring shadow-sm px-3',
         FOCUS_INSET_RING_CLS
@@ -56,7 +56,7 @@ export const inputVariants = cva(CONTAINER_CLS, {
     w: {
       none: '',
       xxs: 'w-11',
-      xs: 'w-12',
+      xs: 'w-14',
       sm: 'w-16',
       md: 'w-20',
       lg: 'w-32',
@@ -82,7 +82,7 @@ export const inputVariants = cva(CONTAINER_CLS, {
   },
   defaultVariants: {
     variant: 'default',
-    h: 'md',
+    h: 'lg',
     gap: 'sm',
     w: 'grow',
     rounded: 'theme',
