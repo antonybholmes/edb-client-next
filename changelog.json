@@ -4190,6 +4190,10 @@
         {
           "msg": "Bug fixes and updates.",
           "date": "2026-12-17T23:44:29.914Z"
+        },
+        {
+          "msg": "Support for logging in with timezone",
+          "date": "2026-12-17T23:45:16.330Z"
         }
       ]
     },

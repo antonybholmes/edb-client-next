@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Support for logging in with timezone.
 - Bug fixes and updates.
 - UI tweaks. Added timezone to user profiles.
 
