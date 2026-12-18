@@ -1,7 +1,4 @@
-import {
-  TEXT_USERNAME_REQUIRED,
-  USERNAME_PATTERN,
-} from '@/layouts/signin-layout'
+import { EMAIL_PATTERN, TEXT_EMAIL_REQUIRED } from '@/layouts/signin-layout'
 
 import { useRef, type BaseSyntheticEvent } from 'react'
 
@@ -27,18 +24,18 @@ import {
 import { TEXT_SIGN_IN } from '@/consts'
 
 interface IForm {
-  username: string
+  email: string
   password: string
 }
 
-export function SignInWithUsernamePasswordPopover() {
-  const { signInWithUsernamePassword } = useEdbAuth()
+export function SignInWithEmailPasswordPopover() {
+  const { signInWithEmailAndPassword } = useEdbAuth()
 
   const btnRef = useRef<HTMLButtonElement>(null)
 
   const form = useForm<IForm>({
     defaultValues: {
-      username: '',
+      email: '',
       password: '',
     },
   })
@@ -46,7 +43,7 @@ export function SignInWithUsernamePasswordPopover() {
   function onSubmit(data: IForm, e: BaseSyntheticEvent | undefined) {
     e?.preventDefault()
 
-    signInWithUsernamePassword(data.username, data.password)
+    signInWithEmailAndPassword(data.email, data.password)
   }
 
   // async function reloadAccount() {
@@ -65,31 +62,31 @@ export function SignInWithUsernamePasswordPopover() {
         >
           <FormField
             control={form.control}
-            name="username"
+            name="email"
             rules={{
               required: {
                 value: true,
-                message: TEXT_USERNAME_REQUIRED,
+                message: TEXT_EMAIL_REQUIRED,
               },
               minLength: {
                 value: 1,
-                message: TEXT_USERNAME_REQUIRED,
+                message: TEXT_EMAIL_REQUIRED,
               },
               pattern: {
-                value: USERNAME_PATTERN,
-                message: 'This does not seem like a valid username',
+                value: EMAIL_PATTERN,
+                message: 'This does not seem like a valid email address',
               },
             }}
             render={({ field }) => (
               <FormItem className="col-span-1">
                 <Input
-                  id="username"
+                  id="email"
                   className="grow"
-                  placeholder="Username..."
+                  placeholder="Email..."
                   {...field}
                 />
 
-                <FormInputError error={form.formState.errors.username} />
+                <FormInputError error={form.formState.errors.email} />
               </FormItem>
             )}
           />

@@ -21,6 +21,7 @@ export const PUBLIC_ID_REGEX = /^[a-zA-Z0-9\-\_]+$/
 
 export const NAME_PATTERN = /^[\w ]+/
 
+export const TEXT_EMAIL_REQUIRED = 'An email address is required'
 export const TEXT_USERNAME_REQUIRED = 'A username is required'
 export const TEXT_NAME_REQUIRED = 'A first name is required'
 export const TEXT_USERNAME_DESCRIPTION =

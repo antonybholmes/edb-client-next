@@ -157,7 +157,9 @@ export function HomeToolbar() {
                 )
               }}
               size="toolbar"
-              //direction="toolbar"
+              variant="default"
+              className="gap-px rounded-xl overflow-hidden"
+              rounded="md"
             >
               <GroupToggle
                 value="group"
@@ -168,7 +170,7 @@ export function HomeToolbar() {
               </GroupToggle>
               <GroupToggle
                 value="colormap"
-                className="w-16"
+                className="w-18"
                 title="Color nodes using a colormap"
               >
                 Colormap

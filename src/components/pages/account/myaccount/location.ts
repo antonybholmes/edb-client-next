@@ -39,3 +39,15 @@ export function getLongTimeZoneName(ianaTimezone: string, now: Date) {
 export function getCurrentLongTimeZoneName(ianaTimezone: string) {
   return getLongTimeZoneName(ianaTimezone, new Date())
 }
+
+export function getCountryName(isoCountryCode: string) {
+  if (!isoCountryCode) {
+    return ''
+  }
+
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(isoCountryCode)
+  } catch {
+    return ''
+  }
+}

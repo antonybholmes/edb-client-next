@@ -31,31 +31,40 @@ export interface IResetJwtPayload extends IEdbJwtPayload {
   data?: string
 }
 
-export interface IBasicEdbUser {
-  username: string
-  email: string
-  name: string
+export interface ILocation {
+  city?: string
+  country?: string
+  latitude?: number
+  longitude?: number
   timezone?: string
+  region?: string
+}
+
+export interface IBasicEdbUser extends IDBEntity {
+  //username: string
+  email: string
+  //name: string
+  location?: ILocation
   pictureUrl?: string
   groups: IRBACGroup[]
-  authProviders: IAuthProvider[]
+  authProviders?: IAuthProvider[]
 }
 
 // Properties we're ok caching in local storage
 export const DEFAULT_BASIC_EDB_USER: IBasicEdbUser = {
-  username: '',
+  id: '',
+  //username: '',
   email: '',
   name: '',
   groups: [],
   authProviders: [],
-  timezone: 'UTC',
 }
 
 // Adds properties obtained from querying the edb server
 // session for user info such as API keys that should not be
 // cached. These are stored in memory only in a context only
 // and are lost on a page refresh/change
-export interface IEdbUser extends IBasicEdbUser, IDBEntity {
+export interface IEdbUser extends IBasicEdbUser {
   apiKeys: string[]
   isLocked: boolean
 }

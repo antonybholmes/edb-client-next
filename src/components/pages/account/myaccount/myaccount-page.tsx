@@ -1,12 +1,10 @@
 'use client'
 
-import {
-  TEXT_EMAIL_ERROR,
-  TEXT_USERNAME_REQUIRED,
-} from '@/layouts/signin-layout'
+import { TEXT_EMAIL_ERROR } from '@/layouts/signin-layout'
 
 import {
   DEFAULT_EDB_USER,
+  ILocation,
   SESSION_UPDATE_USER_URL,
   TEXT_MY_ACCOUNT,
   type IAuthProvider,
@@ -44,32 +42,47 @@ import { CenterLayout } from '@/layouts/center-layout'
 import { useDialogs } from '@/components/dialogs/dialogs'
 import { getCSRFToken } from '@/components/edb/auth/csrf'
 import { flattenRoles, IRBACGroup } from '@/components/edb/rbac'
+import { ReloadIcon } from '@/components/icons/reload-icon'
 import { BaseCol } from '@/components/layout/base-col'
 import { Card } from '@/components/shadcn/ui/themed/card'
+import { IconButton } from '@/components/shadcn/ui/themed/icon-button'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format } from 'date-fns'
-import { Boxes, Calendar, Camera, Edit3, Globe, Key, User } from 'lucide-react'
+import {
+  Boxes,
+  Calendar,
+  Camera,
+  Edit3,
+  Globe,
+  Key,
+  MapPin,
+  User,
+} from 'lucide-react'
 import z from 'zod'
 import { CodeBlock } from './code-block'
-import { getCurrentShortOffset, getCurrentTimeZoneShortName } from './timezone'
+import {
+  getCountryName,
+  getCurrentShortOffset,
+  getCurrentTimeZoneShortName,
+} from './location'
 
 export const UserFormSchema = z.object({
   id: z.string(),
   name: z.string(),
-  username: z.union([
-    z
-      .string()
-      .min(1, {
-        message: TEXT_USERNAME_REQUIRED,
-      })
-      .regex(
-        /^[a-zA-Z0-9]+$/,
-        'Username must consist of letters and numbers only or else be an email address.'
-      ),
-    z.email({
-      message: TEXT_EMAIL_ERROR,
-    }),
-  ]),
+  // username: z.union([
+  //   z
+  //     .string()
+  //     .min(1, {
+  //       message: TEXT_USERNAME_REQUIRED,
+  //     })
+  //     .regex(
+  //       /^[a-zA-Z0-9]+$/,
+  //       'Username must consist of letters and numbers only or else be an email address.'
+  //     ),
+  //   z.email({
+  //     message: TEXT_EMAIL_ERROR,
+  //   }),
+  // ]),
   email: z.email({
     message: TEXT_EMAIL_ERROR,
   }),
@@ -104,7 +117,16 @@ export const UserFormSchema = z.object({
   apiKeys: z.array(z.string()),
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
-  timezone: z.string().optional(),
+  location: z
+    .object({
+      city: z.string().optional(),
+      country: z.string().optional(),
+      latitude: z.number().optional(),
+      longitude: z.number().optional(),
+      timezone: z.string().optional(),
+      region: z.string().optional(),
+    })
+    .optional(),
 })
 
 type UserFormValue = z.infer<typeof UserFormSchema>
@@ -193,7 +215,7 @@ export function MyAccountPage() {
     setIsEditing(false)
   }
 
-  async function updateRemoteUser(username: string, name: string) {
+  async function updateRemoteUser(name: string) {
     // force load of token in case it expired and needs
     // refresh
 
@@ -204,7 +226,6 @@ export function MyAccountPage() {
 
       await httpFetch.post(SESSION_UPDATE_USER_URL, {
         body: {
-          username,
           name,
         },
 
@@ -254,7 +275,7 @@ export function MyAccountPage() {
     //   return
     // }
 
-    updateRemoteUser(data.username, data.name)
+    updateRemoteUser(data.name)
   }
 
   // async function reloadAccount() {
@@ -266,18 +287,19 @@ export function MyAccountPage() {
   const now = new Date()
 
   //sort authproviders by updated data
-  const authProviders: IAuthProvider[] = session
-    ? session.user.authProviders.sort(
-        (a, b) =>
-          new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-      )
-    : []
+  const authProviders: IAuthProvider[] =
+    session && session.user.authProviders
+      ? session.user.authProviders.sort(
+          (a, b) =>
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+        )
+      : []
 
   return (
     <CenterLayout title={TEXT_MY_ACCOUNT}>
-      <BaseCol className="grow w-7/10 gap-6">
+      <BaseCol className="grow w-9/10 lg:w-8/10 xl:w-7/10 gap-6 mt-8">
         <Card className="w-full p-6">
-          <VCenterRow className="gap-4 justify-between">
+          <div className="gap-4 grid grid-cols-1 lg:grid-cols-2">
             <VCenterRow className="gap-4">
               <BaseCol className="relative group shrink-0">
                 <img
@@ -298,17 +320,13 @@ export function MyAccountPage() {
                   {form.getValues('name')}
                 </h2>
 
-                <p className="text-sm text-foreground/70 font-medium">
-                  @{form.getValues('username')}
-                </p>
-
                 <div className="flex items-center gap-2 pt-0.5 text-xs text-foreground/70">
                   <span>{form.getValues('email')}</span>
                 </div>
               </BaseCol>
             </VCenterRow>
 
-            <VCenterRow className="gap-2 justify-end">
+            <VCenterRow className="gap-2 lg:justify-end">
               {!isEditing ? (
                 <Button
                   variant="secondary"
@@ -341,29 +359,53 @@ export function MyAccountPage() {
                 </div>
               )}
             </VCenterRow>
-          </VCenterRow>
+          </div>
         </Card>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
-          <BaseCol className="gap-6 col-span-2">
+          <BaseCol className="gap-6 lg:col-span-2">
             <Card className="p-6">
-              <div className="border-b border-border pb-4">
-                <h3 className="text-base font-semibold">
-                  Personal Information
-                </h3>
-                <p className="text-xs text-foreground/50 mt-0.5">
-                  Your public display details and primary contact methods.
-                </p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <VCenterRow className="border-b border-border pb-4 justify-between">
+                <BaseCol>
+                  <h3 className="text-base font-semibold">
+                    Personal Information
+                  </h3>
+                  <p className="text-xs text-foreground/50 mt-0.5">
+                    Your public display details and primary contact methods.
+                  </p>
+                </BaseCol>
+
+                <IconButton
+                  size="md"
+                  rounded="full"
+                  onClick={() => {
+                    refreshSession()
+                  }}
+                  title="Reload account information"
+                >
+                  <ReloadIcon />
+                </IconButton>
+              </VCenterRow>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-4 gap-x-6">
                 <DetailField
                   form={form}
                   isEditing={isEditing}
                   icon={<User className="w-4 h-4 text-foreground/50" />}
-                  label={'Name'}
-
-                  name={'name'}
+                  label="Name"
+                  name="name"
                 />
+
+                {/* <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={
+                    <span className="text-foreground/50 text-sm font-medium">
+                      @
+                    </span>
+                  }
+                  label="Username"
+                  name="username"
+                /> */}
 
                 <DetailField
                   form={form}
@@ -373,29 +415,15 @@ export function MyAccountPage() {
                       @
                     </span>
                   }
-                  label={'Username'}
-
-                  name={'username'}
-                />
-
-                <DetailField
-                  form={form}
-                  isEditing={isEditing}
-                  icon={
-                    <span className="text-foreground/50 text-sm font-medium">
-                      @
-                    </span>
-                  }
-                  label={'Email'}
-
-                  name={'email'}
+                  label="Email"
+                  name="email"
                 />
 
                 <DetailField
                   form={form}
                   isEditing={isEditing}
                   icon={<Boxes className="w-4 h-4 text-foreground/50" />}
-                  label={'Groups'}
+                  label="Groups"
                   formatField={(v) =>
                     textJoin(
                       (v as { name: string }[])
@@ -404,28 +432,43 @@ export function MyAccountPage() {
                     )
                   }
 
-                  name={'groups'}
+                  name="groups"
                 />
 
                 <DetailField
                   form={form}
                   isEditing={isEditing}
                   icon={<Boxes className="w-4 h-4 text-foreground/50" />}
-                  label={'Roles'}
+                  label="Roles"
                   formatField={(v) => textJoin(flattenRoles(v as IRBACGroup[]))}
-                  name={'groups'}
+                  name="groups"
+                />
+
+                <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={<MapPin className="w-4 h-4 text-foreground/50" />}
+                  label="Location"
+
+                  formatField={(v) => {
+                    const loc = v as ILocation
+
+                    return `${loc?.city}, ${loc?.region}, ${getCountryName(loc?.country)}`
+                  }}
+                  name="location"
                 />
 
                 <DetailField
                   form={form}
                   isEditing={isEditing}
                   icon={<Globe className="w-4 h-4 text-foreground/50" />}
-                  label={'Timezone'}
+                  label="Timezone"
 
-                  formatField={(v) =>
-                    `${getCurrentTimeZoneShortName(v as string)} (${getCurrentShortOffset(v as string)})`
-                  }
-                  name={'timezone'}
+                  formatField={(v) => {
+                    const tz = (v as ILocation)?.timezone ?? 'UTC'
+                    return `${getCurrentTimeZoneShortName(tz)} (${getCurrentShortOffset(tz)})`
+                  }}
+                  name="location"
                 />
 
                 <DetailField
@@ -433,8 +476,8 @@ export function MyAccountPage() {
                   isEditing={isEditing}
                   icon={<Key className="w-4 h-4 text-foreground/50" />}
                   formatField={(v) => (v ? 'Locked' : 'Unlocked')}
-                  label={'Account Status'}
-                  name={'isLocked'}
+                  label="Account Status"
+                  name="isLocked"
                 />
               </div>
             </Card>

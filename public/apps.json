@@ -203,11 +203,11 @@
     "abbr": "Nw",
     "description": "Beautiful network graphs.",
     "color": "#4169E1",
-    "version": "26.12.17.214",
+    "version": "26.12.18.216",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-17T23:44:28.803Z",
-    "hash": "9fb04c78ae19848f39f081070fa4b4875ad22c2ad04652ca909b7c5e61198907",
-    "build": 214
+    "modified": "2026-12-18T23:42:16.065Z",
+    "hash": "018792b9603dad8a56965708b14d7c913a52009d39a0b7dffc145b8c7802f0b4",
+    "build": 216
   },
   {
     "name": "Oncoplot",

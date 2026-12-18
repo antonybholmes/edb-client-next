@@ -375,7 +375,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
   if (cachedUserInfo.name) {
     name = cachedUserInfo.name
   } else {
-    name = cachedUserInfo.username.replace(/@.*/, '') // remove domain from email
+    name = cachedUserInfo.email.replace(/@.*/, '') // remove domain from email
   }
 
   const isSignedIn = session !== null //userIsSignedInWithSession()
@@ -383,8 +383,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
   let initials = ''
 
   if (isSignedIn) {
-    initials =
-      cachedUserInfo.name ?? cachedUserInfo.username ?? cachedUserInfo.email
+    initials = cachedUserInfo.name ?? cachedUserInfo.email
 
     if (initials.includes(' ')) {
       // use first letters of part of name

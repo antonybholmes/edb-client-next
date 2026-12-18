@@ -206,7 +206,8 @@ export const useEdbAuthStore = create<IEdbAuthStore>((set, get) => ({
         useEdbSettingsStore.setState({
           users: [
             {
-              username: s!.user.username,
+              //username: s!.user.username,
+              id: s!.user.id,
               email: s!.user.email,
               name: s!.user.name,
               pictureUrl: s!.user.pictureUrl,
@@ -300,10 +301,7 @@ export interface IEdbAuthHook extends Omit<
   sendOTP: (email: string) => Promise<void>
   signInWithEmailOTP: (email: string, otp: string) => Promise<void>
   signInWithApiKey: (key: string) => Promise<void>
-  signInWithUsernamePassword: (
-    username: string,
-    password: string
-  ) => Promise<void>
+  signInWithEmailAndPassword: (email: string, password: string) => Promise<void>
   signInWithAuth0: (token: string) => Promise<IEdbSession | null>
   signInWithCognito: (token: string) => Promise<IEdbSession | null>
   signInWithClerk: (token: string) => Promise<IEdbSession | null>
@@ -353,12 +351,9 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
     setSignInMethod('api-key')
   }
 
-  async function signInWithUsernamePassword(
-    username: string,
-    password: string
-  ) {
+  async function signInWithEmailAndPassword(email: string, password: string) {
     await httpFetch.post(SESSION_AUTH_SIGNIN_URL, {
-      body: { username, password },
+      body: { email, password },
       headers: JSON_CONTENT_HEADERS,
       withCredentials: true,
     })
@@ -470,7 +465,7 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
     sendOTP,
     signInWithEmailOTP,
     signInWithApiKey,
-    signInWithUsernamePassword,
+    signInWithEmailAndPassword,
     signInWithAuth0,
     signInWithCognito,
     signInWithClerk,
