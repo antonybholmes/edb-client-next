@@ -22,6 +22,8 @@ import { REFRESH_INTERVAL_MS } from '../../../jobs/dashboard/jobs-dashboard-page
 import { IJob, useJobsQuery } from '../../../jobs/dashboard/jobs-store'
 
 import { PaginationComponent } from '@/components/pagination-component'
+
+import { IRecordsPage } from '@/interfaces/database'
 import { SummaryCards } from '../../../jobs/dashboard/job-cards'
 import { JobsTable } from './jobs-table'
 import APP_INFO from './manifest.json'
@@ -32,8 +34,8 @@ export function AdminJobsDashboardPage() {
   const [filteredJobs, setFilteredJobs] = useState<IJob[]>([])
   const [search, setSearch] = useState<string>('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
-  const [currentPage, setCurrentPage] = useState<number>(1)
-  const [pageSize, setPageSize] = useState<number>(20)
+
+  const [page, setPage] = useState<IRecordsPage>({ page: 1, pageSize: 20 })
 
   useEffect(() => {
     setAppInfo(APP_INFO)
@@ -71,8 +73,8 @@ export function AdminJobsDashboardPage() {
   // }
 
   const { jobSearchResults, refreshJobs, deleteJob, retryJob } = useJobsQuery({
-    page: currentPage,
-    pageSize,
+    page: page.page,
+    pageSize: page.pageSize,
     adminMode: true,
   })
 
@@ -200,10 +202,10 @@ export function AdminJobsDashboardPage() {
                 <PaginationComponent
                   rounded="full"
                   itemCount={jobSearchResults.stats.count}
-                  itemsPerPage={pageSize}
-                  currentPage={currentPage}
+                  itemsPerPage={page.pageSize}
+                  currentPage={page.page}
                   setCurrentPage={(p) => {
-                    setCurrentPage(p)
+                    setPage({ ...page, page: p })
                   }}
                 />
               )}

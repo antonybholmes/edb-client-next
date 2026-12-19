@@ -8,8 +8,6 @@ import {
   NAME_PATTERN,
   PUBLIC_ID_REGEX,
   TEXT_EMAIL_ERROR,
-  TEXT_USERNAME_DESCRIPTION,
-  USERNAME_PATTERN,
 } from '@/layouts/signin-layout'
 import { Input } from '@/themed/baseui/input'
 import { GroupToggle, ToggleGroup } from '@/themed/baseui/toggle-group'
@@ -29,24 +27,26 @@ const UserFormSchema = z.object({
   id: z.string().regex(PUBLIC_ID_REGEX, {
     message: 'This does not seem like a valid id',
   }),
-  name: z.union([
-    z.literal(''),
-    z
-      .string()
-      .regex(NAME_PATTERN, { message: 'This does not seem like a valid name' }),
-  ]),
+  name: z
+    .union([
+      z.literal(''),
+      z
+        .string()
+        .regex(NAME_PATTERN, {
+          message: 'This does not seem like a valid name',
+        }),
+    ])
+    .optional(),
 
-  username: z.union([
-    z.email({ message: TEXT_EMAIL_ERROR }),
-    z.string().regex(USERNAME_PATTERN, { message: TEXT_USERNAME_DESCRIPTION }),
-  ]),
   email: z.email({ message: TEXT_EMAIL_ERROR }),
-  password: z.union([
-    z.literal(''),
-    z.string().regex(PASSWORD_PATTERN, {
-      message: TEXT_PASSWORD_PATTERN_DESCRIPTION,
-    }),
-  ]),
+  password: z
+    .union([
+      z.literal(''),
+      z.string().regex(PASSWORD_PATTERN, {
+        message: TEXT_PASSWORD_PATTERN_DESCRIPTION,
+      }),
+    ])
+    .optional(),
 
   groups: z.array(
     z.object({
@@ -76,6 +76,18 @@ const UserFormSchema = z.object({
   ),
   isLocked: z.boolean(),
   selectedGroups: z.array(z.string()),
+  client: z
+    .object({
+      ip: z.string().optional(),
+      agent: z.string().optional(),
+      city: z.string().optional(),
+      country: z.string().optional(),
+      latitude: z.number().optional(),
+      longitude: z.number().optional(),
+      timezone: z.string().optional(),
+      region: z.string().optional(),
+    })
+    .optional(),
 })
 
 interface IEditUserDialogProps extends IModalProps<INewUser> {
@@ -121,7 +133,7 @@ export function EditUserDialog({
     defaultValues: {
       id: '',
       name: '',
-      username: '',
+
       email: '',
       password: '',
       authProviders: [],
@@ -187,32 +199,6 @@ export function EditUserDialog({
                   />
 
                   <FormInputError error={form.formState.errors.name} />
-                </BaseCol>
-              </>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="username"
-            render={({ field }) => (
-              <>
-                <label
-                  htmlFor="username"
-                  className="block font-medium text-sm mb-1"
-                >
-                  Username
-                </label>
-                <BaseCol className="col-span-3">
-                  <Input
-                    h="lg"
-                    id="username"
-                    //label="Username"
-                    placeholder="Username"
-                    error={'username' in form.formState.errors}
-                    {...field}
-                  />
-                  <FormInputError error={form.formState.errors.username} />
                 </BaseCol>
               </>
             )}

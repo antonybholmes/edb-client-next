@@ -1,4 +1,5 @@
 import { config } from '@/config'
+import { IDBEntity } from '@/interfaces/database'
 import { useCallback, useMemo } from 'react'
 
 import { create } from 'zustand'
@@ -7,8 +8,7 @@ const MAX_GROUPS = 100
 
 const SETTINGS_KEY = `${config.appId}:app:genes:gsea:bubble:user:v2`
 
-interface IGroup {
-  name: string
+interface IGroup extends IDBEntity {
   color: string
 }
 

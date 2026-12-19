@@ -114,7 +114,7 @@ export function PasswordDialog({
     try {
       await httpFetch.post(API_RESET_PASSWORD_URL, {
         body: {
-          username: session?.user.username,
+          name: session?.user.name,
 
           callbackUrl: APP_RESET_PASSWORD_URL,
         },

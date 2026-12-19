@@ -9,7 +9,7 @@ import { IRBACGroup, PERMISSION_ALL, ROLE_ADMIN, ROLE_SUPER } from './rbac'
 //import { CSRF_COOKIE_NAME } from './edb-auth'
 
 export interface INewUser extends IEdbUser {
-  password: string
+  password?: string
   // we need to track selected groups  as strings
   // to make toggle group work
   selectedGroups: string[]
@@ -31,7 +31,9 @@ export interface IResetJwtPayload extends IEdbJwtPayload {
   data?: string
 }
 
-export interface ILocation {
+export interface IClientInfo {
+  ip?: string
+  agent?: string
   city?: string
   country?: string
   latitude?: number
@@ -44,7 +46,7 @@ export interface IBasicEdbUser extends IDBEntity {
   //username: string
   email: string
   //name: string
-  location?: ILocation
+  client?: IClientInfo
   pictureUrl?: string
   groups: IRBACGroup[]
   authProviders?: IAuthProvider[]

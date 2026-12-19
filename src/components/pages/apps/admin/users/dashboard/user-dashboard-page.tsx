@@ -2,7 +2,6 @@
 
 import {
   API_ADMIN_GROUPS_URL,
-  API_ADMIN_USER_STATS_URL,
   API_ADMIN_USERS_URL,
   DEFAULT_EDB_USER,
   INewUser,
@@ -34,7 +33,6 @@ import { useEdbAuth } from '@/components/edb/auth/edb-auth'
 import { AdminLayout } from '@/layouts/admin-layout'
 import { httpFetch } from '@/lib/http/http-fetch'
 import { csfrWithTokenHeaders } from '@/lib/http/urls'
-import { logger } from '@/lib/logger'
 
 import { useDialogs } from '@/components/dialogs/dialogs'
 
@@ -47,12 +45,17 @@ import { newUuid } from '@/lib/id'
 import { Toast } from '@base-ui/react/toast'
 
 import { HCenterCol } from '@/components/layout/h-center-col'
+
+import { IRecordsPage, IRecordStats } from '@/interfaces/database'
+import { QueryBuilder } from '@/lib/http/query'
+import { useQuery } from '@tanstack/react-query'
 import { ResizeTable } from '../../../jobs/dashboard/resize-table'
 import APP_INFO from './manifest.json'
 import { UsersDialogsRoot, useUserDialogs } from './users-dialogs'
 
-interface IUserStats {
-  users: number
+export interface IUserSearchResults {
+  users: IEdbUser[]
+  stats: IRecordStats
 }
 
 const features = tableFeatures({ columnResizingFeature, columnSizingFeature })
@@ -60,16 +63,6 @@ const features = tableFeatures({ columnResizingFeature, columnSizingFeature })
 const columnHelper = createColumnHelper<typeof features, IEdbUser>()
 
 export function AdminUserDashboardPage() {
-  const [userStats, setUserStats] = useState<IUserStats | null>(null)
-
-  const [groups, setGroups] = useState<IRBACGroup[]>([])
-
-  const [page, setPage] = useState(1)
-
-  const [itemsPerPage] = useState(100)
-
-  const [users, setUsers] = useState<IEdbUser[]>([])
-
   const { fetchAccessToken } = useEdbAuth()
 
   const { add: addToast } = Toast.useToastManager()
@@ -78,34 +71,16 @@ export function AdminUserDashboardPage() {
   const { open: openUserDialog } = useUserDialogs()
   const { setAppInfo } = useAppInfo()
 
+  const [page, setPage] = useState<IRecordsPage>({ page: 1, pageSize: 20 })
+
   useEffect(() => {
-    async function loadUserStats() {
+    setAppInfo(APP_INFO)
+  }, [setAppInfo])
+
+  const { data: groups } = useQuery({
+    queryKey: ['groups'],
+    queryFn: async () => {
       const accessToken = await fetchAccessToken()
-
-      if (!accessToken) {
-        return
-      }
-
-      const csrfToken = await getCSRFToken()
-
-      const res = await httpFetch.getJson<{ data: IUserStats }>(
-        API_ADMIN_USER_STATS_URL,
-        {
-          headers: csfrWithTokenHeaders(csrfToken, accessToken),
-        }
-      )
-
-      const stats: IUserStats = res.data
-
-      setUserStats(stats)
-    }
-
-    async function loadRoles() {
-      const accessToken = await fetchAccessToken()
-
-      if (!accessToken) {
-        return
-      }
 
       const csrfToken = await getCSRFToken()
 
@@ -116,56 +91,32 @@ export function AdminUserDashboardPage() {
         }
       )
 
-      setGroups(res.data)
-      loadUserStats()
-    }
+      return res.data
+    },
+  })
 
-    setAppInfo(APP_INFO)
+  const { data: userSearchResults, refetch: refreshUsers } = useQuery({
+    queryKey: ['users', page.page, page.pageSize],
+    queryFn: async () => {
+      const accessToken = await fetchAccessToken()
 
-    try {
-      loadRoles()
-    } catch {
-      logger.error('could not fetch remote roles')
-    }
-  }, [])
+      const csrfToken = await getCSRFToken()
 
-  async function loadUsers() {
-    const accessToken = await fetchAccessToken()
+      const queryParams = new QueryBuilder()
+      queryParams.append('page_size', page.pageSize)
+      queryParams.append('page', page.page)
 
-    if (!accessToken) {
-      return
-    }
+      const res = await httpFetch.getJson<{ data: IUserSearchResults }>(
+        `${API_ADMIN_USERS_URL}?${queryParams.toString()}`,
+        {
+          //body: { offset: (page - 1) * itemsPerPage, records: itemsPerPage },
+          headers: csfrWithTokenHeaders(csrfToken, accessToken),
+        }
+      )
 
-    const csrfToken = await getCSRFToken()
-
-    const res = await httpFetch.getJson<{ data: IEdbUser[] }>(
-      API_ADMIN_USERS_URL,
-      {
-        //body: { offset: (page - 1) * itemsPerPage, records: itemsPerPage },
-        headers: csfrWithTokenHeaders(csrfToken, accessToken),
-      }
-    )
-
-    setUsers(res.data)
-  }
-
-  logger.log('users', users)
-
-  useEffect(() => {
-    if (userStats) {
-      try {
-        loadUsers()
-      } catch {
-        console.error('could not load users')
-      }
-    }
-
-    // reset offset if number of records changes significantly
-    // and we are no longer on a valid page
-    //if (userStats.users < (page - 1) * itemsPerPage) {
-    ///  setPage(1)
-    //}
-  }, [page, itemsPerPage, userStats])
+      return res.data
+    },
+  })
 
   // useEffect(() => {
   //   if (!user) {
@@ -178,16 +129,16 @@ export function AdminUserDashboardPage() {
   // }, [user])
 
   const columns = [
-    columnHelper.accessor((row) => row, {
-      id: 'user',
-      header: 'User',
-      cell: (props) => (
-        <BaseCol className="text-xs gap-0.5 truncate">
-          <p className="font-semibold">{props.getValue().username}</p>
-          <p title={props.getValue().id}>{props.getValue().id}</p>
-        </BaseCol>
-      ),
-    }),
+    // columnHelper.accessor((row) => row, {
+    //   id: 'user',
+    //   header: 'User',
+    //   cell: (props) => (
+    //     <BaseCol className="text-xs gap-0.5 truncate">
+    //       <p className="font-semibold">{props.getValue().username}</p>
+    //       <p title={props.getValue().id}>{props.getValue().id}</p>
+    //     </BaseCol>
+    //   ),
+    // }),
 
     // columnHelper.accessor('username', {
     //   header: 'Username',
@@ -264,7 +215,7 @@ export function AdminUserDashboardPage() {
                 variant: 'warning',
                 payload: {
                   title: 'Delete User',
-                  content: `Are you sure you want to delete user ${row.original.username} (${row.original.id})?`,
+                  content: `Are you sure you want to delete user ${row.original.name} (${row.original.id})?`,
                   callback: (r) => {
                     if (r === TEXT_OK) {
                       deleteUser(row.original)
@@ -288,7 +239,6 @@ export function AdminUserDashboardPage() {
       cell: (props) => (
         <BaseCol className="gap-y-3 text-sm truncate">
           <span className="font-bold">{props.getValue().id}</span>
-          <span>{props.getValue().username}</span>
           <span>{props.getValue().email}</span>
           {props.getValue().name && <span>{props.getValue().name}</span>}
 
@@ -357,7 +307,7 @@ export function AdminUserDashboardPage() {
       })
 
       // force refresh
-      await loadUsers()
+      refreshUsers()
     } catch {
       console.error('error making new user')
     }
@@ -378,7 +328,7 @@ export function AdminUserDashboardPage() {
         headers: csfrWithTokenHeaders(csrfToken, accessToken),
       })
 
-      await loadUsers()
+      refreshUsers()
 
       addToast({
         id: newUuid(),
@@ -403,7 +353,7 @@ export function AdminUserDashboardPage() {
         headers: csfrWithTokenHeaders(csrfToken, accessToken),
       })
 
-      await loadUsers()
+      refreshUsers()
     } catch (err) {
       console.error(err)
     }
@@ -453,7 +403,7 @@ export function AdminUserDashboardPage() {
                 </Button>
               </VCenterRow>
               <ResizeTable
-                data={users}
+                data={userSearchResults?.users ?? []}
                 columns={columns}
                 className="min-h-dvh"
               />
@@ -461,12 +411,12 @@ export function AdminUserDashboardPage() {
 
             <HCenterCol className="text-xs">
               <PaginationComponent
-                currentPage={page}
-                setCurrentPage={(page) => {
-                  setPage(page)
+                currentPage={page.page}
+                setCurrentPage={(p) => {
+                  setPage({ ...page, page: p })
                 }}
-                itemsPerPage={itemsPerPage}
-                itemCount={users.length}
+                itemsPerPage={page.pageSize}
+                itemCount={userSearchResults?.stats.count ?? 0}
               />
             </HCenterCol>
           </BaseCol>

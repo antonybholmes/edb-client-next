@@ -7,10 +7,15 @@
  */
 export interface IDBEntity {
   id: string
-  name: string
+  name?: string
   description?: string
   createdAt?: string // ISO 8601 UTC
   updatedAt?: string // ISO 8601 UTC
+}
+
+export interface IRecordsPage {
+  page: number
+  pageSize: number
 }
 
 export interface IRecordStats {

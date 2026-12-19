@@ -4,7 +4,7 @@ import { TEXT_EMAIL_ERROR } from '@/layouts/signin-layout'
 
 import {
   DEFAULT_EDB_USER,
-  ILocation,
+  IClientInfo,
   SESSION_UPDATE_USER_URL,
   TEXT_MY_ACCOUNT,
   type IAuthProvider,
@@ -451,7 +451,7 @@ export function MyAccountPage() {
                   label="Location"
 
                   formatField={(v) => {
-                    const loc = v as ILocation
+                    const loc = v as IClientInfo
 
                     return `${loc?.city}, ${loc?.region}, ${getCountryName(loc?.country)}`
                   }}
@@ -465,7 +465,7 @@ export function MyAccountPage() {
                   label="Timezone"
 
                   formatField={(v) => {
-                    const tz = (v as ILocation)?.timezone ?? 'UTC'
+                    const tz = (v as IClientInfo)?.timezone ?? 'UTC'
                     return `${getCurrentTimeZoneShortName(tz)} (${getCurrentShortOffset(tz)})`
                   }}
                   name="location"

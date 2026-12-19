@@ -3,11 +3,11 @@
     "name": "Admin Jobs",
     "description": "Admin Jobs Dashboard",
     "color": "#3cb371",
-    "version": "26.12.17.36",
+    "version": "26.12.19.38",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.191Z",
-    "hash": "f2c6654a337adc7e88b4c5bbc99a0f4348c7f1b07da3012c24de97409dd09ab6",
-    "build": 36
+    "modified": "2026-12-19T17:48:43.241Z",
+    "hash": "15fe9223108518df22dcf1b48e5d949a53fcc935ca647b59feec1a4aad2dcfe9",
+    "build": 38
   },
   {
     "name": "Annotate",
@@ -97,11 +97,11 @@
     "name": "GSEA Plot",
     "description": "Beautiful GSEA plots.",
     "color": "#ffb366",
-    "version": "26.12.17.1116",
+    "version": "26.12.19.1118",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.194Z",
-    "hash": "f0cae81ec1d84062839c11ce9101607ba0c5dd8dfdc4e603b1c4817dbc686a96",
-    "build": 1116
+    "modified": "2026-12-19T17:48:43.254Z",
+    "hash": "6ac33fc1733a6042eac217ed1074dcb7326b9e9fb412aa4b912027610f982ec0",
+    "build": 1118
   },
   {
     "name": "GSEA Web",
@@ -317,12 +317,12 @@
   {
     "name": "Users",
     "description": "User dashboard for admins.",
-    "version": "26.12.17.44",
+    "version": "26.12.19.46",
     "color": "#000000",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-17T17:58:15.192Z",
-    "hash": "05d1cddf2bdde745683bc0b5424ae5c9d00c6180321e848fa3ef397274f09470",
-    "build": 44
+    "modified": "2026-12-19T17:48:43.243Z",
+    "hash": "74f15ee4a64324fcdb81ec162cdbb0c65d0e7d3eb862ff26d73d48b79b017c0c",
+    "build": 46
   },
   {
     "name": "Variants",
