@@ -5,7 +5,13 @@ import type { UndefNullStr } from '../../lib/text/text'
 import Cookies from 'js-cookie'
 import { jwtDecode, type JwtPayload } from 'jwt-decode'
 import type { IDBEntity } from '../../interfaces/database'
-import { IRBACGroup, PERMISSION_ALL, ROLE_ADMIN, ROLE_SUPER } from './rbac'
+import {
+  IRBACGroup,
+  IRBACRole,
+  PERMISSION_ALL,
+  ROLE_ADMIN,
+  ROLE_SUPER,
+} from './rbac'
 //import { CSRF_COOKIE_NAME } from './edb-auth'
 
 export interface INewUser extends IEdbUser {
@@ -48,7 +54,9 @@ export interface IBasicEdbUser extends IDBEntity {
   //name: string
   client?: IClientInfo
   pictureUrl?: string
-  groups: IRBACGroup[]
+  groups?: IRBACGroup[]
+  roles?: IRBACRole[]
+  permissions?: IDBEntity[]
   authProviders?: IAuthProvider[]
 }
 
