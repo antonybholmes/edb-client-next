@@ -7,7 +7,6 @@ import {
   IClientInfo,
   SESSION_UPDATE_USER_URL,
   TEXT_MY_ACCOUNT,
-  type IAuthProvider,
   type IEdbUser,
 } from '@/components/edb/edb'
 
@@ -284,16 +283,16 @@ export function MyAccountPage() {
   //   setAccount(account)
   // }
 
-  const now = new Date()
+  //const now = new Date()
 
   //sort authproviders by updated data
-  const authProviders: IAuthProvider[] =
-    session && session.user.authProviders
-      ? session.user.authProviders.sort(
-          (a, b) =>
-            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-        )
-      : []
+  // const providers: IAuthProvider[] =
+  //   session && session.user.providers
+  //     ? session.user.providers.sort(
+  //         (a, b) =>
+  //           new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+  //       )
+  //     : []
 
   return (
     <CenterLayout title={TEXT_MY_ACCOUNT}>

@@ -57,7 +57,7 @@ export interface IBasicEdbUser extends IDBEntity {
   groups?: IRBACGroup[]
   roles?: IRBACRole[]
   permissions?: IDBEntity[]
-  authProviders?: IAuthProvider[]
+  providers?: IAuthProvider[]
 }
 
 // Properties we're ok caching in local storage
@@ -67,7 +67,7 @@ export const DEFAULT_BASIC_EDB_USER: IBasicEdbUser = {
   email: '',
   name: '',
   groups: [],
-  authProviders: [],
+  providers: [],
 }
 
 // Adds properties obtained from querying the edb server
