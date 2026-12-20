@@ -38,7 +38,11 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 
 import { getCSRFToken } from '@/components/edb/auth/csrf'
 import { useAppInfo } from '@/components/edb/edb-settings'
-import { flattenGroups, flattenRoles, IRBACGroup } from '@/components/edb/rbac'
+import {
+  flattenGroups,
+  flattenRoles,
+  IRBACResults,
+} from '@/components/edb/rbac'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { newUuid } from '@/lib/id'
@@ -77,14 +81,14 @@ export function AdminUserDashboardPage() {
     setAppInfo(APP_INFO)
   }, [setAppInfo])
 
-  const { data: groups } = useQuery({
+  const { data: rbac } = useQuery({
     queryKey: ['groups'],
     queryFn: async () => {
       const accessToken = await fetchAccessToken()
 
       const csrfToken = await getCSRFToken()
 
-      const res = await httpFetch.getJson<{ data: IRBACGroup[] }>(
+      const res = await httpFetch.getJson<{ data: IRBACResults }>(
         API_ADMIN_GROUPS_URL,
         {
           headers: csfrWithTokenHeaders(csrfToken, accessToken),
@@ -193,7 +197,7 @@ export function AdminUserDashboardPage() {
                 payload: {
                   title: 'Edit User',
                   user: row.original,
-                  groups,
+                  groups: rbac?.groups ?? [],
                   callback: (user: INewUser) => {
                     updateUser(user)
                   },
@@ -268,7 +272,7 @@ export function AdminUserDashboardPage() {
                 payload: {
                   title: 'Edit User',
                   user: props.getValue(),
-                  groups,
+                  groups: rbac?.groups ?? [],
                   callback: (user: INewUser) => {
                     updateUser(user)
                   },
@@ -390,7 +394,7 @@ export function AdminUserDashboardPage() {
                       payload: {
                         title: 'New User',
                         user: { ...DEFAULT_EDB_USER },
-                        groups,
+                        groups: rbac?.groups ?? [],
                         callback: (user: INewUser) => {
                           newUser(user)
                         },

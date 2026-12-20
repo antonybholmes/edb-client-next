@@ -12,6 +12,12 @@ export interface IRBACGroup extends IDBEntity {
   roles: IRBACRole[]
 }
 
+export interface IRBACResults {
+  groups: IRBACGroup[]
+  roles: IRBACRole[]
+  permissions: IDBEntity[]
+}
+
 export interface RolePermissions {
   name: string
   permissions: string[]
