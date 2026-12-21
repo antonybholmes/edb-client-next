@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Bug fixes and updates.
 - Support for login history in account.
 - Refined jobs and user api.
 

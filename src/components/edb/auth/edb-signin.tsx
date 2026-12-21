@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import { SignInIcon } from '@/components/icons/sign-in-icon'
 import { UserIcon } from '@/components/icons/user-icon'
@@ -363,7 +363,13 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
     }
   }, [])
 
-  const cachedUserInfo: IBasicEdbUser = { ...DEFAULT_BASIC_EDB_USER }
+  const cachedUserInfo: IBasicEdbUser = useMemo(
+    () => ({
+      ...DEFAULT_BASIC_EDB_USER,
+      ...session?.user,
+    }),
+    [session?.user]
+  )
 
   const isAdmin = session ? hasAdminPermission(session?.user) : false
 
