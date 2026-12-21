@@ -141,7 +141,7 @@ export function EditUserDialog({
       apiKeys: [],
       isLocked: false,
       groups: [],
-      selectedGroups: user?.groups.map((g) => g.id) || [],
+      selectedGroups: user?.access?.groups.map((g) => g.id) || [],
       ...user,
     },
   })

@@ -86,27 +86,27 @@ export type TokenOpts = { audience?: string }
 //   return { getAccessToken, getUpdateToken }
 // }
 
-const tokenPromises: Record<string, Promise<string>> = {}
+// const tokenPromises: Record<string, Promise<string>> = {}
 
-export async function getToken(type: TokenType, opts: TokenOpts = {}) {
-  const { audience = DEFAULT_AUDIENCE } = opts
-  const key = `${type}:${audience}`
+// export async function getToken(type: TokenType, opts: TokenOpts = {}) {
+//   const { audience = DEFAULT_AUDIENCE } = opts
+//   const key = `${type}:${audience}`
 
-  if (!tokenPromises[key]) {
-    tokenPromises[key] = fetchTokenFromServer(type, opts).finally(() => {
-      delete tokenPromises[key]
-    })
-  }
+//   if (!tokenPromises[key]) {
+//     tokenPromises[key] = fetchTokenFromServer(type, opts).finally(() => {
+//       delete tokenPromises[key]
+//     })
+//   }
 
-  return tokenPromises[key]
-}
+//   return tokenPromises[key]
+// }
 
 export async function getAccessToken(opts: TokenOpts = {}) {
-  return getToken('access', opts)
+  return fetchTokenFromServer('access', opts)
 }
 
 export async function getUpdateToken(opts: TokenOpts = {}) {
-  return getToken('update', opts)
+  return fetchTokenFromServer('update', opts)
 }
 
 async function fetchTokenFromServer(

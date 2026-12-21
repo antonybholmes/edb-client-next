@@ -73,14 +73,14 @@ export function SignInPage() {
     setRedirect(state.target)
   }, [])
 
-  useEffect(() => {
-    if (settings.users.length! > 0) {
-      const email = settings.users[0]?.email
-      if (email) {
-        form.setValue('email', email)
-      }
-    }
-  }, [settings, form])
+  // useEffect(() => {
+  //   if (settings.users.length! > 0) {
+  //     const email = settings.users[0]?.email
+  //     if (email) {
+  //       form.setValue('email', email)
+  //     }
+  //   }
+  // }, [settings, form])
 
   async function onSubmit(
     data: { email: string; otp: string },

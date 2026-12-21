@@ -3,6 +3,7 @@
 import { TEXT_EMAIL_ERROR } from '@/layouts/signin-layout'
 
 import {
+  API_ACCOUNT_LOGIN_HISTORY_URL,
   DEFAULT_EDB_USER,
   IClientInfo,
   SESSION_UPDATE_USER_URL,
@@ -27,7 +28,7 @@ import { Input } from '@/themed/baseui/input'
 
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
 import { httpFetch } from '@/lib/http/http-fetch'
-import { csfrHeaders } from '@/lib/http/urls'
+import { bearerHeaders, csfrHeaders } from '@/lib/http/urls'
 
 import { useForm, UseFormReturn } from 'react-hook-form'
 
@@ -42,27 +43,26 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 import { getCSRFToken } from '@/components/edb/auth/csrf'
 import { ReloadIcon } from '@/components/icons/reload-icon'
 import { BaseCol } from '@/components/layout/base-col'
+import { CenterRow } from '@/components/layout/center-row'
 import { Card } from '@/components/shadcn/ui/themed/card'
 import { IconButton } from '@/components/shadcn/ui/themed/icon-button'
+import { parseUserAgent } from '@/lib/http/agent'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useQuery } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import {
   Boxes,
   Calendar,
   Camera,
   Edit3,
-  Globe,
   Key,
-  MapPin,
+  Monitor,
+  Smartphone,
   User,
 } from 'lucide-react'
 import z from 'zod'
 import { CodeBlock } from './code-block'
-import {
-  getCountryName,
-  getCurrentShortOffset,
-  getCurrentTimeZoneShortName,
-} from './location'
+import { getCountryName } from './location'
 
 export const UserFormSchema = z.object({
   id: z.string(),
@@ -103,29 +103,53 @@ export const UserFormSchema = z.object({
   //     ),
   //   })
   // ),
-  groups: z
-    .array(
-      z.object({
-        id: z.string().optional(),
-        name: z.string(),
-      })
-    )
-    .optional(),
-  roles: z
-    .array(
-      z.object({
-        id: z.string().optional(),
-        name: z.string(),
-      })
-    )
-    .optional(),
-  permissions: z
-    .array(
-      z.object({
-        id: z.string().optional(),
-        name: z.string(),
-      })
-    )
+  access: z
+    .object({
+      groups: z
+        .array(
+          z.object({
+            id: z.string().optional(),
+            name: z.string(),
+            roles: z
+              .array(
+                z.object({
+                  id: z.string().optional(),
+                  name: z.string(),
+                  permissions: z.array(
+                    z.object({
+                      id: z.string().optional(),
+                      name: z.string(),
+                    })
+                  ),
+                })
+              )
+              .optional(),
+          })
+        )
+        .optional(),
+      roles: z
+        .array(
+          z.object({
+            id: z.string().optional(),
+            name: z.string(),
+            permissions: z.array(
+              z.object({
+                id: z.string().optional(),
+                name: z.string(),
+              })
+            ),
+          })
+        )
+        .optional(),
+      permissions: z
+        .array(
+          z.object({
+            id: z.string().optional(),
+            name: z.string(),
+          })
+        )
+        .optional(),
+    })
     .optional(),
   authProviders: z.array(
     z.object({
@@ -139,18 +163,18 @@ export const UserFormSchema = z.object({
   apiKeys: z.array(z.string()),
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
-  logins: z
-    .array(
-      z.object({
-        city: z.string().optional(),
-        country: z.string().optional(),
-        latitude: z.number().optional(),
-        longitude: z.number().optional(),
-        timezone: z.string().optional(),
-        region: z.string().optional(),
-      })
-    )
-    .optional(),
+  // logins: z
+  //   .array(
+  //     z.object({
+  //       city: z.string().optional(),
+  //       country: z.string().optional(),
+  //       latitude: z.number().optional(),
+  //       longitude: z.number().optional(),
+  //       timezone: z.string().optional(),
+  //       region: z.string().optional(),
+  //     })
+  //   )
+  //   .optional(),
 })
 
 type UserFormValue = z.infer<typeof UserFormSchema>
@@ -162,7 +186,23 @@ export function MyAccountPage() {
 
   const [isEditing, setIsEditing] = useState(false)
 
-  const { session, refreshSession, fetchAccessToken } = useEdbAuth()
+  const { session, forceSessionRefresh, fetchAccessToken } = useEdbAuth()
+
+  const { data: logins } = useQuery({
+    queryKey: ['user'],
+    queryFn: async () => {
+      const accessToken = await fetchAccessToken()
+
+      const res = await httpFetch.getJson<{ data: IClientInfo[] }>(
+        API_ACCOUNT_LOGIN_HISTORY_URL,
+        {
+          headers: bearerHeaders(accessToken),
+        }
+      )
+
+      return res.data
+    },
+  })
 
   //const [roles, setRoles] = useState<string[]>([])
   //const roles = useMemo(() => rolesFromAccessToken(accessToken), [accessToken])
@@ -262,7 +302,7 @@ export function MyAccountPage() {
       //const user: IUser = res.data
 
       // force update
-      refreshSession()
+      // refreshSession()
 
       openDialog({
         variant: 'alert',
@@ -403,7 +443,7 @@ export function MyAccountPage() {
                   size="md"
                   rounded="full"
                   onClick={() => {
-                    refreshSession()
+                    forceSessionRefresh()
                   }}
                   title="Reload account information"
                 >
@@ -450,13 +490,13 @@ export function MyAccountPage() {
                   label="Groups"
                   formatField={(v) =>
                     textJoin(
-                      ((v ?? []) as { name: string }[])
+                      ((v as { groups: { name: string }[] })?.groups ?? [])
                         .map((group) => group.name)
                         .sort()
                     )
                   }
 
-                  name="groups"
+                  name="access"
                 />
 
                 <DetailField
@@ -466,10 +506,12 @@ export function MyAccountPage() {
                   label="Roles"
                   formatField={(v) =>
                     textJoin(
-                      ((v ?? []) as { name: string }[]).map((role) => role.name)
+                      ((v as { roles: { name: string }[] })?.roles ?? []).map(
+                        (role) => role.name
+                      )
                     )
                   } //flattenRoles(v as IRBACGroup[]))}
-                  name="roles"
+                  name="access"
                 />
 
                 <DetailField
@@ -479,13 +521,16 @@ export function MyAccountPage() {
                   label="Permissions"
                   formatField={(v) =>
                     textJoin(
-                      ((v ?? []) as { name: string }[]).map((perm) => perm.name)
+                      (
+                        (v as { permissions: { name: string }[] })
+                          ?.permissions ?? []
+                      ).map((perm) => perm.name)
                     )
                   } //flattenRoles(v as IRBACGroup[]))}
-                  name="permissions"
+                  name="access"
                 />
 
-                <DetailField
+                {/* <DetailField
                   form={form}
                   isEditing={isEditing}
                   icon={<MapPin className="w-4 h-4 text-foreground/50" />}
@@ -503,9 +548,9 @@ export function MyAccountPage() {
                     return `${latestLogin?.city}, ${latestLogin?.region}, ${getCountryName(latestLogin?.country)}`
                   }}
                   name="logins"
-                />
+                /> */}
 
-                <DetailField
+                {/* <DetailField
                   form={form}
                   isEditing={isEditing}
                   icon={<Globe className="w-4 h-4 text-foreground/50" />}
@@ -524,7 +569,7 @@ export function MyAccountPage() {
                     return `${getCurrentTimeZoneShortName(tz)} (${getCurrentShortOffset(tz)})`
                   }}
                   name="logins"
-                />
+                /> */}
 
                 <DetailField
                   form={form}
@@ -535,6 +580,70 @@ export function MyAccountPage() {
                   name="isLocked"
                 />
               </div>
+            </Card>
+
+            <Card className="p-6">
+              <VCenterRow className="border-b border-border pb-4 justify-between">
+                <BaseCol>
+                  <h3 className="text-base font-semibold">Recent Logins</h3>
+                  <p className="text-xs text-foreground/50 mt-0.5">
+                    Your recent login activity and locations.
+                  </p>
+                </BaseCol>
+              </VCenterRow>
+              <ul>
+                {(logins ?? []).map((login, index) => {
+                  const agentInfo = parseUserAgent(login.agent)
+                  return (
+                    <li
+                      key={index}
+                      className="flex items-center gap-3 py-2 border-b border-border justify-between"
+                    >
+                      <VCenterRow className="gap-2">
+                        <CenterRow className="w-8 h-8 rounded-lg bg-muted aspect-square shrink-0">
+                          {agentInfo.device === 'Desktop' ? (
+                            <Monitor size={16} />
+                          ) : (
+                            <Smartphone size={16} />
+                          )}
+                        </CenterRow>
+                        <BaseCol>
+                          <VCenterRow className="gap-2">
+                            <span className="text-sm font-medium mt-0.5 block">
+                              {agentInfo.summary}
+                            </span>
+                            {index == 0 && (
+                              <span className="text-xs inline-flex items-center bg-emerald-100 text-emerald-500 rounded-full px-2 py-0.5 gap-x-1">
+                                <span className="w-1 h-1 bg-emerald-500 rounded-full shrink-0 aspect-square" />
+                                Current Session
+                              </span>
+                            )}
+                          </VCenterRow>
+                          <VCenterRow className="gap-2">
+                            <span className="text-sm text-foreground/50">
+                              {login.city}, {login.region},{' '}
+                              {getCountryName(login.country)}
+                            </span>
+                            <span className="w-1 h-1 bg-foreground/50 rounded-full shrink-0 aspect-square" />
+                            <span className="text-sm text-foreground/50">
+                              {login.ip}
+                            </span>
+                          </VCenterRow>
+                        </BaseCol>
+                      </VCenterRow>
+
+                      <div>
+                        <span className=" text-xs text-foreground/50">
+                          {format(
+                            new Date(login.created),
+                            'MMM dd, yyyy HH:mm'
+                          )}
+                        </span>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
             </Card>
           </BaseCol>
 

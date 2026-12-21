@@ -149,12 +149,12 @@ export function AdminUserDashboardPage() {
       header: 'Email',
     }),
 
-    columnHelper.accessor('groups', {
+    columnHelper.accessor('access', {
       id: 'groups',
       header: 'Groups',
       cell: (props) => (
         <BaseCol className="gap-y-0.5">
-          {props.getValue().map((group) => (
+          {props.getValue().groups.map((group) => (
             <div key={group.id} className="truncate" title={group.name}>
               {group.name}
             </div>
@@ -163,14 +163,14 @@ export function AdminUserDashboardPage() {
       ),
     }),
 
-    columnHelper.accessor('roles', {
+    columnHelper.accessor('access', {
       id: 'roles',
       header: 'Roles',
       cell: (props) => (
         <BaseCol className="gap-y-0.5">
           {props
             .getValue()
-            .map((role) => role.name)
+            .roles.map((role) => role.name)
             .flat()
             .map((role) => (
               <div key={role} className="truncate" title={role}>
@@ -181,14 +181,14 @@ export function AdminUserDashboardPage() {
       ),
     }),
 
-    columnHelper.accessor('permissions', {
+    columnHelper.accessor('access', {
       id: 'permissions',
       header: 'Permissions',
       cell: (props) => (
         <BaseCol className="gap-y-0.5">
           {props
             .getValue()
-            .map((p) => p.name)
+            .permissions.map((p) => p.name)
             .flat()
             .map((role) => (
               <div key={role} className="truncate" title={role}>
@@ -277,7 +277,7 @@ export function AdminUserDashboardPage() {
 
           {props
             .getValue()
-            .groups.map((group) => flattenGroups([group]))
+            .access.groups.map((group) => flattenGroups([group]))
             .flat()
             .map((group) => (
               <div key={group} className="truncate">

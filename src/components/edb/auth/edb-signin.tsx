@@ -363,10 +363,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
     }
   }, [])
 
-  const cachedUserInfo: IBasicEdbUser =
-    settings.users.length > 0
-      ? settings.users[0]!
-      : { ...DEFAULT_BASIC_EDB_USER }
+  const cachedUserInfo: IBasicEdbUser = { ...DEFAULT_BASIC_EDB_USER }
 
   const isAdmin = session ? hasAdminPermission(session?.user) : false
 

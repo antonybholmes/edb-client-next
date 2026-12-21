@@ -54,8 +54,8 @@ export function SupabaseSignIn() {
   const form = useForm({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      name: settings?.users.length > 0 ? settings.users[0]!.name : '',
-      email: settings?.users.length > 0 ? settings.users[0]!.email : '',
+      //name: settings?.users.length > 0 ? settings.users[0]!.name : '',
+      // email: settings?.users.length > 0 ? settings.users[0]!.email : '',
       token: '',
     },
   })

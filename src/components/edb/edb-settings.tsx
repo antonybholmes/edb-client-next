@@ -13,7 +13,6 @@ import {
   IXYAxisDisplayProps,
 } from '../plot/axes/svg-axis-props'
 import { DEFAULT_COLORBAR_PROPS, IColorBarProps } from '../plot/svg-props'
-import type { IBasicEdbUser } from './edb'
 import { useTheme } from './theme'
 
 const SETTINGS_KEY = `${config.appId}:settings:v56`
@@ -28,7 +27,7 @@ export const TOOLBAR_STYLE_MAP: Record<ToolbarStyle, string> = {
 }
 
 export interface IEdbSettings {
-  users: IBasicEdbUser[]
+  //s users: IBasicEdbUser[]
   passwordless: boolean
   staySignedIn: boolean
   toolbars: {
@@ -72,7 +71,7 @@ export const DEFAULT_EDB_SETTINGS: IEdbSettings = {
   passwordless: true,
   staySignedIn: true,
   // instead of using null, use an empty list to indicate nothing is cached
-  users: [],
+  // users: [],
   toolbars: {
     groups: {
       labels: {

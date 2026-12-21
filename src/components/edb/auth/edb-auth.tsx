@@ -11,7 +11,6 @@ import {
   SESSION_SIGNOUT_URL,
   SESSION_SUPABASE_SIGNIN_URL,
   validateToken,
-  type IBasicEdbUser,
   type IEdbSession,
 } from '@/components/edb/edb'
 import { httpFetch } from '@/lib/http/http-fetch'
@@ -24,13 +23,13 @@ import {
 //import { useQueryClient } from '@tanstack/react-query'
 
 import { produce } from 'immer'
-import { useEffect } from 'react'
 import { create } from 'zustand'
 import { logger } from '../../../lib/logger'
-import { useEdbSettings, useEdbSettingsStore } from '../edb-settings'
+import { useEdbSettings } from '../edb-settings'
 
 import { persist } from 'zustand/middleware'
 
+import { useQuery } from '@tanstack/react-query'
 import { getCSRFToken } from './csrf'
 import {
   DEFAULT_AUDIENCE,
@@ -143,21 +142,21 @@ export function useEdbSignIn(): ISigninHook {
 // }
 
 export interface IEdbAuthStore {
-  session: IEdbSession | null
+  //session: IEdbSession | null
   loaded: boolean
   accessTokens: Record<string, string>
   error: string
 
   //csrfToken: string
   //setAccessToken: (token: string, audience?: string) => void
-  refreshSession: () => Promise<IEdbSession | null>
+  //forceSessionRefresh: () => Promise<IEdbSession | null>
   invalidateSession: () => void
-  fetchSession: () => Promise<IEdbSession | null>
+  //fetchSession: () => Promise<IEdbSession | null>
   fetchAccessToken: (opts?: { audience?: string }) => Promise<string>
 }
 
 export const useEdbAuthStore = create<IEdbAuthStore>((set, get) => ({
-  session: null,
+  //session: null,
   loaded: false,
   accessTokens: {},
   error: '',
@@ -180,49 +179,49 @@ export const useEdbAuthStore = create<IEdbAuthStore>((set, get) => ({
    * If the session is refreshed, it will also update the settings
    * with the current user information.
    */
-  fetchSession: async () => {
-    let s: IEdbSession | null = null
+  // fetchSession: async () => {
+  //   let s: IEdbSession | null = null
 
-    //const csrfToken = getCsrfToken()
+  //   //const csrfToken = getCsrfToken()
 
-    // After refreshing the session, we can fetch the session info
-    // to ensure we have the latest user information.
-    // This is useful if the user has updated their profile or roles.
+  //   // After refreshing the session, we can fetch the session info
+  //   // to ensure we have the latest user information.
+  //   // This is useful if the user has updated their profile or roles.
 
-    try {
-      const res = await httpFetch.getJson<{ data: IEdbSession }>(
-        SESSION_INFO_URL,
-        {
-          //headers: csfrHeaders(csrfToken),
-          withCredentials: true,
-        }
-      )
+  //   try {
+  //     const res = await httpFetch.getJson<{ data: IEdbSession }>(
+  //       SESSION_INFO_URL,
+  //       {
+  //         //headers: csfrHeaders(csrfToken),
+  //         withCredentials: true,
+  //       }
+  //     )
 
-      s = res.data
+  //     s = res.data
 
-      set({ session: s, loaded: true, error: '' })
+  //     //set({ session: s, loaded: true, error: '' })
 
-      if (useEdbSettingsStore.getState().users.length === 0) {
-        useEdbSettingsStore.setState({
-          users: [
-            {
-              //username: s!.user.username,
-              id: s!.user.id,
-              email: s!.user.email,
-              name: s!.user.name,
-              pictureUrl: s!.user.pictureUrl,
-              groups: s!.user.groups,
-            } as IBasicEdbUser,
-          ],
-        })
-      }
-    } catch {
-      set({ error: 'Failed to fetch session' })
-      s = null
-    }
+  //     if (useEdbSettingsStore.getState().users.length === 0) {
+  //       useEdbSettingsStore.setState({
+  //         users: [
+  //           {
+  //             //username: s!.user.username,
+  //             id: s!.user.id,
+  //             email: s!.user.email,
+  //             name: s!.user.name,
+  //             pictureUrl: s!.user.pictureUrl,
+  //             groups: s!.user.groups,
+  //           } as IBasicEdbUser,
+  //         ],
+  //       })
+  //     }
+  //   } catch {
+  //     set({ error: 'Failed to fetch session' })
+  //     s = null
+  //   }
 
-    return s
-  },
+  //   return s
+  // },
 
   /**
    * Forces a refresh of the current session.
@@ -230,39 +229,9 @@ export const useEdbAuthStore = create<IEdbAuthStore>((set, get) => ({
    * that the session is up to date with the server.
    * @returns
    */
-  refreshSession: async () => {
-    let csrfToken = await getCSRFToken() //token
-
-    // If the CSRF token is not available, attempt to fetch it.
-    //if (!csrfToken) {
-    //  csrfToken = await await fetchCSRFToken()
-    //}
-
-    if (!csrfToken) {
-      //console.warn('No CSRF token available to fetch access token')
-      set({ error: 'No CSRF token available to refresh session' })
-      return null
-    }
-
-    try {
-      logger.debug('refreshSession', csrfToken)
-
-      await httpFetch.post(SESSION_REFRESH_URL, {
-        headers: csfrHeaders(csrfToken),
-        withCredentials: true,
-      })
-
-      return get().fetchSession()
-    } catch (err: any) {
-      logger.warn('Failed to refresh session', err)
-      set({ error: 'Failed to refresh session' })
-      return null
-    }
-  },
 
   invalidateSession: () => {
     set({
-      session: null,
       loaded: false,
       accessTokens: {},
       error: '',
@@ -298,24 +267,26 @@ export interface IEdbAuthHook extends Omit<
   IEdbAuthStore,
   'setSigninMethod' | 'accessTokens' | 'invalidateSession'
 > {
+  session: IEdbSession | null
   sendOTP: (email: string) => Promise<void>
   signInWithEmailOTP: (email: string, otp: string) => Promise<void>
   signInWithApiKey: (key: string) => Promise<void>
   signInWithEmailAndPassword: (email: string, password: string) => Promise<void>
-  signInWithAuth0: (token: string) => Promise<IEdbSession | null>
-  signInWithCognito: (token: string) => Promise<IEdbSession | null>
-  signInWithClerk: (token: string) => Promise<IEdbSession | null>
-  signInWithSupabase: (token: string) => Promise<IEdbSession | null>
+  signInWithAuth0: (token: string) => Promise<void>
+  signInWithCognito: (token: string) => Promise<void>
+  signInWithClerk: (token: string) => Promise<void>
+  signInWithSupabase: (token: string) => Promise<void>
   fetchUpdateToken: () => Promise<string>
+  forceSessionRefresh: () => Promise<void>
   signout: () => Promise<void>
 }
 
-export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
-  const session = useEdbAuthStore((state) => state.session)
+export function useEdbAuth(): IEdbAuthHook {
+  //const session = useEdbAuthStore((state) => state.session)
   const invalidateSession = useEdbAuthStore((state) => state.invalidateSession)
   const loaded = useEdbAuthStore((state) => state.loaded)
-  const fetchSession = useEdbAuthStore((state) => state.fetchSession)
-  const refreshSession = useEdbAuthStore((state) => state.refreshSession)
+  //const fetchSession = useEdbAuthStore((state) => state.fetchSession)
+  //const refreshSession = useEdbAuthStore((state) => state.forceSessionRefresh)
 
   const error = useEdbAuthStore((state) => state.error)
 
@@ -325,15 +296,77 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
 
   const { settings, updateSettings } = useEdbSettings()
 
-  useEffect(() => {
-    async function setup() {
-      if (autoRefresh) {
-        await fetchSession()
-      }
+  // useEffect(() => {
+  //   async function setup() {
+  //     if (autoRefresh) {
+  //       await fetchSession()
+  //     }
+  //   }
+
+  //   setup()
+  // }, [autoRefresh])
+
+  const { data: session, refetch: refetchSession } = useQuery({
+    queryKey: ['session'],
+    queryFn: async () => {
+      const res = await httpFetch.getJson<{ data: IEdbSession }>(
+        SESSION_INFO_URL,
+        {
+          //headers: csfrHeaders(csrfToken),
+          withCredentials: true,
+        }
+      )
+
+      return res.data
+    },
+  })
+
+  // useEffect(() => {
+  //   if (!session) {
+  //     return
+  //   }
+
+  //   updateSettings({
+  //     users: [
+  //       {
+  //         //username: session!.user.username,
+  //         id: session!.user.id,
+  //         email: session!.user.email,
+  //         name: session!.user.name,
+  //         pictureUrl: session!.user.pictureUrl,
+  //       } as IBasicEdbUser,
+  //     ],
+  //   })
+  // }, [session])
+
+  async function forceSessionRefresh() {
+    let csrfToken = await getCSRFToken() //token
+
+    // If the CSRF token is not available, attempt to fetch it.
+    //if (!csrfToken) {
+    //  csrfToken = await await fetchCSRFToken()
+    //}
+
+    if (!csrfToken) {
+      //console.warn('No CSRF token available to fetch access token')
+      return null
     }
 
-    setup()
-  }, [autoRefresh])
+    try {
+      logger.debug('refreshSession', csrfToken)
+
+      await httpFetch.post(SESSION_REFRESH_URL, {
+        headers: csfrHeaders(csrfToken),
+        withCredentials: true,
+      })
+
+      refetchSession()
+    } catch (err: any) {
+      logger.warn('Failed to refresh session', err)
+
+      return null
+    }
+  }
 
   async function fetchUpdateToken(opts: TokenOpts = {}): Promise<string> {
     return await getUpdateToken(opts)
@@ -346,7 +379,7 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await fetchSession()
+    await refetchSession()
 
     setSignInMethod('api-key')
   }
@@ -358,7 +391,7 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await fetchSession()
+    await refetchSession()
 
     setSignInMethod('username-password')
   }
@@ -369,7 +402,7 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
       headers: JSON_CONTENT_HEADERS,
     })
 
-    await fetchSession()
+    await refetchSession()
   }
 
   async function signInWithEmailOTP(email: string, otp: string) {
@@ -379,11 +412,11 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await fetchSession()
+    await refetchSession()
     setSignInMethod('email-otp')
   }
 
-  async function signInWithAuth0(token: string): Promise<IEdbSession | null> {
+  async function signInWithAuth0(token: string) {
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone // 'Europe/London' //
 
     await httpFetch.post(SESSION_AUTH0_SIGNIN_URL, {
@@ -391,41 +424,33 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
       withCredentials: true,
     })
 
+    await refetchSession()
+
     setSignInMethod('auth0')
-
-    const session = await fetchSession()
-
-    return session
   }
 
-  async function signInWithCognito(token: string): Promise<IEdbSession | null> {
+  async function signInWithCognito(token: string) {
     await httpFetch.post(SESSION_COGNITO_SIGNIN_URL, {
       headers: bearerHeaders(token),
       withCredentials: true,
     })
 
-    const session = await fetchSession()
+    await refetchSession()
 
     setSignInMethod('cognito')
-
-    return session
   }
 
-  async function signInWithClerk(token: string): Promise<IEdbSession | null> {
+  async function signInWithClerk(token: string) {
     await httpFetch.post(SESSION_CLERK_SIGNIN_URL, {
       headers: bearerHeaders(token),
       withCredentials: true,
     })
 
-    const session = await fetchSession()
+    await refetchSession()
     setSignInMethod('clerk')
-
-    return session
   }
 
-  async function signInWithSupabase(
-    token: string
-  ): Promise<IEdbSession | null> {
+  async function signInWithSupabase(token: string) {
     await httpFetch.postJson(SESSION_SUPABASE_SIGNIN_URL, {
       headers: bearerHeaders(token),
       withCredentials: true,
@@ -434,10 +459,8 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
     // get a new token for this session
     //await fetchCsrfToken()
 
-    const session = await fetchSession()
+    await refetchSession()
     setSignInMethod('supabase')
-
-    return session
   }
 
   async function signout() {
@@ -451,11 +474,11 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
     invalidateSession()
 
     // remove user from cache
-    updateSettings(
-      produce(settings, (draft) => {
-        draft.users = []
-      })
-    )
+    // updateSettings(
+    //   produce(settings, (draft) => {
+    //     draft.users = []
+    //   })
+    // )
   }
 
   return {
@@ -470,8 +493,8 @@ export function useEdbAuth(autoRefresh: boolean = true): IEdbAuthHook {
     signInWithCognito,
     signInWithClerk,
     signInWithSupabase,
-    fetchSession,
-    refreshSession,
+
+    forceSessionRefresh,
     fetchAccessToken,
     fetchUpdateToken,
     signout,

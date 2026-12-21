@@ -31,7 +31,7 @@ import { config } from '@/config'
 import { newUuid } from '@/lib/id'
 import { addPeriod, capitalizeFirstWord } from '@/lib/text/capital-case'
 import { Toast } from '@base-ui/react/toast'
-import { useEffect, useRef, useState, type BaseSyntheticEvent } from 'react'
+import { useRef, useState, type BaseSyntheticEvent } from 'react'
 import { useForm } from 'react-hook-form'
 import z from 'zod'
 
@@ -62,14 +62,14 @@ export function SignInPage() {
     },
   })
 
-  useEffect(() => {
-    if (settings.users.length! > 0) {
-      const email = settings.users[0]?.email
-      if (email) {
-        form.setValue('email', email)
-      }
-    }
-  }, [settings, form])
+  // useEffect(() => {
+  //   if (settings.users.length! > 0) {
+  //     const email = settings.users[0]?.email
+  //     if (email) {
+  //       form.setValue('email', email)
+  //     }
+  //   }
+  // }, [settings, form])
 
   async function onSubmit(
     data: { email: string; otp: string },

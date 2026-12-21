@@ -49,15 +49,19 @@ export interface IClientInfo extends IDBEntity {
   region?: string
 }
 
+export interface IAccessControl {
+  groups?: IRBACGroup[]
+  roles?: IRBACRole[]
+  permissions?: IDBEntity[]
+}
+
 export interface IBasicEdbUser extends IDBEntity {
   //username: string
   email: string
   //name: string
   logins?: IClientInfo[]
   pictureUrl?: string
-  groups?: IRBACGroup[]
-  roles?: IRBACRole[]
-  permissions?: IDBEntity[]
+  access?: IAccessControl
   providers?: IAuthProvider[]
 }
 
@@ -67,7 +71,11 @@ export const DEFAULT_BASIC_EDB_USER: IBasicEdbUser = {
   //username: '',
   email: '',
   name: '',
-  groups: [],
+  access: {
+    groups: [],
+    roles: [],
+    permissions: [],
+  },
   providers: [],
 }
 
@@ -240,6 +248,9 @@ export const API_DNA_GENOMES_URL = `${API_MODULES_URL}/dna/genomes`
 export const API_GENECONV_URL = `${API_MODULES_URL}/geneconv`
 
 export const API_WGS_URL = `${API_MODULES_URL}/wgs`
+
+export const API_ACCOUNT_URL = `${EDB_API_URL}/account`
+export const API_ACCOUNT_LOGIN_HISTORY_URL = `${API_ACCOUNT_URL}/login-history`
 
 export const API_ADMIN_URL = `${EDB_API_URL}/admin`
 
@@ -460,17 +471,15 @@ function hasRole(user: IEdbUser, f: (roles: Set<string>) => boolean): boolean {
   // groups even if empty array, but to be safe we can skip
   // on null/undefined so that pages render since hasRole can
   // stop a lot of page rendering if it fails
-  if (!user.groups) {
+  if (!user || !user.access || !user.access.roles) {
     return false
   }
 
+  console.log('User access control roles:', user.access)
+
   const roles = new Set(
-    user.groups.flatMap((group) =>
-      group.roles.flatMap((role) =>
-        role.permissions.map(
-          (perm) => `${group.name}::${role.name}::${perm.name}`
-        )
-      )
+    user.access.roles.flatMap((role) =>
+      role.permissions.map((perm) => `${role.name}::${perm.name}`)
     )
   )
 
@@ -502,11 +511,11 @@ export function hasAdminRole(user: IEdbUser): boolean {
 }
 
 export function hasAdminPermission(user: IEdbUser): boolean {
-  if (!user) {
+  if (!user || !user.access) {
     return false
   }
 
-  if (user.permissions?.some((perm) => perm.name === PERMISSION_ADMIN)) {
+  if (user.access.permissions?.some((perm) => perm.name === PERMISSION_ADMIN)) {
     return true
   }
 
