@@ -113,17 +113,17 @@ export function JobsTable({
         </VCenterRow>
       ),
     }),
-    columnHelper.accessor('clientIP', {
+    columnHelper.accessor('client', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
       header: 'IP Address',
-      cell: (info) => info.getValue(),
+      cell: (info) => info.getValue()?.ip,
     }),
-    columnHelper.accessor('userAgent', {
+    columnHelper.accessor('client', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
       header: 'User Agent',
-      cell: (info) => info.getValue(),
+      cell: (info) => info.getValue()?.agent,
     }),
     columnHelper.accessor('errorMessage', {
       // enableResizing: false, // prevent this column from being resized

@@ -5,6 +5,7 @@ import {
   API_JOBS_URL,
   API_LIST_JOB_FILES_URL,
   API_TEST_JOBS_URL,
+  IClientInfo,
 } from '@/components/edb/edb'
 import { IDBEntity, IRecordStats } from '@/interfaces/database'
 import { httpFetch } from '@/lib/http/http-fetch'
@@ -55,8 +56,7 @@ export interface IJob {
   user?: IUser
   jobFiles?: IJobFile[]
   status: JobStatus
-  clientIP?: string
-  userAgent?: string
+  client?: IClientInfo
   errorMessage?: string
   retryCount?: number
   createdAt: string

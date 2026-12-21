@@ -37,7 +37,7 @@ export interface IResetJwtPayload extends IEdbJwtPayload {
   data?: string
 }
 
-export interface IClientInfo {
+export interface IClientInfo extends IDBEntity {
   ip?: string
   agent?: string
   city?: string

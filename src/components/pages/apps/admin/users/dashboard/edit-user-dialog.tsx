@@ -30,11 +30,9 @@ const UserFormSchema = z.object({
   name: z
     .union([
       z.literal(''),
-      z
-        .string()
-        .regex(NAME_PATTERN, {
-          message: 'This does not seem like a valid name',
-        }),
+      z.string().regex(NAME_PATTERN, {
+        message: 'This does not seem like a valid name',
+      }),
     ])
     .optional(),
 
@@ -78,6 +76,7 @@ const UserFormSchema = z.object({
   selectedGroups: z.array(z.string()),
   client: z
     .object({
+      id: z.string(),
       ip: z.string().optional(),
       agent: z.string().optional(),
       city: z.string().optional(),
