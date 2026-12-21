@@ -49,18 +49,14 @@ export interface IJobFile extends IDBEntity {
   file: IFile
 }
 
-export interface IJob {
-  id: string
-  name?: string
+export interface IJob extends IDBEntity {
   type: string
   user?: IUser
   jobFiles?: IJobFile[]
   status: JobStatus
   client?: IClientInfo
-  errorMessage?: string
+  error?: string
   retryCount?: number
-  createdAt: string
-  updatedAt: string
 }
 
 export interface IJobSearchResults {
@@ -70,7 +66,7 @@ export interface IJobSearchResults {
 
 export interface ISignedUrl {
   url: string
-  expiresAt?: string
+  expires?: string
   text?: string
 }
 

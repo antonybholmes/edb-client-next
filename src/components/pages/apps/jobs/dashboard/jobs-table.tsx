@@ -36,13 +36,13 @@ export function JobsTable({
       header: 'Name',
       cell: (info) => info.getValue(),
     }),
-    columnHelper.accessor('createdAt', {
+    columnHelper.accessor('created', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
       header: 'Created',
       cell: (info) => format(new Date(info.getValue()), 'yyyy-MM-dd HH:mm:ss'),
     }),
-    columnHelper.accessor('updatedAt', {
+    columnHelper.accessor('updated', {
       header: 'Updated',
       cell: (info) => format(new Date(info.getValue()), 'yyyy-MM-dd HH:mm:ss'),
     }),

@@ -127,7 +127,7 @@ export function newSankeyPlot(
     groupRows: groups,
     actions,
     type: 'plot',
-    createdAt: new Date().toISOString(),
+    created: new Date().toISOString(),
   }
 }
 

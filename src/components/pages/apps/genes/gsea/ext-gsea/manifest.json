@@ -3,9 +3,9 @@
   "description": "Extended GSEA.",
   "abbr": "ExG",
   "color": "#006666",
-  "version": "26.12.17.1094",
+  "version": "26.12.21.1096",
   "copyright": "(C) ${START_YEAR:2026} Antony Holmes",
-  "modified": "2026-12-17T17:58:15.193Z",
-  "hash": "29ca4f4520956b49909d1862195a2e3546def36507577fb177dfbb1156b392df",
-  "build": 1094
+  "modified": "2026-12-21T18:02:19.944Z",
+  "hash": "9b9054e0eff296d80e6a7332d7e5050c11df89fafb35fe40aa2887918775312a",
+  "build": 1096
 }

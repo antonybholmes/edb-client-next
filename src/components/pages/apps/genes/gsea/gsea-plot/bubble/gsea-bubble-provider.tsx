@@ -120,7 +120,7 @@ export function newGseaBubblePlot(
     groupRows: [],
     actions,
     type: 'plot',
-    createdAt: new Date().toISOString(),
+    created: new Date().toISOString(),
     ...gseaBubble,
   }
 }

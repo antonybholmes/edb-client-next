@@ -14,7 +14,7 @@ import { IHistoryData, IHistoryState } from './history-types'
 export const DEFAULT_FILE: IDBEntity = {
   id: '019f1f0d-87c5-75fd-a25f-3e7dbef278e3',
   name: 'Default File',
-  createdAt: '2026-07-01T18:59:41.291Z',
+  created: '2026-07-01T18:59:41.291Z',
 }
 
 export const DEFAULT_SHEET = DATAFRAME_100x26
@@ -37,7 +37,7 @@ export function init(): IHistoryData {
   let state: IHistoryState = {
     id,
     name: 'History',
-    createdAt: new Date().toISOString(),
+    created: new Date().toISOString(),
     ...initState(),
   }
 

@@ -88,7 +88,7 @@ export function JobDetailsSmallCard({
             </VCenterRow>
             <span className="text-sm font-semibold">{job.name}</span>
             <span className="text-xs text-foreground/50 tracking-tight">
-              {format(parseISO(job.createdAt), 'MMM d, yyyy HH:mm a')}
+              {format(parseISO(job.created), 'MMM d, yyyy HH:mm a')}
             </span>
           </BaseCol>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">

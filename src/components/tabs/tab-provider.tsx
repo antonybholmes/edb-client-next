@@ -1,4 +1,5 @@
 import { IChildrenProps } from '@/interfaces/children-props'
+import { IDBEntity } from '@/interfaces/database'
 import type { UndefStr } from '@/lib/text/text'
 import {
   ComponentType,
@@ -14,16 +15,15 @@ import {
 export type NodeType = 'folder' | 'file'
 export type OpenState = boolean | 'auto'
 
-export interface ITab {
+export interface ITab extends IDBEntity {
   //showChildren?: 'always' | 'auto' | 'never'
   // The id should be a unique identifier for the tab
-  id: string
+
   path?: string
   // Can be used as alternative name, for instance if the id is a uuid,
   // name can be something more human friendly
   //isGroup?: boolean
-  name?: string
-  description?: string
+
   type?: string
   //tab?: ReactNode
   icon?: ReactNode
@@ -57,7 +57,6 @@ export interface ITab {
   checked?: boolean
   //onCheckedChange?: (state: boolean) => void
   children?: ITab[]
-  createdAt?: string | number | Date
 }
 
 /**

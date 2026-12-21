@@ -38,11 +38,7 @@ import { useDialogs } from '@/components/dialogs/dialogs'
 
 import { getCSRFToken } from '@/components/edb/auth/csrf'
 import { useAppInfo } from '@/components/edb/edb-settings'
-import {
-  flattenGroups,
-  flattenRoles,
-  IRBACResults,
-} from '@/components/edb/rbac'
+import { flattenGroups, IRBACResults } from '@/components/edb/rbac'
 import { AppInfoButton } from '@/components/header/app-info-button'
 import { HeaderPortal } from '@/components/header/header-portal'
 import { newUuid } from '@/lib/id'
@@ -53,6 +49,7 @@ import { HCenterCol } from '@/components/layout/h-center-col'
 import { IRecordsPage, IRecordStats } from '@/interfaces/database'
 import { QueryBuilder } from '@/lib/http/query'
 import { useQuery } from '@tanstack/react-query'
+import { format } from 'date-fns'
 import { ResizeTable } from '../../../jobs/dashboard/resize-table'
 import APP_INFO from './manifest.json'
 import { UsersDialogsRoot, useUserDialogs } from './users-dialogs'
@@ -166,20 +163,52 @@ export function AdminUserDashboardPage() {
       ),
     }),
 
-    columnHelper.accessor('groups', {
+    columnHelper.accessor('roles', {
       id: 'roles',
       header: 'Roles',
       cell: (props) => (
         <BaseCol className="gap-y-0.5">
           {props
             .getValue()
-            .map((group) => flattenRoles([group]))
+            .map((role) => role.name)
             .flat()
             .map((role) => (
               <div key={role} className="truncate" title={role}>
                 {role}
               </div>
             ))}
+        </BaseCol>
+      ),
+    }),
+
+    columnHelper.accessor('permissions', {
+      id: 'permissions',
+      header: 'Permissions',
+      cell: (props) => (
+        <BaseCol className="gap-y-0.5">
+          {props
+            .getValue()
+            .map((p) => p.name)
+            .flat()
+            .map((role) => (
+              <div key={role} className="truncate" title={role}>
+                {role}
+              </div>
+            ))}
+        </BaseCol>
+      ),
+    }),
+
+    columnHelper.accessor('logins', {
+      id: 'logins',
+      header: 'Logins',
+      cell: (props) => (
+        <BaseCol className="gap-y-0.5">
+          {(props.getValue() ?? []).map((l) => (
+            <div key={l.id} className="truncate" title={l.created}>
+              {l.ip} {format(l.created, 'yyyy-MM-dd HH:mm:ss')}
+            </div>
+          ))}
         </BaseCol>
       ),
     }),
@@ -382,39 +411,38 @@ export function AdminUserDashboardPage() {
 
       <AdminLayout title="Users">
         <CenterCol className="grow">
-          <BaseCol className="w-9/10 gap-y-4">
-            <BaseCol className="flex flex-col gap-y-4">
-              <VCenterRow>
-                <Button
-                  //variant="theme"
-                  //rounded="full"
-                  onClick={() => {
-                    openUserDialog({
-                      type: 'edit-user',
-                      payload: {
-                        title: 'New User',
-                        user: { ...DEFAULT_EDB_USER },
-                        groups: rbac?.groups ?? [],
-                        callback: (user: INewUser) => {
-                          newUser(user)
-                        },
+          <BaseCol className="w-9/10 gap-y-2 grow">
+            <VCenterRow>
+              <Button
+                //variant="theme"
+                //rounded="full"
+                onClick={() => {
+                  openUserDialog({
+                    type: 'edit-user',
+                    payload: {
+                      title: 'New User',
+                      user: { ...DEFAULT_EDB_USER },
+                      groups: rbac?.groups ?? [],
+                      callback: (user: INewUser) => {
+                        newUser(user)
                       },
-                    })
-                  }}
-                  className="text-sm px-3"
-                >
-                  <PlusIcon /> <span>New User</span>
-                </Button>
-              </VCenterRow>
-              <ResizeTable
-                data={userSearchResults?.users ?? []}
-                columns={columns}
-                className="min-h-dvh"
-              />
-            </BaseCol>
+                    },
+                  })
+                }}
+                className="text-sm px-3"
+              >
+                <PlusIcon /> <span>New User</span>
+              </Button>
+            </VCenterRow>
+            <ResizeTable
+              data={userSearchResults?.users ?? []}
+              columns={columns}
+              //className="min-h-dvh"
+            />
 
             <HCenterCol className="text-xs">
               <PaginationComponent
+                rounded="full"
                 currentPage={page.page}
                 setCurrentPage={(p) => {
                   setPage({ ...page, page: p })

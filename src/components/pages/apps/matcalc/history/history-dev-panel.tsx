@@ -41,8 +41,8 @@ export function HistoryDevPanel() {
             <p>
               Created:{' '}
               {format(
-                selectedTab.createdAt
-                  ? new Date(selectedTab.createdAt)
+                selectedTab.created
+                  ? new Date(selectedTab.created)
                   : new Date(),
                 'yyyy-MM-dd HH:mm:ss'
               )}

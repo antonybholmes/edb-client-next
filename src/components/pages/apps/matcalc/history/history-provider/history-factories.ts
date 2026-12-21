@@ -36,7 +36,7 @@ export function newHeatMapPlot(
     props: { ...props, mode },
     actions,
     type: 'plot',
-    createdAt: new Date().toISOString(),
+    created: new Date().toISOString(),
   }
 }
 
@@ -74,7 +74,7 @@ export function newBoxPlot(
     hueOrder,
     singlePlotDisplayOptions,
     type: 'plot',
-    createdAt: new Date().toISOString(),
+    created: new Date().toISOString(),
   }
 }
 
@@ -99,7 +99,7 @@ export function newVolcanoPlot(
     props,
     actions,
     type: 'plot',
-    createdAt: new Date().toISOString(),
+    created: new Date().toISOString(),
   }
 }
 
@@ -114,7 +114,7 @@ export function newHistoryFile(name: string): IDBEntity {
   return {
     id: newUuid(),
     name,
-    createdAt: new Date().toISOString(),
+    created: new Date().toISOString(),
   }
 }
 

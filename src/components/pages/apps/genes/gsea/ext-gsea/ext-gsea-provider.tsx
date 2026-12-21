@@ -71,7 +71,7 @@ export function newExtGseaPlot(
     props,
     actions,
     type: 'plot',
-    createdAt: new Date().toISOString(),
+    created: new Date().toISOString(),
   }
 }
 

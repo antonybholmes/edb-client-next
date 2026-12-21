@@ -8,6 +8,7 @@ import type { IDBEntity } from '../../interfaces/database'
 import {
   IRBACGroup,
   IRBACRole,
+  PERMISSION_ADMIN,
   PERMISSION_ALL,
   ROLE_ADMIN,
   ROLE_SUPER,
@@ -52,7 +53,7 @@ export interface IBasicEdbUser extends IDBEntity {
   //username: string
   email: string
   //name: string
-  client?: IClientInfo
+  logins?: IClientInfo[]
   pictureUrl?: string
   groups?: IRBACGroup[]
   roles?: IRBACRole[]
@@ -92,15 +93,15 @@ export const EPOCH_DATE = new Date('1970-01-01T00:00:00Z')
 
 export interface IEdbSession {
   user: IEdbUser
-  createdAt: Date
-  expiresAt: Date
+  created: string
+  expires: string
 }
 
-export const DEFAULT_EDB_SESSION: IEdbSession = {
-  user: { ...DEFAULT_EDB_USER },
-  createdAt: EPOCH_DATE,
-  expiresAt: EPOCH_DATE,
-}
+// export const DEFAULT_EDB_SESSION: IEdbSession = {
+//   user: { ...DEFAULT_EDB_USER },
+//   created: EPOCH_DATE.toISOString(),
+//   expires: EPOCH_DATE.toISOString(),
+// }
 
 export const EDB_API_URL = process.env.NEXT_PUBLIC_EDB_API_URL //process.env.NEXT_PUBLIC_EDB_API_URL
 export const APP_URL = process.env.NEXT_PUBLIC_SITE_URL //process.env.NEXT_PUBLIC_SITE_URL
@@ -501,6 +502,14 @@ export function hasAdminRole(user: IEdbUser): boolean {
 }
 
 export function hasAdminPermission(user: IEdbUser): boolean {
+  if (!user) {
+    return false
+  }
+
+  if (user.permissions?.some((perm) => perm.name === PERMISSION_ADMIN)) {
+    return true
+  }
+
   return hasRole(user, (roles) => {
     for (let role of roles) {
       if (role.includes(PERMISSION_ALL)) {

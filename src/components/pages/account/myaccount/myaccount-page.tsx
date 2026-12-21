@@ -40,7 +40,6 @@ import { CenterLayout } from '@/layouts/center-layout'
 
 import { useDialogs } from '@/components/dialogs/dialogs'
 import { getCSRFToken } from '@/components/edb/auth/csrf'
-import { flattenRoles, IRBACGroup } from '@/components/edb/rbac'
 import { ReloadIcon } from '@/components/icons/reload-icon'
 import { BaseCol } from '@/components/layout/base-col'
 import { Card } from '@/components/shadcn/ui/themed/card'
@@ -86,24 +85,48 @@ export const UserFormSchema = z.object({
     message: TEXT_EMAIL_ERROR,
   }),
   pictureUrl: z.string(),
-  groups: z.array(
-    z.object({
-      id: z.string(),
-      name: z.string(),
-      roles: z.array(
-        z.object({
-          id: z.string(),
-          name: z.string(),
-          permissions: z.array(
-            z.object({
-              id: z.string(),
-              name: z.string(),
-            })
-          ),
-        })
-      ),
-    })
-  ),
+  // groups: z.array(
+  //   z.object({
+  //     id: z.string(),
+  //     name: z.string(),
+  //     roles: z.array(
+  //       z.object({
+  //         id: z.string(),
+  //         name: z.string(),
+  //         permissions: z.array(
+  //           z.object({
+  //             id: z.string(),
+  //             name: z.string(),
+  //           })
+  //         ),
+  //       })
+  //     ),
+  //   })
+  // ),
+  groups: z
+    .array(
+      z.object({
+        id: z.string().optional(),
+        name: z.string(),
+      })
+    )
+    .optional(),
+  roles: z
+    .array(
+      z.object({
+        id: z.string().optional(),
+        name: z.string(),
+      })
+    )
+    .optional(),
+  permissions: z
+    .array(
+      z.object({
+        id: z.string().optional(),
+        name: z.string(),
+      })
+    )
+    .optional(),
   authProviders: z.array(
     z.object({
       id: z.string(),
@@ -116,15 +139,17 @@ export const UserFormSchema = z.object({
   apiKeys: z.array(z.string()),
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
-  location: z
-    .object({
-      city: z.string().optional(),
-      country: z.string().optional(),
-      latitude: z.number().optional(),
-      longitude: z.number().optional(),
-      timezone: z.string().optional(),
-      region: z.string().optional(),
-    })
+  logins: z
+    .array(
+      z.object({
+        city: z.string().optional(),
+        country: z.string().optional(),
+        latitude: z.number().optional(),
+        longitude: z.number().optional(),
+        timezone: z.string().optional(),
+        region: z.string().optional(),
+      })
+    )
     .optional(),
 })
 
@@ -425,7 +450,7 @@ export function MyAccountPage() {
                   label="Groups"
                   formatField={(v) =>
                     textJoin(
-                      (v as { name: string }[])
+                      ((v ?? []) as { name: string }[])
                         .map((group) => group.name)
                         .sort()
                     )
@@ -439,8 +464,25 @@ export function MyAccountPage() {
                   isEditing={isEditing}
                   icon={<Boxes className="w-4 h-4 text-foreground/50" />}
                   label="Roles"
-                  formatField={(v) => textJoin(flattenRoles(v as IRBACGroup[]))}
-                  name="groups"
+                  formatField={(v) =>
+                    textJoin(
+                      ((v ?? []) as { name: string }[]).map((role) => role.name)
+                    )
+                  } //flattenRoles(v as IRBACGroup[]))}
+                  name="roles"
+                />
+
+                <DetailField
+                  form={form}
+                  isEditing={isEditing}
+                  icon={<Boxes className="w-4 h-4 text-foreground/50" />}
+                  label="Permissions"
+                  formatField={(v) =>
+                    textJoin(
+                      ((v ?? []) as { name: string }[]).map((perm) => perm.name)
+                    )
+                  } //flattenRoles(v as IRBACGroup[]))}
+                  name="permissions"
                 />
 
                 <DetailField
@@ -450,11 +492,17 @@ export function MyAccountPage() {
                   label="Location"
 
                   formatField={(v) => {
-                    const loc = v as IClientInfo
+                    const loc = v as IClientInfo[]
 
-                    return `${loc?.city}, ${loc?.region}, ${getCountryName(loc?.country)}`
+                    if (!loc || loc.length === 0) {
+                      return 'Unknown Location'
+                    }
+
+                    const latestLogin = loc[0]
+
+                    return `${latestLogin?.city}, ${latestLogin?.region}, ${getCountryName(latestLogin?.country)}`
                   }}
-                  name="location"
+                  name="logins"
                 />
 
                 <DetailField
@@ -464,10 +512,18 @@ export function MyAccountPage() {
                   label="Timezone"
 
                   formatField={(v) => {
-                    const tz = (v as IClientInfo)?.timezone ?? 'UTC'
+                    const loc = v as IClientInfo[]
+
+                    if (!loc || loc.length === 0) {
+                      return 'Unknown Location'
+                    }
+
+                    const latestLogin = loc[0]
+
+                    const tz = latestLogin?.timezone ?? 'UTC'
                     return `${getCurrentTimeZoneShortName(tz)} (${getCurrentShortOffset(tz)})`
                   }}
-                  name="location"
+                  name="logins"
                 />
 
                 <DetailField

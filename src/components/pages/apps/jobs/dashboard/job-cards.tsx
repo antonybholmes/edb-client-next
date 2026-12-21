@@ -88,7 +88,7 @@ export function JobDetailsCard({
               </VCenterRow>
               <span className="font-semibold">{job.name}</span>
               <span className="text-sm text-foreground/50 tracking-tight">
-                {format(parseISO(job.createdAt), 'MMM d, yyyy HH:mm a')}
+                {format(parseISO(job.created), 'MMM d, yyyy HH:mm a')}
               </span>
             </BaseCol>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -177,7 +177,7 @@ export function StatusBadge({ job }: { job: IJob }) {
         STATUS_COLOR[job.status].text,
         STATUS_COLOR[job.status].bg
       )}
-      title={job.status === 'error' ? job.errorMessage : undefined}
+      title={job.status === 'error' ? job.error : undefined}
     >
       {job.status === 'started' && (
         <SpinningIcon>
@@ -223,7 +223,7 @@ export function PreFetchedLink({ jobFile }: { jobFile: IJobFile }) {
   // Deduplicates concurrent hover + click calls
   async function getValidUrl() {
     const isStillValid =
-      url !== null && Date.now() < new Date(url.expiresAt).getTime()
+      url !== null && Date.now() < new Date(url.expires).getTime()
 
     if (isStillValid) {
       return url
@@ -238,7 +238,7 @@ export function PreFetchedLink({ jobFile }: { jobFile: IJobFile }) {
 
   async function handleClick(e: MouseEvent<HTMLAnchorElement>) {
     const isStillValid =
-      url !== null && Date.now() < new Date(url.expiresAt).getTime()
+      url !== null && Date.now() < new Date(url.expires).getTime()
     if (isStillValid) {
       return
     }
@@ -314,7 +314,7 @@ export function CompletedTodayCard({ jobs }: { jobs: IJob[] }) {
     () =>
       jobs.filter((job) => {
         const today = new Date()
-        const createdAt = new Date(job.createdAt)
+        const createdAt = new Date(job.created)
         return (
           job.status === 'completed' &&
           createdAt.getFullYear() === today.getFullYear() &&

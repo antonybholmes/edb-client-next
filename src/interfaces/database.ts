@@ -9,8 +9,8 @@ export interface IDBEntity {
   id: string
   name?: string
   description?: string
-  createdAt?: string // ISO 8601 UTC
-  updatedAt?: string // ISO 8601 UTC
+  created?: string // ISO 8601 UTC
+  updated?: string // ISO 8601 UTC
 }
 
 export interface IRecordsPage {

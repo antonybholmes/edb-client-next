@@ -205,7 +205,7 @@ export function TestJobPage() {
                                   successfully submitted at{' '}
                                   <strong>
                                     {format(
-                                      new Date(job.createdAt),
+                                      new Date(job.created),
                                       'MMM, dd yyyy HH:mm:ss'
                                     )}
                                   </strong>

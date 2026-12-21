@@ -1,10 +1,10 @@
 {
   "name": "Users",
   "description": "User dashboard for admins.",
-  "version": "26.12.20.50",
+  "version": "26.12.21.52",
   "color": "#000000",
   "copyright": "(C) ${START_YEAR:2024} Antony Holmes",
-  "modified": "2026-12-21T00:20:28.166Z",
-  "hash": "cf4a05aecbed143da141a379fd92a1cdf7c46bf3ac7807d2cc0b88eb62002a0f",
-  "build": 50
+  "modified": "2026-12-21T18:02:19.942Z",
+  "hash": "a793c2c9e4ce67fff29161be9d29bd063270ff549dac49667678527f7efea442",
+  "build": 52
 }

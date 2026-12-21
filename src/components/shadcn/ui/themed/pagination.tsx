@@ -3,122 +3,115 @@ import { present } from '@/lib/dom-utils'
 import { cn } from '@/lib/shadcn-utils'
 import { ICON_BUTTON_CLS } from '@/theme'
 import { buttonVariants, type IButtonProps } from '@/themed/baseui/button'
-import { forwardRef, type ComponentProps } from 'react'
+import { type ComponentProps } from 'react'
 
-const Pagination = ({ className, ...props }: ComponentProps<'nav'>) => (
-  <nav
-    role="navigation"
-    aria-label="pagination"
-    className={cn('flex', className)}
-    {...props}
-  />
-)
-Pagination.displayName = 'Pagination'
+export function Pagination({ className, ...props }: ComponentProps<'nav'>) {
+  return (
+    <nav
+      role="navigation"
+      aria-label="pagination"
+      className={cn('flex', className)}
+      {...props}
+    />
+  )
+}
 
-const PaginationContent = forwardRef<HTMLUListElement, ComponentProps<'ul'>>(
-  ({ className, ...props }, ref) => (
+export function PaginationContent({
+  className,
+  ...props
+}: ComponentProps<'ul'>) {
+  return (
     <ul
-      ref={ref}
       className={cn('flex flex-row items-center gap-1', className)}
       {...props}
     />
   )
-)
-PaginationContent.displayName = 'PaginationContent'
+}
 
-const PaginationItem = forwardRef<HTMLLIElement, ComponentProps<'li'>>(
-  ({ className, ...props }, ref) => (
-    <li ref={ref} className={cn('', className)} {...props} />
-  )
-)
-PaginationItem.displayName = 'PaginationItem'
+export function PaginationItem({ className, ...props }: ComponentProps<'li'>) {
+  return <li className={cn('', className)} {...props} />
+}
 
 type PaginationLinkProps = {
   isActive?: boolean
 } & IButtonProps
 
-const PaginationLink = ({
+export function PaginationLink({
   className,
   isActive,
   size = 'icon',
   rounded,
   ...props
-}: PaginationLinkProps) => (
-  <button
-    aria-current={isActive ? 'page' : undefined}
-    className={cn(
-      buttonVariants({
-        variant: 'flat',
-        justify: 'center',
-        rounded,
-        size,
-      }),
-      className
-    )}
-    data-checked={present(isActive)}
-    data-outline={true}
-    {...props}
-  />
-)
-PaginationLink.displayName = 'PaginationLink'
+}: PaginationLinkProps) {
+  return (
+    <button
+      aria-current={isActive ? 'page' : undefined}
+      className={cn(
+        buttonVariants({
+          variant: 'flat',
+          justify: 'center',
+          rounded,
+          size,
+        }),
+        className
+      )}
+      data-checked={present(isActive)}
+      data-outline={true}
+      {...props}
+    />
+  )
+}
 
-const PaginationPrevious = ({
+export function PaginationPrevious({
   className,
   ...props
-}: ComponentProps<typeof PaginationLink>) => (
-  <PaginationLink
-    aria-label="Go to previous page"
-    size="icon"
-    className={cn('gap-1 ', className)}
-    {...props}
-  >
-    <ChevronRightIcon className="rotate-180" />
-    {/* <span>Previous</span> */}
-  </PaginationLink>
-)
-PaginationPrevious.displayName = 'PaginationPrevious'
+}: ComponentProps<typeof PaginationLink>) {
+  return (
+    <PaginationLink
+      aria-label="Go to previous page"
+      size="icon"
+      className={cn('gap-1 ', className)}
+      {...props}
+    >
+      <ChevronRightIcon className="rotate-180" />
+      {/* <span>Previous</span> */}
+    </PaginationLink>
+  )
+}
 
-const PaginationNext = ({
+export function PaginationNext({
   className,
   ...props
-}: ComponentProps<typeof PaginationLink>) => (
-  <PaginationLink
-    aria-label="Go to next page"
-    size="icon"
-    className={cn('gap-1', className)}
-    {...props}
-  >
-    {/* <span>Next</span> */}
-    <ChevronRightIcon />
-  </PaginationLink>
-)
-PaginationNext.displayName = 'PaginationNext'
+}: ComponentProps<typeof PaginationLink>) {
+  return (
+    <PaginationLink
+      aria-label="Go to next page"
+      size="icon"
+      className={cn('gap-1', className)}
+      {...props}
+    >
+      {/* <span>Next</span> */}
+      <ChevronRightIcon />
+    </PaginationLink>
+  )
+}
 
-const PaginationEllipsis = ({
+export function PaginationEllipsis({
   className,
   ...props
-}: ComponentProps<'span'>) => (
-  <span
-    aria-hidden
-    className={cn(
-      'flex justify-center items-center',
-      ICON_BUTTON_CLS,
-      className
-    )}
-    {...props}
-  >
-    <span>...</span>
-    <span className="sr-only">More pages</span>
-  </span>
-)
-PaginationEllipsis.displayName = 'PaginationEllipsis'
-
-export {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
+}: ComponentProps<'span'>) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'flex justify-center items-center',
+        ICON_BUTTON_CLS,
+        className
+      )}
+      {...props}
+    >
+      <span>...</span>
+      <span className="sr-only">More pages</span>
+    </span>
+  )
 }

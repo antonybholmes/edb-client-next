@@ -87,20 +87,20 @@ export function JobsTable({
       ),
     }),
 
-    columnHelper.accessor('createdAt', {
+    columnHelper.accessor('created', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
       header: 'Created',
       cell: (info) => format(new Date(info.getValue()), 'yyyy-MM-dd HH:mm:ss'),
     }),
     columnHelper.display({
-      id: 'updatedAt', // Required since there is no accessor key
+      id: 'updated', // Required since there is no accessor key
       header: 'Updated', // Optional (can also be () => null if you want a blank header)
 
       cell: ({ row }) => (
         <VCenterRow className="gap-x-1">
           <span>
-            {format(new Date(row.original.updatedAt), 'yyyy-MM-dd HH:mm:ss')}
+            {format(new Date(row.original.updated), 'yyyy-MM-dd HH:mm:ss')}
           </span>
           {row.original.retryCount && (
             <span
@@ -114,18 +114,20 @@ export function JobsTable({
       ),
     }),
     columnHelper.accessor('client', {
+      id: 'client-ip',
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
       header: 'IP Address',
       cell: (info) => info.getValue()?.ip,
     }),
     columnHelper.accessor('client', {
+      id: 'user-agent',
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
       header: 'User Agent',
       cell: (info) => info.getValue()?.agent,
     }),
-    columnHelper.accessor('errorMessage', {
+    columnHelper.accessor('error', {
       // enableResizing: false, // prevent this column from being resized
       // size: 180, minSize: 80, maxSize: 400, // override sizing defaults for this column
       header: 'Error Message',

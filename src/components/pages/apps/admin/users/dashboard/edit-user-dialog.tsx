@@ -74,18 +74,20 @@ const UserFormSchema = z.object({
   ),
   isLocked: z.boolean(),
   selectedGroups: z.array(z.string()),
-  client: z
-    .object({
-      id: z.string(),
-      ip: z.string().optional(),
-      agent: z.string().optional(),
-      city: z.string().optional(),
-      country: z.string().optional(),
-      latitude: z.number().optional(),
-      longitude: z.number().optional(),
-      timezone: z.string().optional(),
-      region: z.string().optional(),
-    })
+  logins: z
+    .array(
+      z.object({
+        id: z.string(),
+        ip: z.string().optional(),
+        agent: z.string().optional(),
+        city: z.string().optional(),
+        country: z.string().optional(),
+        latitude: z.number().optional(),
+        longitude: z.number().optional(),
+        timezone: z.string().optional(),
+        region: z.string().optional(),
+      })
+    )
     .optional(),
 })
 

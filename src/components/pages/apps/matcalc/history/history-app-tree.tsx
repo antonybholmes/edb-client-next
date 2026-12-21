@@ -68,7 +68,7 @@ export function HistoryAppTree({
           path: pathJoin(file, plot),
           name: plot.name,
           data: plot,
-          createdAt: plot.createdAt,
+          created: plot.created,
           type: 'plot',
         }
 

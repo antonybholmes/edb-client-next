@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.21 (Dec, 2026)
+
+### Changed
+
+- Refined jobs and user api.
+
+
 ## 26.12.20 (Dec, 2026)
 
 ### Changed

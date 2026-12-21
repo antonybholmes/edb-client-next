@@ -3,6 +3,7 @@ import { IDBEntity } from '@/interfaces/database'
 export const PERMISSION_ALL = '*:*'
 export const ROLE_SUPER = 'SuperAccess::*:*'
 export const ROLE_ADMIN = 'AdminAccess::*:*'
+export const PERMISSION_ADMIN = '*:*'
 
 export interface IRBACRole extends IDBEntity {
   permissions: IDBEntity[]
@@ -45,6 +46,10 @@ export function flattenRoles(
   opts: { groupPermissions?: boolean; groupResources?: boolean } = {}
 ): string[] {
   const { groupPermissions = true, groupResources = true } = opts
+
+  if (!groups) {
+    return []
+  }
 
   const flattened: Set<string> = new Set<string>()
 

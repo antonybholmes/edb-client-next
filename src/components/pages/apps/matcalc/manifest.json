@@ -3,9 +3,9 @@
   "abbr": "Mc",
   "description": "Scientific graphing and statistics.",
   "color": "#40bf80",
-  "version": "26.12.17.2254",
+  "version": "26.12.21.2256",
   "copyright": "(C) ${START_YEAR:2023} Antony Holmes",
-  "modified": "2026-12-17T23:44:28.798Z",
-  "hash": "d0831f0b79e478fca2c9f466e98ccb7d0a7b274cdc871e0f7c21eff415971a64",
-  "build": 2254
+  "modified": "2026-12-21T18:02:19.951Z",
+  "hash": "1ba2e811686178dee9bbb9f55357bc9834f65fa996dbd4afdccf593be23f99e0",
+  "build": 2256
 }
