@@ -1,6 +1,5 @@
 import type { IEdbUser, INewUser } from '@/components/edb/edb'
-import { FormInputError } from '@/components/input-error'
-import { Form, FormField } from '@/components/shadcn/ui/themed/baseui/form'
+import { InputError } from '@/components/input-error'
 import { TEXT_OK } from '@/consts'
 import { OKCancelDialog, type IModalProps } from '@/dialogs/ok-cancel-dialog'
 
@@ -11,9 +10,7 @@ import {
 } from '@/layouts/signin-layout'
 import { Input } from '@/themed/baseui/input'
 import { GroupToggle, ToggleGroup } from '@/themed/baseui/toggle-group'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useRef, type BaseSyntheticEvent } from 'react'
-import { useForm } from 'react-hook-form'
+import { useActionState, useRef, useState } from 'react'
 import z from 'zod'
 
 import { IRBACGroup } from '@/components/edb/rbac'
@@ -102,6 +99,14 @@ const UserFormSchema = z.object({
     .optional(),
 })
 
+type FormState = {
+  errors?: Record<string, string[]>
+  values?: Record<string, string>
+  success?: boolean
+}
+
+const EMPTY_AUTH_PROVIDERS: z.infer<typeof UserFormSchema>['authProviders'] = []
+
 interface IEditUserDialogProps extends IModalProps<INewUser> {
   open?: boolean
   title?: string | undefined
@@ -117,54 +122,45 @@ export function EditUserDialog({
   groups,
   onResponse,
 }: IEditUserDialogProps) {
-  if (!title) {
-    title = `Edit User`
-  }
-
   const btnRef = useRef<HTMLButtonElement>(null)
+  const initialUser = { authProviders: EMPTY_AUTH_PROVIDERS, ...user }
+  const [name, setName] = useState(user?.name ?? '')
+  const [email, setEmail] = useState(user?.email ?? '')
+  const [password, setPassword] = useState('')
+  const [selectedGroups, setSelectedGroups] = useState(
+    () => user?.access?.groups?.map((g) => g.id) ?? []
+  )
 
-  function onSubmit(data: INewUser, e: BaseSyntheticEvent | undefined) {
-    e?.preventDefault()
+  async function update(
+    prevState: FormState,
+    formData: FormData
+  ): Promise<FormState> {
+    // Convert FormData to a plain object
+    const rawValues = Object.fromEntries(formData) as Record<string, string>
 
-    // if (!hasErrors && jwtData) {
-    //   update(data)
-    // }
+    const parsed = UserFormSchema.safeParse(rawValues)
 
-    onResponse?.(TEXT_OK, data)
+    if (!parsed.success) {
+      // Return BOTH the errors and the values so the user doesn't lose their typing
+      return {
+        errors: z.flattenError(parsed.error).fieldErrors,
+        values: rawValues,
+      }
+    }
+
+    // Send validated, strongly-typed data to your API
+    onResponse?.(TEXT_OK, parsed.data)
+
+    // Returning without `values` lets React naturally clear the form on success
+    return { success: true }
   }
 
-  // const form = useForm<INewUser>({
-  //   defaultValues: {
-  //     ...user,
-  //     password: '',
-  //   },
-  // })
-
-  const form = useForm({
-    resolver: zodResolver(UserFormSchema),
-    defaultValues: {
-      id: '',
-      name: '',
-
-      email: '',
-      password: '',
-      authProviders: [],
-      apiKeys: [],
-      isLocked: false,
-      access: {
-        groups: [],
-        roles: [],
-        permissions: [],
-      },
-      selectedGroups: user?.access?.groups.map((g) => g.id) || [],
-      ...user,
-    },
-  })
+  const [state, formAction, isPending] = useActionState(update, {})
 
   return (
     <OKCancelDialog
       open={open}
-      title={title}
+      title={title || 'Edit User'}
       onResponse={(r) => {
         if (r === TEXT_OK) {
           btnRef.current?.click()
@@ -172,218 +168,136 @@ export function EditUserDialog({
           onResponse?.(r)
         }
       }}
-      //contentVariant="glass"
     >
-      <Form {...form}>
-        <form
-          className="grid grid-cols-4 items-center gap-4 text-sm"
-          onSubmit={form.handleSubmit(onSubmit)}
-        >
-          <FormField
-            control={form.control}
+      <form
+        className="grid grid-cols-4 items-center gap-4 text-sm"
+        action={formAction}
+      >
+        <label htmlFor="name" className="block font-medium text-sm mb-1">
+          First Name
+        </label>
+        <BaseCol className="col-span-3">
+          <Input
+            h="lg"
+            id="name"
             name="name"
-            // rules={{
-            //   required: {
-            //     value: true,
-            //     message: TEXT_NAME_REQUIRED,
-            //   },
-            //   minLength: {
-            //     value: 1,
-            //     message: TEXT_NAME_REQUIRED,
-            //   },
-            //   pattern: {
-            //     value: NAME_PATTERN,
-            //     message: 'This does not seem like a valid name',
-            //   },
-            // }}
-            render={({ field }) => (
-              <>
-                <label
-                  htmlFor="name"
-                  className="block font-medium text-sm mb-1"
-                >
-                  First Name
-                </label>
-                <BaseCol className="col-span-3">
-                  <Input
-                    h="lg"
-                    id="name"
-                    //label="First name"
-                    placeholder="First name"
-                    error={'name' in form.formState.errors}
-                    {...field}
-                  />
-
-                  <FormInputError error={form.formState.errors.name} />
-                </BaseCol>
-              </>
-            )}
+            placeholder="First name"
+            value={name}
+            onTextChange={setName}
+            error={!!state.errors?.name}
+            aria-invalid={!!state.errors?.name}
           />
+          {state.errors?.name && (
+            <InputError>{state.errors.name[0]}</InputError>
+          )}
+        </BaseCol>
 
-          <FormField
-            control={form.control}
+        <label htmlFor="email" className="block font-medium text-sm mb-1">
+          Email
+        </label>
+        <BaseCol className="col-span-3">
+          <Input
+            h="lg"
+            id="email"
             name="email"
-            render={({ field }) => (
-              <>
-                <label
-                  htmlFor="email"
-                  className="block font-medium text-sm mb-1"
-                >
-                  Email
-                </label>
-                <BaseCol className="col-span-3">
-                  <Input
-                    h="lg"
-                    id="email"
-                    //label="Email"
-                    placeholder="Email"
-                    error={'email' in form.formState.errors}
-                    {...field}
-                  />
-
-                  <FormInputError error={form.formState.errors.email} />
-                </BaseCol>
-              </>
-            )}
+            placeholder="Email"
+            value={email}
+            onTextChange={setEmail}
+            error={!!state.errors?.email}
+            aria-invalid={!!state.errors?.email}
           />
+          {state.errors?.email && (
+            <InputError>{state.errors.email[0]}</InputError>
+          )}
+        </BaseCol>
 
-          <FormField
-            control={form.control}
+        <label htmlFor="password" className="block font-medium text-sm mb-1">
+          Password
+        </label>
+        <BaseCol className="col-span-3">
+          <Input
+            h="lg"
+            id="password"
             name="password"
-            render={({ field }) => (
-              <>
-                <label
-                  htmlFor="password"
-                  className="block font-medium text-sm mb-1"
-                >
-                  Password
-                </label>
-                <BaseCol className="col-span-3">
-                  <Input
-                    h="lg"
-                    id="password"
-                    error={'password' in form.formState.errors}
-                    type="password"
-                    //label={'Password'}
-                    placeholder="Password"
-                    {...field}
-                  />
-                  <FormInputError error={form.formState.errors.password} />
-                </BaseCol>
-              </>
-            )}
+            type="password"
+            placeholder="Password"
+            value={password}
+            onTextChange={setPassword}
+            error={!!state.errors?.password}
+            aria-invalid={!!state.errors?.password}
           />
+          {state.errors?.password && (
+            <InputError>{state.errors.password[0]}</InputError>
+          )}
+        </BaseCol>
 
-          <FormField
-            control={form.control}
-            name="id"
-            render={({ field }) => {
-              if (field.value) {
-                return (
-                  <>
-                    <label
-                      htmlFor="id"
-                      className="block font-medium text-sm mb-1"
-                    >
-                      User ID
-                    </label>
-                    <BaseCol className="col-span-3">
-                      <Input
-                        h="lg"
-                        id="id"
-                        className="w-full"
-                        placeholder="User Id"
-                        //label="User Id"
-                        readOnly
-                        disabled
-                        {...field}
-                      />
-                    </BaseCol>
-                  </>
-                )
-              } else {
-                return <></>
-              }
-            }}
-          />
+        {user?.id && (
+          <>
+            <label htmlFor="id" className="block font-medium text-sm mb-1">
+              User ID
+            </label>
+            <BaseCol className="col-span-3">
+              <Input
+                h="lg"
+                id="id"
+                className="w-full"
+                value={user.id}
+                readOnly
+                disabled
+              />
+            </BaseCol>
+          </>
+        )}
+        {state.errors?.id && (
+          <InputError className="col-span-4">{state.errors.id[0]}</InputError>
+        )}
 
-          {/* <FormField
-            control={form.control}
-            name="apiKeys"
-            render={({ field }) => (
-              <FormItem>
-                <Input
-                  h="lg"
-                  id="apiKeys"
-                  className="w-full"
-                  placeholder="API Keys"
-                  //label="User Id"
-                  readOnly
-                  disabled
-                  {...field}
-                />
-              </FormItem>
-            )}
-          /> */}
+        <span
+          id="selected-groups-label"
+          className="block font-medium text-sm mb-1"
+        >
+          Groups
+        </span>
+        <BaseCol className="col-span-3">
+          <ToggleGroup
+            multiple
+            justify="start"
+            value={selectedGroups}
+            onValueChange={setSelectedGroups}
+            className="gap-x-1"
+            aria-labelledby="selected-groups-label"
+          >
+            {groups.map((group) => (
+              <GroupToggle
+                value={group.id}
+                key={group.id}
+                className="text-xs px-2"
+              >
+                {group.name}
+              </GroupToggle>
+            ))}
+          </ToggleGroup>
+        </BaseCol>
 
-          <FormField
-            control={form.control}
-            name="selectedGroups"
-            render={({ field }) => (
-              <>
-                <label
-                  htmlFor="selectedGroups"
-                  className="block font-medium text-sm mb-1"
-                >
-                  Groups
-                </label>
-                <BaseCol className="col-span-3">
-                  <ToggleGroup
-                    multiple={true}
-                    justify="start"
-                    //variant="outline"
-                    value={field.value}
-                    onValueChange={field.onChange}
-                    className="gap-x-1"
-                  >
-                    {groups.map((group) => {
-                      return (
-                        <GroupToggle
-                          value={group.id}
-                          key={group.id}
-                          className="text-xs px-2"
-                        >
-                          {group.name}
-                        </GroupToggle>
-                      )
-                    })}
-                  </ToggleGroup>
-                </BaseCol>
-              </>
-            )}
-          />
+        <span className="block font-medium text-sm mb-1">Auth Providers</span>
+        <BaseCol className="col-span-3">
+          <span>
+            {initialUser.authProviders?.map((p) => p.name).join(', ')}
+          </span>
+        </BaseCol>
 
-          <FormField
-            control={form.control}
-            name="authProviders"
-            render={({ field }) => (
-              <>
-                <label
-                  htmlFor="authProviders"
-                  className="block font-medium text-sm mb-1"
-                >
-                  Auth Providers
-                </label>
-                <BaseCol className="col-span-3">
-                  <span>{field.value?.map((p) => p.name).join(', ')}</span>
-                </BaseCol>
-              </>
-            )}
-          />
-
-          <button ref={btnRef} type="submit" className="hidden" />
-        </form>
-      </Form>
+        {(state.errors?.access ||
+          state.errors?.apiKeys ||
+          state.errors?.authProviders ||
+          state.errors?.isLocked ||
+          state.errors?.selectedGroups ||
+          state.errors?.logins) && (
+          <InputError className="col-span-4">
+            User data is invalid and could not be submitted.
+          </InputError>
+        )}
+        <button ref={btnRef} type="submit" className="hidden" />
+      </form>
     </OKCancelDialog>
   )
 }
