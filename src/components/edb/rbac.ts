@@ -6,11 +6,11 @@ export const ROLE_ADMIN = 'AdminAccess::*:*'
 export const PERMISSION_ADMIN = '*:*'
 
 export interface IRBACRole extends IDBEntity {
-  permissions: IDBEntity[]
+  permissions?: IDBEntity[]
 }
 
 export interface IRBACGroup extends IDBEntity {
-  roles: IRBACRole[]
+  roles?: IRBACRole[]
 }
 
 export interface IRBACResults {
@@ -28,8 +28,8 @@ export function flattenGroups(groups: IRBACGroup[]): string[] {
   const flattened: string[] = []
 
   for (let group of groups) {
-    for (let role of group.roles) {
-      for (let perm of role.permissions) {
+    for (let role of group?.roles || []) {
+      for (let perm of role?.permissions || []) {
         flattened.push(`${group.name}::${role.name}::${perm.name}`)
         //fattened.push(
         //  `group=${group.name},role=${role.name},perm=${perm.resource}:${perm.action}`

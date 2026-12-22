@@ -46,24 +46,35 @@ const UserFormSchema = z.object({
     ])
     .optional(),
 
-  groups: z.array(
-    z.object({
-      id: z.string(),
-      name: z.string(),
-      roles: z.array(
-        z.object({
-          id: z.string(),
-          name: z.string(),
-          permissions: z.array(
-            z.object({
-              id: z.string(),
-              name: z.string(),
-            })
-          ),
-        })
-      ),
+  access: z
+    .object({
+      groups: z
+        .array(
+          z.object({
+            id: z.string(),
+            name: z.string(),
+          })
+        )
+        .optional(),
+      roles: z
+        .array(
+          z.object({
+            id: z.string(),
+            name: z.string(),
+          })
+        )
+        .optional(),
+      permissions: z
+        .array(
+          z.object({
+            id: z.string(),
+            name: z.string(),
+          })
+        )
+        .optional(),
     })
-  ),
+    .optional(),
+
   apiKeys: z.array(z.string()),
   authProviders: z.array(
     z.object({
@@ -140,7 +151,11 @@ export function EditUserDialog({
       authProviders: [],
       apiKeys: [],
       isLocked: false,
-      groups: [],
+      access: {
+        groups: [],
+        roles: [],
+        permissions: [],
+      },
       selectedGroups: user?.access?.groups.map((g) => g.id) || [],
       ...user,
     },
