@@ -18,7 +18,7 @@ export const toggleVariants = cva(TOGGLE_CLS, {
       gray: 'border border-transparent bg-transparent data-[state=off]:hover:bg-faint text-xs data-pressed:bg-faint data-pressed:border-border',
       'app-theme': cn(
         'gap-1',
-        'overflow-hidden text-xs aria-[pressed=false]:hover:bg-app-theme/10 data-pressed:bg-app-theme/50 data-pressed:font-semibold data-pressed:text-white/90'
+        'overflow-hidden text-xs aria-[pressed=false]:hover:bg-app-theme/20 data-pressed:bg-app-theme/60 data-pressed:font-medium data-pressed:text-white'
       ),
       group:
         'hover:bg-muted data-pressed:text-theme focus-visible:z-10 focus:z-10 outline-2 -outline-offset-2 outline-transparent focus-visible:outline-ring border border-border',

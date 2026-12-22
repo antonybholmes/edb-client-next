@@ -549,8 +549,9 @@ export function VolcanoDisplayPropsPanel() {
           <AccordionContent>
             <PropRow title="Mode" contentCls="gap-x-2">
               <ToggleGroup
-                variant="outline"
+                //variant="outline"
                 size="toolbar"
+                rounded="md"
                 value={[settings.colors.mode]}
                 onValueChange={(v) => {
                   updateSettings(
@@ -563,13 +564,13 @@ export function VolcanoDisplayPropsPanel() {
                     })
                   )
                 }}
-                className="gap-x-px"
+                className="gap-x-px rounded-full overflow-hidden"
               >
                 <GroupToggle
                   key="colors"
                   value="colors"
                   title="Colors"
-                  className="w-16"
+                  className="w-14"
                 >
                   Colors
                 </GroupToggle>
@@ -577,7 +578,7 @@ export function VolcanoDisplayPropsPanel() {
                   key="colormap"
                   value="colormap"
                   title="Colormap"
-                  className="w-16"
+                  className="w-18"
                 >
                   Colormap
                 </GroupToggle>
@@ -665,7 +666,7 @@ export function VolcanoDisplayPropsPanel() {
                 </ToolbarIconButton>
 
                 <ToolbarIconButton
-                  variant="secondary"
+                  //variant="secondary"
                   title="Add labels for highlighted points"
                   onClick={() => {
                     addHighlightedLabels()
@@ -676,7 +677,7 @@ export function VolcanoDisplayPropsPanel() {
                 </ToolbarIconButton>
 
                 <ToolbarIconButton
-                  variant="secondary"
+                  //variant="secondary"
                   title="Organize Labels"
                   onClick={() => declutterY()}
                 >
@@ -771,9 +772,10 @@ export function VolcanoDisplayPropsPanel() {
               />
 
               <ToggleGroup
-                variant="outline"
+                //variant="outline"
                 size="toolbar"
                 aspect="icon"
+                rounded="md"
                 value={[settings.labels.connector.type]}
                 onValueChange={(v) => {
                   updateSettings(
@@ -786,7 +788,7 @@ export function VolcanoDisplayPropsPanel() {
                     })
                   )
                 }}
-                className="gap-x-px"
+                className="gap-x-px rounded-full overflow-hidden"
               >
                 <GroupToggle
                   key="straight"

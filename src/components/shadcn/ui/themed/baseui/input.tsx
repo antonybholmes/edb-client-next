@@ -139,7 +139,7 @@ export function Input({
   w,
   h = 'md',
   gap = 'sm',
-  rounded = 'theme',
+  rounded = 'md',
   disabled,
   readOnly = false,
 

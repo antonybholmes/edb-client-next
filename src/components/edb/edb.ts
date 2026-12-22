@@ -316,6 +316,7 @@ export const API_TOKEN_VALIDATE_URL = `${EDB_API_URL}/tokens/validate`
 export const SESSION_URL = `${EDB_API_URL}/sessions`
 export const SESSION_INIT_URL = `${SESSION_URL}/init`
 export const SESSION_INFO_URL = `${SESSION_URL}/info`
+export const SESSION_USER_URL = `${SESSION_URL}/user`
 
 export const SESSION_REFRESH_URL = `${SESSION_URL}/refresh`
 
@@ -338,8 +339,6 @@ export const SESSION_AUTH_OTP_SIGNIN_URL = `${SESSION_AUTH_OTP_URL}/signin`
 
 export const SESSION_AUTH_PASSWORDLESS_VALIDATE_URL = `${SESSION_AUTH_URL}/passwordless/validate`
 
-export const SESSION_USER_URL = `${SESSION_URL}/user`
-export const SESSION_UPDATE_USER_URL = `${SESSION_USER_URL}/update`
 export const SESSION_UPDATE_PASSWORD_URL = `${SESSION_USER_URL}/passwords/update`
 
 //export const SESSION_ACCESS_TOKEN_URL = `${SESSION_TOKENS_URL}/access`

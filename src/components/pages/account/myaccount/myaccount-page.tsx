@@ -6,7 +6,7 @@ import {
   API_ACCOUNT_LOGIN_HISTORY_URL,
   DEFAULT_EDB_USER,
   IClientInfo,
-  SESSION_UPDATE_USER_URL,
+  SESSION_USER_URL,
   TEXT_MY_ACCOUNT,
   type IEdbUser,
 } from '@/components/edb/edb'
@@ -288,7 +288,7 @@ export function MyAccountPage() {
 
       const csrfToken = await getCSRFToken()
 
-      await httpFetch.post(SESSION_UPDATE_USER_URL, {
+      await httpFetch.post(SESSION_USER_URL, {
         body: {
           name,
         },
@@ -597,17 +597,17 @@ export function MyAccountPage() {
                   return (
                     <li
                       key={index}
-                      className="flex items-center gap-3 py-2 border-b border-border justify-between"
+                      className="flex items-center gap-3 p-2 rounded-lg justify-between hover:bg-faint trans-color"
                     >
                       <VCenterRow className="gap-2">
-                        <CenterRow className="w-8 h-8 rounded-lg bg-muted aspect-square shrink-0">
+                        <CenterRow className="w-10 h-10 rounded-lg bg-muted aspect-square shrink-0">
                           {agentInfo.device === 'Desktop' ? (
                             <Monitor size={16} />
                           ) : (
                             <Smartphone size={16} />
                           )}
                         </CenterRow>
-                        <BaseCol>
+                        <BaseCol className="gap-1">
                           <VCenterRow className="gap-2">
                             <span className="text-sm font-medium mt-0.5 block">
                               {agentInfo.summary}
@@ -619,13 +619,13 @@ export function MyAccountPage() {
                               </span>
                             )}
                           </VCenterRow>
-                          <VCenterRow className="gap-2">
-                            <span className="text-sm text-foreground/50">
+                          <VCenterRow className="gap-2 text-xs">
+                            <span className="text-foreground/50">
                               {login.city}, {login.region},{' '}
                               {getCountryName(login.country)}
                             </span>
                             <span className="w-1 h-1 bg-foreground/50 rounded-full shrink-0 aspect-square" />
-                            <span className="text-sm text-foreground/50">
+                            <span className="text-foreground/50">
                               {login.ip}
                             </span>
                           </VCenterRow>

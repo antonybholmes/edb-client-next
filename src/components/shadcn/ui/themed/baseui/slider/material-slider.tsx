@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ISliderProps } from './round-slider'
 
 const THUMB_CLS = cn(
-  'h-5 w-[3px] shrink-0 rounded-full bg-app-theme cursor-pointer'
+  'h-5 w-0.5 shrink-0 rounded-full bg-app-theme cursor-pointer'
 )
 
 export function MaterialSlider({
@@ -169,7 +169,7 @@ export function MaterialSlider({
             data-hover={present(hover)}
             className="bg-app-theme/70 h-2 absolute top-1/2 -translate-y-1/2"
             style={{
-              width: `calc(${p * 100}% - 6px)`,
+              width: `calc(${p * 100}% - 0.25rem)`,
               borderTopLeftRadius: '0.25rem',
               borderBottomLeftRadius: '0.25rem',
               borderTopRightRadius: '0.125rem',
@@ -187,9 +187,9 @@ export function MaterialSlider({
 
           <span
             ref={track2Ref}
-            className="bg-app-theme/20 h-2 absolute z-0 right-0 top-1/2 -translate-y-1/2"
+            className="bg-app-theme/30 h-2 absolute z-0 right-0 top-1/2 -translate-y-1/2"
             style={{
-              width: `calc(${(1 - p) * 100}% - 6px)`,
+              width: `calc(${(1 - p) * 100}% - 0.25rem)`,
               borderTopLeftRadius: '0.125rem',
               borderBottomLeftRadius: '0.125rem',
               borderTopRightRadius: '0.25rem',

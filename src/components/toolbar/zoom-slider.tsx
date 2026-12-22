@@ -48,7 +48,7 @@ export function ZoomSlider({ channel, className }: IZoomSliderProps) {
   return (
     <VCenterRow className={cn('gap-x-1', className)}>
       <Slider
-        variant="round"
+        variant="material-thin"
         value={_index}
         min={0}
         max={levels.length - 1}

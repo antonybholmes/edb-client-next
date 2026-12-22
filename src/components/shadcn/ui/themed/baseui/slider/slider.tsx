@@ -2,16 +2,19 @@ import { VCenterRow } from '@/components/layout/v-center-row'
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
 import { type ComponentProps } from 'react'
 import { MaterialSlider } from './material-slider'
+import { MaterialSliderThin } from './material-slider-thin'
 import { DEFAULT_SLIDER_TICKS, ISliderProps, RoundSlider } from './round-slider'
 
 export function Slider({
   variant = 'material',
   ticks = DEFAULT_SLIDER_TICKS,
   ...props
-}: ISliderProps & { variant?: 'round' | 'material' }) {
+}: ISliderProps & { variant?: 'round' | 'material' | 'material-thin' }) {
   switch (variant) {
     case 'material':
       return <MaterialSlider ticks={ticks} {...props} />
+    case 'material-thin':
+      return <MaterialSliderThin ticks={ticks} {...props} />
     default:
       return <RoundSlider ticks={ticks} {...props} />
   }

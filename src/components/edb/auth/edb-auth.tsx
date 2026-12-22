@@ -25,7 +25,6 @@ import {
 import { produce } from 'immer'
 import { create } from 'zustand'
 import { logger } from '../../../lib/logger'
-import { useEdbSettings } from '../edb-settings'
 
 import { persist } from 'zustand/middleware'
 
@@ -293,8 +292,6 @@ export function useEdbAuth(): IEdbAuthHook {
   const { setSignInMethod } = useEdbSignInStore()
 
   const fetchAccessToken = useEdbAuthStore((state) => state.fetchAccessToken)
-
-  const { settings, updateSettings } = useEdbSettings()
 
   // useEffect(() => {
   //   async function setup() {
