@@ -410,7 +410,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refreshSession()
+    await refreshUser()
 
     setSignInMethod('api-key')
   }
@@ -422,7 +422,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refreshSession()
+    await refreshUser()
 
     setSignInMethod('username-password')
   }
@@ -443,7 +443,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refreshSession()
+    await refreshUser()
     setSignInMethod('email-otp')
   }
 
@@ -459,7 +459,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    //await refreshSession()
+    await refreshUser()
 
     setSignInMethod('auth0')
   }
@@ -470,7 +470,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refreshSession()
+    await refreshUser()
 
     setSignInMethod('cognito')
   }
@@ -481,7 +481,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refreshSession()
+    await refreshUser()
     setSignInMethod('clerk')
   }
 
@@ -494,7 +494,7 @@ export function useEdbAuth(): IEdbAuthHook {
     // get a new token for this session
     //await fetchCsrfToken()
 
-    await refreshSession()
+    await refreshUser()
     setSignInMethod('supabase')
   }
 
