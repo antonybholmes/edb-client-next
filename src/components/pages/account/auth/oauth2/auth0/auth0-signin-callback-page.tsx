@@ -37,7 +37,7 @@ export function CallbackPage() {
 
         await signInWithAuth0(idToken)
 
-        setAllowRedirect(true)
+        //setAllowRedirect(true)
       } catch (error) {
         console.error('Error handling redirect callback:', error)
       }

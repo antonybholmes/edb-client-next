@@ -310,7 +310,7 @@ export function useEdbAuth(): IEdbAuthHook {
   //   setup()
   // }, [autoRefresh])
 
-  const { data: session, refetch: refetchSession } = useQuery({
+  const { data: session, refetch: refreshSession } = useQuery({
     queryKey: ['session'],
     queryFn: async () => {
       const res = await httpFetch.getJson<{ data: IEdbSession }>(SESSION_URL, {
@@ -391,7 +391,7 @@ export function useEdbAuth(): IEdbAuthHook {
         withCredentials: true,
       })
 
-      refetchSession()
+      refreshSession()
     } catch (err: any) {
       logger.warn('Failed to refresh session', err)
 
@@ -410,7 +410,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refetchSession()
+    await refreshSession()
 
     setSignInMethod('api-key')
   }
@@ -422,7 +422,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refetchSession()
+    await refreshSession()
 
     setSignInMethod('username-password')
   }
@@ -433,7 +433,7 @@ export function useEdbAuth(): IEdbAuthHook {
       headers: JSON_CONTENT_HEADERS,
     })
 
-    await refetchSession()
+    await refreshSession()
   }
 
   async function signInWithEmailOTP(email: string, otp: string) {
@@ -443,19 +443,21 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refetchSession()
+    await refreshSession()
     setSignInMethod('email-otp')
   }
 
   async function signInWithAuth0(token: string) {
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone // 'Europe/London' //
 
+    console.log('Auth0 token:', token)
+
     await httpFetch.post(SESSION_AUTH0_SIGNIN_URL, {
       headers: { ...bearerHeaders(token), Timezone: timeZone },
       withCredentials: true,
     })
 
-    await refetchSession()
+    //await refreshSession()
 
     setSignInMethod('auth0')
   }
@@ -466,7 +468,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refetchSession()
+    await refreshSession()
 
     setSignInMethod('cognito')
   }
@@ -477,7 +479,7 @@ export function useEdbAuth(): IEdbAuthHook {
       withCredentials: true,
     })
 
-    await refetchSession()
+    await refreshSession()
     setSignInMethod('clerk')
   }
 
@@ -490,7 +492,7 @@ export function useEdbAuth(): IEdbAuthHook {
     // get a new token for this session
     //await fetchCsrfToken()
 
-    await refetchSession()
+    await refreshSession()
     setSignInMethod('supabase')
   }
 

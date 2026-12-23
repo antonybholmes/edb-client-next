@@ -341,13 +341,6 @@ export const SESSION_AUTH_PASSWORDLESS_VALIDATE_URL = `${SESSION_AUTH_URL}/passw
 
 export const SESSION_UPDATE_PASSWORD_URL = `${SESSION_USER_URL}/passwords/update`
 
-//export const SESSION_ACCESS_TOKEN_URL = `${SESSION_TOKENS_URL}/access`
-//export const SESSION_CREATE_TOKEN_URL = `${SESSION_TOKENS_URL}/create`
-
-// initiate resets
-//export const SESSION_RESET_PASSWORD_URL = `${SESSION_URL}/password/reset`
-//export const SESSION_UPDATE_EMAIL_URL = `${SESSION_URL}/email/reset`
-
 export const API_SIGNUP_URL = `${EDB_API_URL}/signup`
 
 export const APP_RESET_PASSWORD_URL = `${APP_URL}/account/password/reset`
