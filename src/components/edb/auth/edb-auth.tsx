@@ -452,6 +452,11 @@ export function useEdbAuth(): IEdbAuthHook {
 
     console.log('Auth0 token:', token)
 
+    console.log('Signing in with Auth0 token', SESSION_AUTH0_SIGNIN_URL)
+
+    // Credentials are not sent because this is the sign-in with Auth0 token,
+    // which is already authenticated externally and this will establish
+    // the session on the server side for subsequent requests.
     await httpFetch.post(SESSION_AUTH0_SIGNIN_URL, {
       headers: { ...bearerHeaders(token), Timezone: timeZone },
       //withCredentials: true,
