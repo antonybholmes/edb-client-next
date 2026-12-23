@@ -119,10 +119,6 @@ export function FontSizeSelect({
   value: number
   onChange: (v: number) => void
 }) {
-  const idx = Math.max(
-    0,
-    FONT_SIZES.findIndex((s) => s.value === value)
-  )
   return (
     <SelectList
       w="xxxs"

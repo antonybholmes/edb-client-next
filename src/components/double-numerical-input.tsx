@@ -39,7 +39,7 @@ export function DoubleNumericalInput({
   onNumChanged1 = () => {},
   onNumChanged2 = () => {},
   type,
-  inputCls = 'rounded-theme',
+  inputCls = '',
   w = 'xxs',
   limit = [1, 100],
   h,

@@ -36,14 +36,14 @@ export const triggerVariants = cva(
       variant: {
         default: cn(
           'bg-background pl-2 pr-1 stroke-foreground border border-border hover:border-app-theme/50',
-          'data-[popup-open]:border-app-theme/50 placeholder:text-foreground/50 rounded-theme min-h-8.5'
+          'data-[popup-open]:border-app-theme/50 placeholder:text-foreground/50 rounded-lg min-h-8.5'
         ),
         toolbar: cn(
-          'bg-background h-toolbar-button rounded-theme border border-border focus:border-app-theme/50 pl-2 pr-1',
+          'bg-background h-toolbar-button rounded-lg border border-border focus:border-app-theme/50 pl-2 pr-1',
           'hover:border-border data-[popup-open]:border-app-theme/50 aria-[expanded=true]:border-app-theme/50'
         ),
         material: cn(
-          'bg-muted hover:bg-subdued data-[popup-open]:bg-muted h-7 rounded-md pl-2 pr-1'
+          'bg-muted hover:bg-subdued data-[popup-open]:bg-muted h-7 rounded-lg pl-2 pr-1'
         ),
 
         footer: cn(BASE_FLAT_BUTTON_CLS, 'h-button-sm'),
@@ -81,12 +81,10 @@ export function SelectTrigger({
   ref,
   variant,
   w,
-  // h,
   title,
   showIcon = true,
   className,
   children,
-
   ...props
 }: ComponentProps<typeof SelectPrimitive.Trigger> &
   VariantProps<typeof triggerVariants> & {
@@ -232,7 +230,7 @@ export function SelectLabel({
 export function SelectItem({
   ref,
   variant = 'default',
-  rounded = 'md',
+  rounded = 'lg',
   className,
   children,
   ...props

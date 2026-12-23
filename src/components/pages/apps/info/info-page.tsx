@@ -40,6 +40,8 @@ export function InfoPage({ children }: IChildrenProps) {
       ),
   })
 
+  console.log(serverInfo)
+
   const ref = useRef<HTMLDivElement>(null)
 
   // useEffect(() => {

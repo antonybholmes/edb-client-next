@@ -158,7 +158,7 @@ export function HomeToolbar() {
               }}
               size="toolbar"
               variant="default"
-              className="gap-px rounded-xl overflow-hidden"
+              className="gap-px rounded-lg overflow-hidden"
               rounded="md"
             >
               <GroupToggle

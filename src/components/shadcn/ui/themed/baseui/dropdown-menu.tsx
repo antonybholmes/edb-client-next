@@ -148,6 +148,7 @@ export const dropdownMenuItemVariants = cva(DROPDOWN_MENU_ITEM_CLS, {
     rounded: {
       sm: 'rounded-sm',
       md: 'rounded-md',
+      lg: 'rounded-lg',
       theme: 'rounded-theme',
     },
     defaultVariants: {
@@ -160,7 +161,7 @@ export const dropdownMenuItemVariants = cva(DROPDOWN_MENU_ITEM_CLS, {
 export function BaseDropdownMenuItem({
   ref,
   variant,
-  rounded = 'md',
+  rounded = 'lg',
   className,
   children,
   ...props
@@ -199,7 +200,7 @@ export function DropdownMenuItemContent({ children }: IChildrenProps) {
 export function DropdownMenuItem({
   ref,
   variant = 'default',
-  rounded = 'md',
+  rounded = 'lg',
   className,
   children,
   ...props
@@ -222,7 +223,7 @@ export function DropdownMenuAnchorItem({
   ref,
   href,
   variant = 'default',
-  rounded = 'md',
+  rounded = 'lg',
   className,
   children,
   ...props
@@ -255,7 +256,7 @@ export function DropdownMenuAnchorItem({
 export function DropdownMenuCheckboxItem({
   ref,
   variant = 'default',
-  rounded = 'md',
+  rounded = 'lg',
   className,
   children,
   checked = false,
@@ -387,7 +388,7 @@ DropdownMenuShortcut.displayName = 'DropdownMenuShortcut'
 export function DropdownMenuSubTrigger({
   ref,
   variant = 'default',
-  rounded = 'md',
+  rounded = 'lg',
   className,
   inset,
   children,

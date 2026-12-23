@@ -111,7 +111,6 @@ interface IEditUserDialogProps extends IModalProps<INewUser> {
   open?: boolean
   title?: string | undefined
   user: IEdbUser | undefined
-
   groups: IRBACGroup[]
 }
 
@@ -270,7 +269,7 @@ export function EditUserDialog({
             {groups.map((group) => (
               <GroupToggle
                 value={group.id}
-                key={group.id}
+                // key={group.id}
                 className="text-xs px-2"
               >
                 {group.name}

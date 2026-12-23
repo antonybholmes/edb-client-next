@@ -564,7 +564,7 @@ export function VolcanoDisplayPropsPanel() {
                     })
                   )
                 }}
-                className="gap-x-px rounded-full overflow-hidden"
+                className="gap-x-px rounded-xl overflow-hidden"
               >
                 <GroupToggle
                   key="colors"
@@ -788,7 +788,7 @@ export function VolcanoDisplayPropsPanel() {
                     })
                   )
                 }}
-                className="gap-x-px rounded-full overflow-hidden"
+                className="gap-x-px rounded-xl overflow-hidden"
               >
                 <GroupToggle
                   key="straight"

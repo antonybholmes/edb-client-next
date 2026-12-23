@@ -18,11 +18,13 @@ export function PlotMarginPopover({
   updateMargin,
   button = 'simple',
   title = 'Margins',
+  max = 500,
 }: {
   margin: IMarginProps
   updateMargin: (margin: IMarginProps) => void
   button?: ButtonStyle
   title?: string
+  max?: number
 }) {
   const trigger: ReactNode =
     button === 'flat' ? (
@@ -43,7 +45,11 @@ export function PlotMarginPopover({
     <Popover>
       {trigger}
 
-      <PlotMarginContent margin={margin} updateMargin={updateMargin} />
+      <PlotMarginContent
+        margin={margin}
+        max={max}
+        updateMargin={updateMargin}
+      />
     </Popover>
   )
 }
@@ -51,9 +57,11 @@ export function PlotMarginPopover({
 export function PlotMarginContent({
   margin,
   updateMargin,
+  max = 500,
 }: {
   margin: IMarginProps
   updateMargin: (margin: IMarginProps) => void
+  max?: number
 }) {
   return (
     <PopoverContent className="gap-y-1 flex-col w-56" variant="content">
@@ -61,7 +69,7 @@ export function PlotMarginContent({
         <NumSlider
           value={margin.top}
           min={0}
-          max={1000}
+          max={max}
           onNumChange={(v) =>
             updateMargin(
               produce(margin, (draft) => {
@@ -75,7 +83,7 @@ export function PlotMarginContent({
         <NumSlider
           value={margin.left}
           min={0}
-          max={1000}
+          max={max}
           onNumChange={(v) =>
             updateMargin(
               produce(margin, (draft) => {
@@ -89,7 +97,7 @@ export function PlotMarginContent({
         <NumSlider
           value={margin.bottom}
           min={0}
-          max={1000}
+          max={max}
           onNumChange={(v) =>
             updateMargin(
               produce(margin, (draft) => {
@@ -103,7 +111,7 @@ export function PlotMarginContent({
         <NumSlider
           value={margin.right}
           min={0}
-          max={1000}
+          max={max}
           onNumChange={(v) =>
             updateMargin(
               produce(margin, (draft) => {

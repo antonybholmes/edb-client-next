@@ -121,11 +121,11 @@
       "#0000ff",
       "#ff5050"
     ],
-    "version": "26.12.17.50",
+    "version": "26.12.22.52",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-17T23:44:28.781Z",
-    "hash": "d249c77c0a846f6df325f9c59302d42554ac9b85fa6c58adf4b900658e6019ef",
-    "build": 50
+    "modified": "2026-12-23T01:40:40.509Z",
+    "hash": "c10090cbe0db00a5f701868233df77373764f58381be9d06539afd246cb1d458",
+    "build": 52
   },
   {
     "name": "History Viewer",
@@ -150,11 +150,11 @@
     "name": "Info",
     "abbr": "Inf",
     "description": "Information about Experiments web client.",
-    "version": "26.12.17.120",
+    "version": "26.12.22.122",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-12-17T23:44:28.784Z",
-    "hash": "8a26db436ede96e6628a35af9e2a4b66756220b0c997537cfe558fdcb5d2c7cb",
-    "build": 120
+    "modified": "2026-12-23T01:40:40.510Z",
+    "hash": "4b3d6c87836e8a0dc13efc38bc6620006f9b9fe1132d0473e96bf4dba4ba0164",
+    "build": 122
   },
   {
     "name": "Jobs",
@@ -203,11 +203,11 @@
     "abbr": "Nw",
     "description": "Beautiful network graphs.",
     "color": "#4169E1",
-    "version": "26.12.18.216",
+    "version": "26.12.22.218",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-18T23:42:16.065Z",
-    "hash": "018792b9603dad8a56965708b14d7c913a52009d39a0b7dffc145b8c7802f0b4",
-    "build": 216
+    "modified": "2026-12-23T01:40:40.522Z",
+    "hash": "e505350db5155ed90fd46c338efdaee994feb5341e404b3d71eed84d0eb46934",
+    "build": 218
   },
   {
     "name": "Oncoplot",
@@ -317,12 +317,12 @@
   {
     "name": "Users",
     "description": "User dashboard for admins.",
-    "version": "26.12.21.58",
+    "version": "26.12.22.60",
     "color": "#000000",
     "copyright": "© 2024-2026 Antony Holmes",
-    "modified": "2026-12-22T02:37:12.568Z",
-    "hash": "f4ad8a9caf58cc75c53020efca0b80bdb164b00bd18f09a09f144d95f9935dd7",
-    "build": 58
+    "modified": "2026-12-23T01:40:40.493Z",
+    "hash": "4e569bf3dbcffb224e5d17e3d61f432f7b8cd8fe03cb2d83d7c0c412841ea368",
+    "build": 60
   },
   {
     "name": "Variants",
@@ -354,10 +354,10 @@
       "#FC8961",
       "#FCFDBF"
     ],
-    "version": "26.12.22.70",
+    "version": "26.12.22.72",
     "copyright": "© 2026 Antony Holmes",
-    "modified": "2026-12-22T18:38:41.447Z",
-    "hash": "f930773c4332b039c21143294b7742e23e1588ad1fb1878539636ed544c55ae0",
-    "build": 70
+    "modified": "2026-12-23T01:40:40.529Z",
+    "hash": "1dc01330a56e45c9dc80da07f2754da75602b8e405792f6cce94a8bd97d4d13c",
+    "build": 72
   }
 ]

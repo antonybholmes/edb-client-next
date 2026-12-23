@@ -139,10 +139,9 @@ export function Input({
   w,
   h = 'md',
   gap = 'sm',
-  rounded = 'md',
+  rounded = 'lg',
   disabled,
   readOnly = false,
-
   onChange,
   onTextChange,
   onTextChanged,

@@ -68,7 +68,7 @@ export function DialogCardContent({
 }: IDivProps) {
   return (
     <BaseCol
-      className={cn('gap-y-1 bg-muted rounded-xl p-3', className)}
+      className={cn('gap-y-1 bg-faint rounded-xl p-3', className)}
       {...props}
     >
       {children}

@@ -84,7 +84,7 @@ export function PlotSettingsPanel() {
             v1={settings.blockSize.w}
             v2={settings.blockSize.h}
             h="toolbar"
-            inputCls="rounded-theme"
+            //inputCls="rounded-theme"
             dp={0}
             onNumChanged1={(v) => {
               updateSettings(
@@ -109,7 +109,7 @@ export function PlotSettingsPanel() {
             h="toolbar"
             value={displayProps.padding}
             placeholder="Padding..."
-            className="rounded-theme"
+            //className="rounded-theme"
             onNumChanged={(v) => {
               updatePlot(
                 produce(plot, (draft) => {
@@ -125,7 +125,7 @@ export function PlotSettingsPanel() {
         </PropRow>
 
         <PropRow title="Grid" contentCls="gap-x-2">
-          <VCenterRow>
+          <VCenterRow className="gap-x-1">
             <StrokeButton
               colors={[
                 {
@@ -199,7 +199,7 @@ export function PlotSettingsPanel() {
               )
             }}
             size="toolbar"
-            className="gap-x-0.5"
+            className="gap-x-px"
             rounded="md"
             aspect="icon"
           >

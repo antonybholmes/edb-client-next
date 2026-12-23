@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ISliderProps } from './round-slider'
 
 const THUMB_CLS = cn(
-  'h-5 w-0.5 shrink-0 rounded-full bg-app-theme cursor-pointer'
+  'h-4 w-0.5 shrink-0 rounded-full bg-app-theme cursor-pointer'
 )
 
 export function MaterialSliderThin({
@@ -27,10 +27,6 @@ export function MaterialSliderThin({
 }: ISliderProps) {
   const [focus, setFocus] = useState(false)
   const [hover, setHover] = useState(false)
-
-  const thumbRef = useRef<HTMLDivElement | null>(null)
-  const track1Ref = useRef<HTMLSpanElement | null>(null)
-  const track2Ref = useRef<HTMLSpanElement | null>(null)
 
   const [_v, setV] = useState<number>(
     Array.isArray(value) ? value[0] : value || 0
@@ -77,8 +73,9 @@ export function MaterialSliderThin({
       onValueChange={(value, eventDetails) => {
         _onValueChange?.(value, eventDetails)
       }}
+      data-hover={present(hover)}
       // allow space on right side of slider for thumb to move fully to the end without being cut off
-      className="px-3"
+      className="px-1 group"
       {...props}
     >
       <SliderPrimitive.Control
@@ -97,16 +94,13 @@ export function MaterialSliderThin({
           /> */}
 
           <span
-            ref={track1Ref}
-            data-hover={present(hover)}
-            className="bg-app-theme/70 data-hover:bg-app-theme trans-color h-1 absolute top-1/2 -translate-y-1/2 rounded-full"
+            className="bg-app-theme/70 group-data-hover:bg-app-theme trans-color h-1 absolute top-1/2 -translate-y-1/2"
             style={{
               width: `calc(${p * 100}% - 0.25rem)`,
             }}
           />
 
           <SliderPrimitive.Thumb
-            ref={thumbRef}
             data-focus={present(focus)}
             className={THUMB_CLS}
             aria-label="Slider control"
@@ -114,8 +108,7 @@ export function MaterialSliderThin({
           />
 
           <span
-            ref={track2Ref}
-            className="bg-app-theme/20 h-1 absolute z-0 right-0 top-1/2 -translate-y-1/2 rounded-full"
+            className="bg-app-theme/30 h-1 absolute z-0 right-0 top-1/2 -translate-y-1/2"
             style={{
               width: `calc(${(1 - p) * 100}% - 0.25rem)`,
             }}
