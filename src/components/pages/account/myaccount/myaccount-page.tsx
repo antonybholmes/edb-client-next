@@ -3,7 +3,7 @@
 import { TEXT_EMAIL_ERROR } from '@/layouts/signin-layout'
 
 import {
-  API_ACCOUNT_LOGIN_HISTORY_URL,
+  API_LOGIN_HISTORY_URL,
   DEFAULT_EDB_USER,
   IClientInfo,
   SESSION_USER_URL,
@@ -47,6 +47,7 @@ import { CenterRow } from '@/components/layout/center-row'
 import { Card } from '@/components/shadcn/ui/themed/card'
 import { IconButton } from '@/components/shadcn/ui/themed/icon-button'
 import { parseUserAgent } from '@/lib/http/agent'
+import { QueryBuilder } from '@/lib/http/query'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQuery } from '@tanstack/react-query'
 import { format } from 'date-fns'
@@ -186,15 +187,22 @@ export function MyAccountPage() {
 
   const [isEditing, setIsEditing] = useState(false)
 
-  const { session, forceSessionRefresh, fetchAccessToken } = useEdbAuth()
+  const [history, setHistory] = useState<number>(5)
+
+  const { session, user, forceSessionRefresh, fetchAccessToken } = useEdbAuth()
 
   const { data: logins } = useQuery({
-    queryKey: ['user'],
+    queryKey: ['logins', history],
     queryFn: async () => {
       const accessToken = await fetchAccessToken()
 
+      const params = new QueryBuilder()
+      params.append('history', history)
+
+      console.log('Fetching login history with params:', params.toString())
+
       const res = await httpFetch.getJson<{ data: IClientInfo[] }>(
-        API_ACCOUNT_LOGIN_HISTORY_URL,
+        API_LOGIN_HISTORY_URL + '?' + params.toString(),
         {
           headers: bearerHeaders(accessToken),
         }
@@ -267,12 +275,12 @@ export function MyAccountPage() {
   }, [])
 
   useEffect(() => {
-    if (session) {
+    if (user) {
       form.reset({
-        ...session.user,
+        ...user,
       })
     }
-  }, [session])
+  }, [user])
 
   function handleCancel() {
     //setFormData(profile)
@@ -647,47 +655,77 @@ export function MyAccountPage() {
             </Card>
           </BaseCol>
 
-          <Card className="p-6">
-            <h3 className="text-base font-semibold">Account Metadata</h3>
+          <BaseCol className="gap-4">
+            <Card className="p-6">
+              <h3 className="text-base font-semibold">Account Metadata</h3>
 
-            <div>
-              <Label>User ID</Label>
-              <CodeBlock text={form.getValues('id')} title="Copy User ID" />
-            </div>
-
-            {IS_DEV_MODE && (
-              <BaseCol>
-                <Label htmlFor="accessToken">Access Token</Label>
-
-                <CodeBlock text={accessToken} title="Copy Access Token" />
-              </BaseCol>
-            )}
-
-            {IS_DEV_MODE && (
-              <BaseCol>
-                <Label htmlFor="csrfToken">CSRF Token</Label>
-
-                <CodeBlock text={csrf} title="Copy CSRF Token" />
-              </BaseCol>
-            )}
-
-            <div className="flex items-start gap-3">
-              <Calendar className="w-4 h-4 text-foreground/50 mt-0.5" />
               <div>
-                <span className="block text-xs font-medium uppercase tracking-wider text-foreground/50">
-                  Member Since
-                </span>
-                <span className="text-sm font-medium mt-0.5 block">
-                  {format(
-                    form.getValues('createdAt')
-                      ? new Date(form.getValues('createdAt'))
-                      : new Date(),
-                    'MMM dd, yyyy'
-                  )}
-                </span>
+                <Label>User ID</Label>
+                <CodeBlock text={form.getValues('id')} title="Copy User ID" />
               </div>
-            </div>
-          </Card>
+
+              {IS_DEV_MODE && (
+                <BaseCol>
+                  <Label htmlFor="accessToken">Access Token</Label>
+
+                  <CodeBlock text={accessToken} title="Copy Access Token" />
+                </BaseCol>
+              )}
+
+              {IS_DEV_MODE && (
+                <BaseCol>
+                  <Label htmlFor="csrfToken">CSRF Token</Label>
+
+                  <CodeBlock text={csrf} title="Copy CSRF Token" />
+                </BaseCol>
+              )}
+
+              <div className="flex items-start gap-3">
+                <Calendar className="w-4 h-4 text-foreground/50 mt-0.5" />
+                <div>
+                  <span className="block text-xs font-medium uppercase tracking-wider text-foreground/50">
+                    Member Since
+                  </span>
+                  <span className="text-sm font-medium mt-0.5 block">
+                    {format(
+                      form.getValues('createdAt')
+                        ? new Date(form.getValues('createdAt'))
+                        : new Date(),
+                      'MMM dd, yyyy'
+                    )}
+                  </span>
+                </div>
+              </div>
+            </Card>
+
+            <BaseCol className="p-4 bg-muted/70 rounded-xl">
+              <VCenterRow className=" justify-between">
+                <BaseCol>
+                  <h3 className="text-base font-semibold">Session</h3>
+                </BaseCol>
+              </VCenterRow>
+              <BaseCol className="text-sm">
+                <VCenterRow className="justify-between">
+                  <span className="text-foreground/50">Created</span>
+                  <span className="text-sm ">
+                    {format(
+                      session ? new Date(session.created) : new Date(),
+                      'MMM dd, yyyy HH:mm a'
+                    )}
+                  </span>
+                </VCenterRow>
+                <VCenterRow className="justify-between">
+                  <span className="text-foreground/50">Expires</span>
+                  <span className="text-sm ">
+                    {format(
+                      session ? new Date(session.expires) : new Date(),
+                      'MMM dd, yyyy HH:mm a'
+                    )}
+                  </span>
+                </VCenterRow>
+              </BaseCol>
+            </BaseCol>
+          </BaseCol>
         </div>
 
         {/* <ScrollAccordion
@@ -1070,7 +1108,6 @@ function DetailField({
         control={form.control}
         name={name}
         render={({ field }) => {
-          console.log(field.value, name)
           const value = formatField?.(field.value) ?? field.value.toString()
           return (
             <FormItem>

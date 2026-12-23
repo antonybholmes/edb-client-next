@@ -36,7 +36,7 @@ export function AdminLayout({ children, ...props }: ISignInLayoutProps) {
   // passwordless or regular so that on refresh this page can see if
   // the details have been loaded
   //const { accessToken } = useAccessTokenStore()
-  const { session } = useEdbAuth()
+  const { user } = useEdbAuth()
 
   // const [accessToken, setAccessToken] = useState('')
   // const [accessContents, setAccessContents] =
@@ -56,7 +56,7 @@ export function AdminLayout({ children, ...props }: ISignInLayoutProps) {
   //   }
   // }, [accessToken])
 
-  const isAdmin = session ? hasAdminPermission(session?.user) : false
+  const isAdmin = user ? hasAdminPermission(user) : false
 
   //if we are not admin assume cannot view page
   // and verify we can

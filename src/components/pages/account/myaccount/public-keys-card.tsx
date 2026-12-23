@@ -82,7 +82,7 @@ const FormSchema = z.array(
 )
 
 export function PublicKeysCard() {
-  const { session } = useEdbAuth()
+  const { user } = useEdbAuth()
 
   const btnRef = useRef<HTMLButtonElement>(null)
 
@@ -158,7 +158,7 @@ export function PublicKeysCard() {
           className="w-20"
           ripple={true}
           onClick={() => btnRef.current?.click()}
-          disabled={session?.user.isLocked ?? false}
+          disabled={user?.isLocked ?? false}
         >
           {TEXT_UPDATE}
         </Button>

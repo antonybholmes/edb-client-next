@@ -61,7 +61,7 @@ export function UpdatePasswordPage() {
 
   const { add: addToast } = Toast.useToastManager()
 
-  const { session } = useEdbAuth()
+  const { user } = useEdbAuth()
 
   const btnRef = useRef<HTMLButtonElement>(null)
 
@@ -75,7 +75,7 @@ export function UpdatePasswordPage() {
 
   const form = useForm<IFormInput>({
     defaultValues: {
-      userId: session?.user.id ?? '',
+      userId: user?.id ?? '',
       password1: '',
       password2: '',
       passwordless: false,
@@ -157,11 +157,11 @@ export function UpdatePasswordPage() {
               <CardTitle>Reset Password</CardTitle>
               {!hasErrors ? (
                 <CardDescription>
-                  Hi <span className="font-bold">{session?.user.name}</span>.
-                  Please type your new password. It must contain at least 8
-                  characters and may contain letters, numbers, and special
-                  characters. If you leave the password blank, you will be
-                  switched to passwordless sign in.
+                  Hi <span className="font-bold">{user?.name}</span>. Please
+                  type your new password. It must contain at least 8 characters
+                  and may contain letters, numbers, and special characters. If
+                  you leave the password blank, you will be switched to
+                  passwordless sign in.
                 </CardDescription>
               ) : (
                 <CardDescription>

@@ -342,7 +342,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
   const [open, setOpen] = useState(false)
 
   const { settings } = useEdbSettings()
-  const { session } = useEdbAuth()
+  const { user } = useEdbAuth()
 
   const { signOut } = useSignOut()
   const { open: openDialog } = useDialogs()
@@ -366,12 +366,12 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
   const cachedUserInfo: IBasicEdbUser = useMemo(
     () => ({
       ...DEFAULT_BASIC_EDB_USER,
-      ...session?.user,
+      ...user,
     }),
-    [session?.user]
+    [user]
   )
 
-  const isAdmin = session ? hasAdminPermission(session?.user) : false
+  const isAdmin = user ? hasAdminPermission(user) : false
 
   let name: string = ''
 
@@ -381,7 +381,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
     name = cachedUserInfo.email.replace(/@.*/, '') // remove domain from email
   }
 
-  const isSignedIn = session !== null //userIsSignedInWithSession()
+  const isSignedIn = user !== null //userIsSignedInWithSession()
 
   let initials = ''
 

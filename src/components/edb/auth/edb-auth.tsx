@@ -1,4 +1,8 @@
 import {
+  API_ACCOUNT_URL,
+  API_LOGIN_HISTORY_URL,
+  IClientInfo,
+  IEdbUser,
   SESSION_API_KEY_SIGNIN_URL,
   SESSION_AUTH0_SIGNIN_URL,
   SESSION_AUTH_OTP_SEND_URL,
@@ -6,10 +10,10 @@ import {
   SESSION_AUTH_SIGNIN_URL,
   SESSION_CLERK_SIGNIN_URL,
   SESSION_COGNITO_SIGNIN_URL,
-  SESSION_INFO_URL,
   SESSION_REFRESH_URL,
   SESSION_SIGNOUT_URL,
   SESSION_SUPABASE_SIGNIN_URL,
+  SESSION_URL,
   validateToken,
   type IEdbSession,
 } from '@/components/edb/edb'
@@ -28,7 +32,7 @@ import { logger } from '../../../lib/logger'
 
 import { persist } from 'zustand/middleware'
 
-import { useQuery } from '@tanstack/react-query'
+import { QueryObserverResult, useQuery } from '@tanstack/react-query'
 import { getCSRFToken } from './csrf'
 import {
   DEFAULT_AUDIENCE,
@@ -267,6 +271,9 @@ export interface IEdbAuthHook extends Omit<
   'setSigninMethod' | 'accessTokens' | 'invalidateSession'
 > {
   session: IEdbSession | null
+  user: IEdbUser | null
+  logins: IClientInfo[] | null
+  refreshUser: () => Promise<QueryObserverResult<IEdbUser, Error>>
   sendOTP: (email: string) => Promise<void>
   signInWithEmailOTP: (email: string, otp: string) => Promise<void>
   signInWithApiKey: (key: string) => Promise<void>
@@ -306,11 +313,38 @@ export function useEdbAuth(): IEdbAuthHook {
   const { data: session, refetch: refetchSession } = useQuery({
     queryKey: ['session'],
     queryFn: async () => {
-      const res = await httpFetch.getJson<{ data: IEdbSession }>(
-        SESSION_INFO_URL,
+      const res = await httpFetch.getJson<{ data: IEdbSession }>(SESSION_URL, {
+        //headers: csfrHeaders(csrfToken),
+        withCredentials: true,
+      })
+
+      return res.data
+    },
+  })
+
+  const { data: user, refetch: refreshUser } = useQuery({
+    queryKey: ['user'],
+    queryFn: async () => {
+      const accessToken = await fetchAccessToken()
+
+      const res = await httpFetch.getJson<{ data: IEdbUser }>(API_ACCOUNT_URL, {
+        headers: bearerHeaders(accessToken),
+        //withCredentials: true,
+      })
+
+      return res.data
+    },
+  })
+
+  const { data: logins, refetch: refreshLogins } = useQuery({
+    queryKey: ['logins'],
+    queryFn: async () => {
+      const accessToken = await fetchAccessToken()
+
+      const res = await httpFetch.getJson<{ data: IClientInfo[] }>(
+        API_LOGIN_HISTORY_URL,
         {
-          //headers: csfrHeaders(csrfToken),
-          withCredentials: true,
+          headers: bearerHeaders(accessToken),
         }
       )
 
@@ -480,6 +514,8 @@ export function useEdbAuth(): IEdbAuthHook {
 
   return {
     session,
+    user,
+    logins,
     loaded,
     error,
     sendOTP,
@@ -490,7 +526,7 @@ export function useEdbAuth(): IEdbAuthHook {
     signInWithCognito,
     signInWithClerk,
     signInWithSupabase,
-
+    refreshUser,
     forceSessionRefresh,
     fetchAccessToken,
     fetchUpdateToken,

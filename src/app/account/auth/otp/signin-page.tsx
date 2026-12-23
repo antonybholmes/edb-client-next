@@ -2,7 +2,6 @@
 
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
 import { MYACCOUNT_PATH, TEXT_MY_ACCOUNT } from '@/components/edb/edb'
-import { useEdbSettings } from '@/components/edb/edb-settings'
 import { AppIcon } from '@/components/icons/edb-icon'
 import { FormInputError } from '@/components/input-error'
 import { BaseCol } from '@/components/layout/base-col'
@@ -48,8 +47,8 @@ const FormSchema = z.object({
 
 export function SignInPage() {
   const [otpSent, setOTPSent] = useState(false)
-  const { settings } = useEdbSettings()
-  const { sendOTP, signInWithEmailOTP, session } = useEdbAuth()
+
+  const { user, sendOTP, signInWithEmailOTP } = useEdbAuth()
   //const [state, setState] = useState<IRedirectState | null>(null)
   const { open: openDialog } = useDialogs()
 
@@ -182,12 +181,12 @@ export function SignInPage() {
       //
       innerCls="gap-y-8"
     >
-      {session && session.user && (
+      {user && (
         <BaseCol className="items-center gap-y-2">
           <p className="font-bold text-lg">
             Hi{' '}
             <a href={MYACCOUNT_PATH} className="hover:underline">
-              {session.user.name || session.user.email}
+              {user?.name || user?.email}
             </a>
             , you are already signed in.
           </p>
@@ -286,7 +285,7 @@ export function SignInPage() {
 
             <BaseCol className="gap-y-2">
               <Button
-                variant={session && session.user ? 'secondary' : 'theme'}
+                variant={user ? 'secondary' : 'theme'}
                 size="xl"
                 //disabled={otpSent && (!form.watch('email') || !form.watch('otp'))}
                 onClick={(e) => {

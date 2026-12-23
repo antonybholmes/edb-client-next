@@ -100,7 +100,7 @@ export const DEFAULT_EDB_USER: INewUser = {
 export const EPOCH_DATE = new Date('1970-01-01T00:00:00Z')
 
 export interface IEdbSession {
-  user: IEdbUser
+  user: string
   created: string
   expires: string
 }
@@ -250,7 +250,7 @@ export const API_GENECONV_URL = `${API_MODULES_URL}/geneconv`
 export const API_WGS_URL = `${API_MODULES_URL}/wgs`
 
 export const API_ACCOUNT_URL = `${EDB_API_URL}/account`
-export const API_ACCOUNT_LOGIN_HISTORY_URL = `${API_ACCOUNT_URL}/login-history`
+export const API_LOGIN_HISTORY_URL = `${API_ACCOUNT_URL}/login-history`
 
 export const API_ADMIN_URL = `${EDB_API_URL}/admin`
 
@@ -313,9 +313,9 @@ export const API_CYTOBANDS_URL = `${EDB_API_URL}/modules/cytobands`
 
 export const API_TOKEN_VALIDATE_URL = `${EDB_API_URL}/tokens/validate`
 
-export const SESSION_URL = `${EDB_API_URL}/sessions`
+export const SESSION_URL = `${EDB_API_URL}/session`
 export const SESSION_INIT_URL = `${SESSION_URL}/init`
-export const SESSION_INFO_URL = `${SESSION_URL}/info`
+
 export const SESSION_USER_URL = `${SESSION_URL}/user`
 
 export const SESSION_REFRESH_URL = `${SESSION_URL}/refresh`

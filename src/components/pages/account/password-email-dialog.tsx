@@ -86,7 +86,7 @@ export function PasswordDialog({
 
   const { add: addToast } = Toast.useToastManager()
 
-  const { session } = useEdbAuth()
+  const { user } = useEdbAuth()
 
   //const [passwordless, setPasswordless] = useState(settings.passwordless)
 
@@ -114,7 +114,7 @@ export function PasswordDialog({
     try {
       await httpFetch.post(API_RESET_PASSWORD_URL, {
         body: {
-          name: session?.user.name,
+          name: user?.name,
 
           callbackUrl: APP_RESET_PASSWORD_URL,
         },

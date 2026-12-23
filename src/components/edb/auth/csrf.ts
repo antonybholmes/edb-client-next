@@ -93,12 +93,12 @@ export async function getCSRFToken(): Promise<string> {
 }
 
 export async function fetchCSRFTokenFromServer(): Promise<string> {
-  const res = await httpFetch.getJson<{ data: { csrfToken: string } }>(
+  const res = await httpFetch.getJson<{ data: { csrf: string } }>(
     SESSION_REFRESH_CSRF_TOKENS_URL,
     { withCredentials: true }
   )
 
-  const token = res.data.csrfToken
+  const token = res.data.csrf
 
   if (!token) {
     throw new Error('No CSRF token returned')

@@ -87,7 +87,7 @@ const FormSchema = z.object({
 })
 
 export function PasswordCard() {
-  const { session } = useEdbAuth()
+  const { user } = useEdbAuth()
 
   const btnRef = useRef<HTMLButtonElement>(null)
 
@@ -239,7 +239,7 @@ export function PasswordCard() {
           className="w-18 text-sm"
           ripple={true}
           onClick={() => btnRef.current?.click()}
-          disabled={session?.user.isLocked ?? false}
+          disabled={user?.isLocked ?? false}
         >
           {TEXT_UPDATE}
         </Button>
