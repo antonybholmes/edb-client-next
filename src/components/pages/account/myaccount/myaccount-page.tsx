@@ -3,9 +3,7 @@
 import { TEXT_EMAIL_ERROR } from '@/layouts/signin-layout'
 
 import {
-  API_LOGIN_HISTORY_URL,
   DEFAULT_EDB_USER,
-  IClientInfo,
   SESSION_USER_URL,
   TEXT_MY_ACCOUNT,
   type IEdbUser,
@@ -26,9 +24,9 @@ import { Button } from '@/themed/baseui/button'
 
 import { Input } from '@/themed/baseui/input'
 
-import { useEdbAuth } from '@/components/edb/auth/edb-auth'
+import { useEdbAuth, useLogins } from '@/components/edb/auth/edb-auth'
 import { httpFetch } from '@/lib/http/http-fetch'
-import { bearerHeaders, csfrHeaders } from '@/lib/http/urls'
+import { csfrHeaders } from '@/lib/http/urls'
 
 import { useForm, UseFormReturn } from 'react-hook-form'
 
@@ -47,9 +45,7 @@ import { CenterRow } from '@/components/layout/center-row'
 import { Card } from '@/components/shadcn/ui/themed/card'
 import { IconButton } from '@/components/shadcn/ui/themed/icon-button'
 import { parseUserAgent } from '@/lib/http/agent'
-import { QueryBuilder } from '@/lib/http/query'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useQuery } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import {
   Boxes,
@@ -191,26 +187,7 @@ export function MyAccountPage() {
 
   const { session, user, forceSessionRefresh, fetchAccessToken } = useEdbAuth()
 
-  const { data: logins } = useQuery({
-    queryKey: ['logins', history],
-    queryFn: async () => {
-      const accessToken = await fetchAccessToken()
-
-      const params = new QueryBuilder()
-      params.append('history', history)
-
-      console.log('Fetching login history with params:', params.toString())
-
-      const res = await httpFetch.getJson<{ data: IClientInfo[] }>(
-        API_LOGIN_HISTORY_URL + '?' + params.toString(),
-        {
-          headers: bearerHeaders(accessToken),
-        }
-      )
-
-      return res.data
-    },
-  })
+  const { logins } = useLogins(history)
 
   //const [roles, setRoles] = useState<string[]>([])
   //const roles = useMemo(() => rolesFromAccessToken(accessToken), [accessToken])

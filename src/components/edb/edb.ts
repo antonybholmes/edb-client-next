@@ -478,31 +478,31 @@ function hasRole(user: IEdbUser, f: (roles: Set<string>) => boolean): boolean {
   return f(roles)
 }
 
-export function hasSuperRole(user: IEdbUser): boolean {
-  return hasRole(user, (roles) => {
-    for (let role of roles) {
-      if (role.includes(ROLE_SUPER)) {
-        return true
-      }
-    }
+// export function hasSuperRole(user: IEdbUser): boolean {
+//   return hasRole(user, (roles) => {
+//     for (let role of roles) {
+//       if (role.includes(ROLE_SUPER)) {
+//         return true
+//       }
+//     }
 
-    return false
-  })
-}
+//     return false
+//   })
+// }
 
-export function hasAdminRole(user: IEdbUser): boolean {
-  return hasRole(user, (roles) => {
-    for (let role of roles) {
-      if (role.includes(ROLE_ADMIN) || role.includes(ROLE_SUPER)) {
-        return true
-      }
-    }
+// export function hasAdminRole(user: IEdbUser): boolean {
+//   return hasRole(user, (roles) => {
+//     for (let role of roles) {
+//       if (role.includes(ROLE_ADMIN) || role.includes(ROLE_SUPER)) {
+//         return true
+//       }
+//     }
 
-    return false
-  })
-}
+//     return false
+//   })
+// }
 
-export function hasAdminPermission(user: IEdbUser): boolean {
+export function userHasAdminPermission(user: IEdbUser): boolean {
   if (!user || !user.access) {
     return false
   }

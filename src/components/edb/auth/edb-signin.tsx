@@ -47,7 +47,6 @@ import {
   APP_ADMIN_JOBS_ROUTE,
   APP_ADMIN_USERS_ROUTE,
   DEFAULT_BASIC_EDB_USER,
-  hasAdminPermission,
   MYACCOUNT_PATH,
   MYJOBS_PATH,
   OAUTH2_AUTH0_SIGN_OUT_PATH,
@@ -58,6 +57,7 @@ import {
   SIGNED_OUT_PATH,
   TEXT_MY_ACCOUNT,
   TEXT_MY_JOBS,
+  userHasAdminPermission,
   type IBasicEdbUser,
 } from '../edb'
 import { useEdbAuth, useEdbSignIn } from './edb-auth'
@@ -369,7 +369,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
     [user]
   )
 
-  const isAdmin = hasAdminPermission(user)
+  const isAdmin = userHasAdminPermission(user)
 
   let name: string = ''
 
@@ -485,7 +485,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
           </BaseRow>
 
           <BaseCol className="gap-y-2">
-            {(IS_DEV_MODE || hasAdminPermission(user)) && (
+            {(IS_DEV_MODE || userHasAdminPermission(user)) && (
               <>
                 <AuthProvider>
                   <Auth0SignInButton state={state} />

@@ -32,6 +32,7 @@ import { logger } from '../../../lib/logger'
 
 import { persist } from 'zustand/middleware'
 
+import { QueryBuilder } from '@/lib/http/query'
 import { QueryObserverResult, useQuery } from '@tanstack/react-query'
 import { getCSRFToken } from './csrf'
 import {
@@ -272,7 +273,6 @@ export interface IEdbAuthHook extends Omit<
 > {
   session: IEdbSession | null
   user: IEdbUser | null
-  logins: IClientInfo[] | null
   refreshUser: () => Promise<QueryObserverResult<IEdbUser, Error>>
   sendOTP: (email: string) => Promise<void>
   signInWithEmailOTP: (email: string, otp: string) => Promise<void>
@@ -336,21 +336,21 @@ export function useEdbAuth(): IEdbAuthHook {
     },
   })
 
-  const { data: logins, refetch: refreshLogins } = useQuery({
-    queryKey: ['logins'],
-    queryFn: async () => {
-      const accessToken = await fetchAccessToken()
+  // const { data: logins, refetch: refreshLogins } = useQuery({
+  //   queryKey: ['logins'],
+  //   queryFn: async () => {
+  //     const accessToken = await fetchAccessToken()
 
-      const res = await httpFetch.getJson<{ data: IClientInfo[] }>(
-        API_LOGIN_HISTORY_URL,
-        {
-          headers: bearerHeaders(accessToken),
-        }
-      )
+  //     const res = await httpFetch.getJson<{ data: IClientInfo[] }>(
+  //       API_LOGIN_HISTORY_URL,
+  //       {
+  //         headers: bearerHeaders(accessToken),
+  //       }
+  //     )
 
-      return res.data
-    },
-  })
+  //     return res.data
+  //   },
+  // })
 
   // useEffect(() => {
   //   if (!session) {
@@ -519,7 +519,6 @@ export function useEdbAuth(): IEdbAuthHook {
   return {
     session,
     user,
-    logins,
     loaded,
     error,
     sendOTP,
@@ -536,4 +535,31 @@ export function useEdbAuth(): IEdbAuthHook {
     fetchUpdateToken,
     signout,
   }
+}
+
+export function useLogins(history: number) {
+  const { fetchAccessToken } = useEdbAuth()
+
+  const { data: logins, refetch: refreshLogins } = useQuery({
+    queryKey: ['logins', history],
+    queryFn: async () => {
+      const accessToken = await fetchAccessToken()
+
+      const params = new QueryBuilder()
+      params.append('history', history)
+
+      console.log('Fetching login history with params:', params.toString())
+
+      const res = await httpFetch.getJson<{ data: IClientInfo[] }>(
+        API_LOGIN_HISTORY_URL + '?' + params.toString(),
+        {
+          headers: bearerHeaders(accessToken),
+        }
+      )
+
+      return res.data
+    },
+  })
+
+  return { logins, refreshLogins }
 }

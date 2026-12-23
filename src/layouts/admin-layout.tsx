@@ -5,7 +5,7 @@ import { HCenterRow } from '@/layout/h-center-row'
 import { Card, CardContent, CardHeader, CardTitle } from '@/themed/card'
 
 import { useEdbAuth } from '@/components/edb/auth/edb-auth'
-import { hasAdminPermission } from '@/components/edb/edb'
+import { userHasAdminPermission } from '@/components/edb/edb'
 import { SignInLayout, type ISignInLayoutProps } from './signin-layout'
 
 function notAllowedContent() {
@@ -56,7 +56,7 @@ export function AdminLayout({ children, ...props }: ISignInLayoutProps) {
   //   }
   // }, [accessToken])
 
-  const isAdmin = user ? hasAdminPermission(user) : false
+  const isAdmin = user ? userHasAdminPermission(user) : false
 
   //if we are not admin assume cannot view page
   // and verify we can
