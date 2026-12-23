@@ -454,7 +454,7 @@ export function useEdbAuth(): IEdbAuthHook {
 
     await httpFetch.post(SESSION_AUTH0_SIGNIN_URL, {
       headers: { ...bearerHeaders(token), Timezone: timeZone },
-      withCredentials: true,
+      //withCredentials: true,
     })
 
     //await refreshSession()
