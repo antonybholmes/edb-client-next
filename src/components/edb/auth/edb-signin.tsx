@@ -369,7 +369,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
     [user]
   )
 
-  const isAdmin = user ? hasAdminPermission(user) : false
+  const isAdmin = hasAdminPermission(user)
 
   let name: string = ''
 
@@ -485,7 +485,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
           </BaseRow>
 
           <BaseCol className="gap-y-2">
-            {IS_DEV_MODE && (
+            {(IS_DEV_MODE || hasAdminPermission(user)) && (
               <>
                 <AuthProvider>
                   <Auth0SignInButton state={state} />
