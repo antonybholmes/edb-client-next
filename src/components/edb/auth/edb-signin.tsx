@@ -379,11 +379,11 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
     name = cachedUserInfo.email.replace(/@.*/, '') // remove domain from email
   }
 
-  const isSignedIn = user !== null //userIsSignedInWithSession()
+  //const isSignedIn = user !== undefined //userIsSignedInWithSession()
 
   let initials = ''
 
-  if (isSignedIn) {
+  if (user) {
     initials = cachedUserInfo.name ?? cachedUserInfo.email
 
     if (initials.includes(' ')) {
@@ -397,7 +397,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
     initials = initials.toUpperCase().slice(0, 3)
   }
 
-  if (isSignedIn) {
+  if (user) {
     return (
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
@@ -406,7 +406,7 @@ export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
               id="edb-signin-button"
               checked={open}
 
-              title={isSignedIn ? TEXT_MY_ACCOUNT : TEXT_SIGN_IN}
+              title={user ? TEXT_MY_ACCOUNT : TEXT_SIGN_IN}
             >
               {cachedUserInfo.pictureUrl ? (
                 <img
