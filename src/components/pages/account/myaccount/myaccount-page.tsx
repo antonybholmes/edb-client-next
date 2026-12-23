@@ -6,17 +6,9 @@ import {
   DEFAULT_EDB_USER,
   SESSION_USER_URL,
   TEXT_MY_ACCOUNT,
-  type IEdbUser,
 } from '@/components/edb/edb'
 
-import {
-  ComponentProps,
-  ReactNode,
-  useEffect,
-  useRef,
-  useState,
-  type BaseSyntheticEvent,
-} from 'react'
+import { ComponentProps, ReactNode, useEffect, useState } from 'react'
 
 import { FormField, FormItem } from '@/components/shadcn/ui/themed/baseui/form'
 import { VCenterRow } from '@/layout/v-center-row'
@@ -64,42 +56,10 @@ import { getCountryName } from './location'
 export const UserFormSchema = z.object({
   id: z.string(),
   name: z.string(),
-  // username: z.union([
-  //   z
-  //     .string()
-  //     .min(1, {
-  //       message: TEXT_USERNAME_REQUIRED,
-  //     })
-  //     .regex(
-  //       /^[a-zA-Z0-9]+$/,
-  //       'Username must consist of letters and numbers only or else be an email address.'
-  //     ),
-  //   z.email({
-  //     message: TEXT_EMAIL_ERROR,
-  //   }),
-  // ]),
   email: z.email({
     message: TEXT_EMAIL_ERROR,
   }),
   pictureUrl: z.string(),
-  // groups: z.array(
-  //   z.object({
-  //     id: z.string(),
-  //     name: z.string(),
-  //     roles: z.array(
-  //       z.object({
-  //         id: z.string(),
-  //         name: z.string(),
-  //         permissions: z.array(
-  //           z.object({
-  //             id: z.string(),
-  //             name: z.string(),
-  //           })
-  //         ),
-  //       })
-  //     ),
-  //   })
-  // ),
   access: z
     .object({
       groups: z
@@ -160,32 +120,18 @@ export const UserFormSchema = z.object({
   apiKeys: z.array(z.string()),
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
-  // logins: z
-  //   .array(
-  //     z.object({
-  //       city: z.string().optional(),
-  //       country: z.string().optional(),
-  //       latitude: z.number().optional(),
-  //       longitude: z.number().optional(),
-  //       timezone: z.string().optional(),
-  //       region: z.string().optional(),
-  //     })
-  //   )
-  //   .optional(),
 })
 
 type UserFormValue = z.infer<typeof UserFormSchema>
 
 export function MyAccountPage() {
-  const btnRef = useRef<HTMLButtonElement>(null)
-
   const { open: openDialog } = useDialogs()
 
   const [isEditing, setIsEditing] = useState(false)
 
   const [history, setHistory] = useState<number>(5)
 
-  const { session, user, forceSessionRefresh, fetchAccessToken } = useEdbAuth()
+  const { session, user, refreshUser } = useEdbAuth()
 
   const { logins } = useLogins(history)
 
@@ -198,14 +144,6 @@ export function MyAccountPage() {
   //   },
   // })
 
-  const [tabs, setTabs] = useState<string[]>([
-    'my-account',
-    'password',
-    'session',
-  ])
-
-  const [csrf, setCsrf] = useState('')
-
   const [accessToken, setAccessToken] = useState('')
 
   const form = useForm<UserFormValue>({
@@ -214,42 +152,6 @@ export function MyAccountPage() {
       ...DEFAULT_EDB_USER,
     },
   })
-
-  //logger.debug('form', csrfToken)
-
-  // useEffect(() => {
-  //   async function fetch() {
-  //     const accessToken = await fetchAccessToken()
-
-  //     //setUser(await getUser(accessToken))
-
-  //     //setRoles(rolesFromAccessToken(accessToken))
-  //   }
-
-  //   fetch()
-  // }, [])
-
-  // useEffect(()=> {
-  //   if (accessToken && reload) {
-  //     refreshAccount()
-  //   }
-  // },[accessToken])
-
-  useEffect(() => {
-    async function fetchToken() {
-      const token = await getCSRFToken()
-
-      setCsrf(token)
-    }
-
-    async function getAccessToken() {
-      const token = await fetchAccessToken()
-      setAccessToken(token)
-    }
-
-    fetchToken()
-    getAccessToken()
-  }, [])
 
   useEffect(() => {
     if (user) {
@@ -308,41 +210,6 @@ export function MyAccountPage() {
       })
     }
   }
-
-  async function onSubmit(data: IEdbUser, e: BaseSyntheticEvent | undefined) {
-    e?.preventDefault()
-
-    // if (password.length < 8) {
-    //   toast({
-    //     type: "add",
-    //     alert: makeAlert({
-    //       title:"Password",
-    //       message: "Please enter your current password.",
-    //       type: "error",
-    //     }),
-    //   })
-    //   return
-    // }
-
-    updateRemoteUser(data.name)
-  }
-
-  // async function reloadAccount() {
-  //   const account = await loadAccountFromCookie(true)
-
-  //   setAccount(account)
-  // }
-
-  //const now = new Date()
-
-  //sort authproviders by updated data
-  // const providers: IAuthProvider[] =
-  //   session && session.user.providers
-  //     ? session.user.providers.sort(
-  //         (a, b) =>
-  //           new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-  //       )
-  //     : []
 
   return (
     <CenterLayout title={TEXT_MY_ACCOUNT}>
@@ -428,7 +295,7 @@ export function MyAccountPage() {
                   size="md"
                   rounded="full"
                   onClick={() => {
-                    forceSessionRefresh()
+                    refreshUser()
                   }}
                   title="Reload account information"
                 >
@@ -646,14 +513,6 @@ export function MyAccountPage() {
                   <Label htmlFor="accessToken">Access Token</Label>
 
                   <CodeBlock text={accessToken} title="Copy Access Token" />
-                </BaseCol>
-              )}
-
-              {IS_DEV_MODE && (
-                <BaseCol>
-                  <Label htmlFor="csrfToken">CSRF Token</Label>
-
-                  <CodeBlock text={csrf} title="Copy CSRF Token" />
                 </BaseCol>
               )}
 
