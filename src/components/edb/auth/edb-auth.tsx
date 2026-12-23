@@ -495,14 +495,14 @@ export function useEdbAuth(): IEdbAuthHook {
   }
 
   async function signout() {
+    invalidateSession()
+
     const csrfToken = await getCSRFToken()
 
     await httpFetch.post(SESSION_SIGNOUT_URL, {
       headers: csfrHeaders(csrfToken),
       withCredentials: true,
     })
-
-    invalidateSession()
 
     // remove user from cache
     // updateSettings(

@@ -60,7 +60,6 @@ import {
   TEXT_MY_JOBS,
   type IBasicEdbUser,
 } from '../edb'
-import { useEdbSettings } from '../edb-settings'
 import { useEdbAuth, useEdbSignIn } from './edb-auth'
 import {
   HOME_REDIRECT_STATE,
@@ -341,7 +340,6 @@ interface IProps {
 export function EDBSignIn({ apiKey = '', signInMode = 'auth0' }: IProps) {
   const [open, setOpen] = useState(false)
 
-  const { settings } = useEdbSettings()
   const { user } = useEdbAuth()
 
   const { signOut } = useSignOut()
