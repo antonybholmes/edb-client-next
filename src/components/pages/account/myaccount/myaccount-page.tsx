@@ -465,7 +465,7 @@ export function MyAccountPage() {
                               {agentInfo.summary}
                             </span>
                             {index == 0 && (
-                              <span className="text-xs inline-flex items-center bg-emerald-100 text-emerald-500 rounded-full px-2 py-0.5 gap-x-1">
+                              <span className="text-xs inline-flex items-center bg-emerald-100 text-emerald-500 rounded-full shrink-0 px-2 py-0.5 gap-x-1 truncate">
                                 <span className="w-1 h-1 bg-emerald-500 rounded-full shrink-0 aspect-square" />
                                 Current Session
                               </span>
@@ -534,16 +534,13 @@ export function MyAccountPage() {
               </div>
             </Card>
 
-            <BaseCol className="p-4 bg-muted/70 rounded-xl">
-              <VCenterRow className=" justify-between">
-                <BaseCol>
-                  <h3 className="text-base font-semibold">Session</h3>
-                </BaseCol>
-              </VCenterRow>
-              <BaseCol className="text-sm">
+            <Card className="p-6">
+              <h3 className="text-base font-semibold">Session</h3>
+
+              <BaseCol className="text-xs">
                 <VCenterRow className="justify-between">
                   <span className="text-foreground/50">Created</span>
-                  <span className="text-sm ">
+                  <span>
                     {format(
                       session ? new Date(session.created) : new Date(),
                       'MMM dd, yyyy HH:mm a'
@@ -552,7 +549,7 @@ export function MyAccountPage() {
                 </VCenterRow>
                 <VCenterRow className="justify-between">
                   <span className="text-foreground/50">Expires</span>
-                  <span className="text-sm ">
+                  <span>
                     {format(
                       session ? new Date(session.expires) : new Date(),
                       'MMM dd, yyyy HH:mm a'
@@ -560,7 +557,7 @@ export function MyAccountPage() {
                   </span>
                 </VCenterRow>
               </BaseCol>
-            </BaseCol>
+            </Card>
           </BaseCol>
         </div>
 

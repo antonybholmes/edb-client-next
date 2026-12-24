@@ -42,7 +42,7 @@ export const variants = cva('flex border border-border', {
       toolbar: 'px-1.5 py-1',
     },
     gap: {
-      default: 'gap-y-4',
+      default: 'gap-y-2',
       lg: 'gap-y-6',
       xl: 'gap-y-8',
       sm: 'gap-y-2',

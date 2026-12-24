@@ -9,7 +9,6 @@ import {
   IRBACGroup,
   IRBACRole,
   PERMISSION_ADMIN,
-  PERMISSION_ALL,
   ROLE_ADMIN,
   ROLE_SUPER,
 } from './rbac'
@@ -458,25 +457,25 @@ export function userIsSignedInWithSession(): boolean {
 //   return flatRoles
 // }
 
-function hasRole(user: IEdbUser, f: (roles: Set<string>) => boolean): boolean {
-  // technically should not happen as user should always have
-  // groups even if empty array, but to be safe we can skip
-  // on null/undefined so that pages render since hasRole can
-  // stop a lot of page rendering if it fails
-  if (!user || !user.access || !user.access.roles) {
-    return false
-  }
+// function hasRole(user: IEdbUser, f: (roles: Set<string>) => boolean): boolean {
+//   // technically should not happen as user should always have
+//   // groups even if empty array, but to be safe we can skip
+//   // on null/undefined so that pages render since hasRole can
+//   // stop a lot of page rendering if it fails
+//   if (!user || !user.access || !user.access.roles) {
+//     return false
+//   }
 
-  console.log('User access control roles:', user.access)
+//   console.log('User access control roles:', user.access)
 
-  const roles = new Set(
-    user.access.roles.flatMap((role) =>
-      role.permissions.map((perm) => `${role.name}::${perm.name}`)
-    )
-  )
+//   const roles = new Set(
+//     user.access.roles.flatMap((role) =>
+//       role.permissions.map((perm) => `${role.name}::${perm.name}`)
+//     )
+//   )
 
-  return f(roles)
-}
+//   return f(roles)
+// }
 
 // export function hasSuperRole(user: IEdbUser): boolean {
 //   return hasRole(user, (roles) => {
@@ -507,19 +506,19 @@ export function userHasAdminPermission(user: IEdbUser): boolean {
     return false
   }
 
-  if (user.access.permissions?.some((perm) => perm.name === PERMISSION_ADMIN)) {
-    return true
-  }
+  return (user.access.permissions ? user.access.permissions : []).some(
+    (perm) => perm.name === PERMISSION_ADMIN
+  )
 
-  return hasRole(user, (roles) => {
-    for (let role of roles) {
-      if (role.includes(PERMISSION_ALL)) {
-        return true
-      }
-    }
+  // return hasRole(user, (roles) => {
+  //   for (let role of roles) {
+  //     if (role.includes(PERMISSION_ALL)) {
+  //       return true
+  //     }
+  //   }
 
-    return false
-  })
+  //   return false
+  // })
 }
 
 /**
