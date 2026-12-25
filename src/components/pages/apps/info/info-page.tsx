@@ -28,19 +28,18 @@ import { HCenterCol } from '../../../layout/h-center-col'
 import { VCenterCol } from '../../../layout/v-center-col'
 import { BLANK_TARGET } from '../../../link/base-link'
 import { ThemeIndexLink } from '../../../link/theme-index-link'
+import { IVersionInfo } from './version-info'
 
 export function InfoPage({ children }: IChildrenProps) {
   //const { setAppInfo } = useAppInfo()
 
   const { data: serverInfo } = useQuery({
     queryKey: ['server-about'],
-    queryFn: () =>
-      httpFetch.getJson<{ version: string; updated: string; build: number }>(
-        API_ABOUT_URL
-      ),
+    queryFn: async () => {
+      const res = await httpFetch.getJson<{ data: IVersionInfo }>(API_ABOUT_URL)
+      return res.data
+    },
   })
-
-  console.log(serverInfo)
 
   const ref = useRef<HTMLDivElement>(null)
 
@@ -110,9 +109,8 @@ export function InfoPage({ children }: IChildrenProps) {
 
                 <BaseCol>
                   <p className="font-semibold">Server</p>
-                  <p>
-                    Build {serverInfo.version}.{serverInfo.build}
-                  </p>
+                  <p>Build {serverInfo.version}</p>
+                  {IS_DEV_MODE && <p>{serverInfo.hash.slice(0, 12)}</p>}
                   <p>
                     Updated{' '}
                     {format(new Date(serverInfo.updated), 'MMM dd, yyyy')}
