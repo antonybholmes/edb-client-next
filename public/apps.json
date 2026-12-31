@@ -150,11 +150,11 @@
     "name": "Info",
     "abbr": "Inf",
     "description": "Information about Experiments web client.",
-    "version": "26.12.22.122",
+    "version": "26.12.30.124",
     "copyright": "© 2023-2026 Antony Holmes",
-    "modified": "2026-12-23T01:40:40.510Z",
-    "hash": "4b3d6c87836e8a0dc13efc38bc6620006f9b9fe1132d0473e96bf4dba4ba0164",
-    "build": 122
+    "modified": "2026-12-31T03:30:34.254Z",
+    "hash": "a36af55991b79f87f818cf93371d3ef62e8217c209da1f44e22caf07d531eb4a",
+    "build": 124
   },
   {
     "name": "Jobs",

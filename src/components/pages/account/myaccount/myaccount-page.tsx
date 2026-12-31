@@ -131,7 +131,7 @@ export function MyAccountPage() {
 
   const [history, setHistory] = useState<number>(5)
 
-  const { session, user, refreshUser } = useEdbAuth()
+  const { session, user, fetchAccessToken, refreshUser } = useEdbAuth()
 
   const { logins } = useLogins(history)
 

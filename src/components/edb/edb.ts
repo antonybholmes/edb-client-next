@@ -111,6 +111,7 @@ export interface IEdbSession {
 // }
 
 export const EDB_API_URL = process.env.NEXT_PUBLIC_EDB_API_URL //process.env.NEXT_PUBLIC_EDB_API_URL
+export const EDB_API_MODULES_URL = process.env.NEXT_PUBLIC_EDB_API_MODULES_URL //process.env.NEXT_PUBLIC_APP_API_URL
 export const APP_URL = process.env.NEXT_PUBLIC_SITE_URL //process.env.NEXT_PUBLIC_SITE_URL
 
 export const TEXT_PASSWORDLESS = 'Passwordless'
@@ -241,12 +242,12 @@ export const API_UTILS_URL = `${EDB_API_URL}/utils`
 export const API_XLSX_URL = `${API_UTILS_URL}/xlsx`
 export const API_XLSX_TO_DATAFRAME_URL = `${API_XLSX_URL}/to-dataframe`
 
-export const API_MODULES_URL = `${EDB_API_URL}/modules`
-export const API_DNA_URL = `${API_MODULES_URL}/dna`
-export const API_DNA_GENOMES_URL = `${API_MODULES_URL}/dna/genomes`
-export const API_GENECONV_URL = `${API_MODULES_URL}/geneconv`
+//export const API_MODULES_URL = `${EDB_API_URL}/modules`
+export const API_DNA_URL = `${EDB_API_MODULES_URL}/dna`
+export const API_DNA_GENOMES_URL = `${EDB_API_MODULES_URL}/dna/genomes`
+export const API_GENECONV_URL = `${EDB_API_MODULES_URL}/geneconv`
 
-export const API_WGS_URL = `${API_MODULES_URL}/wgs`
+export const API_WGS_URL = `${EDB_API_MODULES_URL}/wgs`
 
 export const API_ACCOUNT_URL = `${EDB_API_URL}/account`
 export const API_LOGIN_HISTORY_URL = `${API_ACCOUNT_URL}/login-history`
@@ -261,9 +262,9 @@ export const API_ADMIN_USERS_URL = `${API_ADMIN_URL}/users`
 export const API_ADMIN_USER_STATS_URL = `${API_ADMIN_USERS_URL}/stats`
 export const API_ADMIN_JOBS_URL = `${API_ADMIN_URL}/jobs`
 
-export const API_HUBS_URL = `${EDB_API_URL}/modules/hubs`
+export const API_HUBS_URL = `${EDB_API_MODULES_URL}/hubs`
 
-export const API_GEX_URL = `${EDB_API_URL}/modules/gex`
+export const API_GEX_URL = `${EDB_API_MODULES_URL}/gex`
 export const API_GEX_TECHNOLOGIES_URL = `${API_GEX_URL}/technologies`
 //export const API_GEX_VALUE_TYPES_URL = `${API_GEX_URL}/types`
 export const API_GEX_DATASETS_URL = `${API_GEX_URL}/datasets`
@@ -276,7 +277,7 @@ export const API_LIST_JOB_FILES_URL = `${API_JOBS_URL}/files`
 export const API_TEST_JOBS_URL = `${API_JOBS_URL}/test`
 export const API_CRISPR_JOBS_URL = `${API_JOBS_URL}/crispr`
 
-export const API_SCRNA_URL = `${EDB_API_URL}/modules/scrna`
+export const API_SCRNA_URL = `${EDB_API_MODULES_URL}/scrna`
 export const API_SCRNA_ASSEMBLIES_URL = `${API_SCRNA_URL}/assemblies`
 //export const API_GEX_VALUE_TYPES_URL = `${API_GEX_URL}/types`
 export const API_SCRNA_DATASETS_URL = `${API_SCRNA_URL}/datasets`
@@ -286,20 +287,20 @@ export const API_SCRNA_DATASETS_URL = `${API_SCRNA_URL}/datasets`
 //export const API_SCRNA_SEARCH_GENES_URL = `${API_SCRNA_GENES_URL}/search`
 //export const API_SCRNA_GEX_URL = `${API_SCRNA_URL}/gex`
 
-export const API_MOTIFS_URL = `${EDB_API_URL}/modules/motifs`
+export const API_MOTIFS_URL = `${EDB_API_MODULES_URL}/motifs`
 export const API_MOTIF_DATASETS_URL = `${API_MOTIFS_URL}/datasets`
 export const API_MOTIF_SEARCH_URL = `${API_MOTIFS_URL}/search`
 export const API_MOTIF_TO_GENES_URL = `${API_MOTIFS_URL}/genes`
 
-export const API_SEQS_URL = `${EDB_API_URL}/modules/seqs`
+export const API_SEQS_URL = `${EDB_API_MODULES_URL}/seqs`
 //export const API_SEQS_SEARCH_URL = `${API_SEQS_URL}/search`
 export const API_SEQS_BINS_URL = `${API_SEQS_URL}/bins`
 
-export const API_BEDS_URL = `${EDB_API_URL}/modules/beds`
+export const API_BEDS_URL = `${EDB_API_MODULES_URL}/beds`
 //export const API_SEARCH_BEDS_URL = `${API_BEDS_URL}/search`
 export const API_BEDS_REGIONS_URL = `${API_BEDS_URL}/regions`
 
-export const API_PATHWAY_URL = `${EDB_API_URL}/modules/pathway`
+export const API_PATHWAY_URL = `${EDB_API_MODULES_URL}/pathway`
 export const API_PATHWAY_GENES_URL = `${API_PATHWAY_URL}/genes`
 export const API_PATHWAY_DATASET_URL = `${API_PATHWAY_URL}/dataset`
 export const API_PATHWAY_COLLECTIONS_URL = `${API_PATHWAY_URL}/collections`
@@ -308,7 +309,7 @@ export const API_PATHWAY_OVERLAP_URL = `${API_PATHWAY_URL}/overlap`
 
 //export const API_GENES_DB_URL = `${API_GENES_URL}/db`
 
-export const API_CYTOBANDS_URL = `${EDB_API_URL}/modules/cytobands`
+export const API_CYTOBANDS_URL = `${EDB_API_MODULES_URL}/cytobands`
 
 export const API_TOKEN_VALIDATE_URL = `${EDB_API_URL}/tokens/validate`
 

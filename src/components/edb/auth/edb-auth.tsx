@@ -165,68 +165,6 @@ export const useEdbAuthStore = create<IEdbAuthStore>((set, get) => ({
   accessTokens: {},
   error: '',
 
-  //csrfToken: '',
-
-  // setAccessToken: (token: string, audience: string = 'edb') => {
-  //   set(
-  //     produce((state: IEdbAuthStore) => {
-  //       state.accessTokens[audience] = token
-  //     })
-  //   )
-  // },
-
-  /**
-   * Fetches the current session from the server.
-   *
-   * @returns Returns the current session if it exists, otherwise
-   * attempts to refresh the session by making a request to the server.
-   * If the session is refreshed, it will also update the settings
-   * with the current user information.
-   */
-  // fetchSession: async () => {
-  //   let s: IEdbSession | null = null
-
-  //   //const csrfToken = getCsrfToken()
-
-  //   // After refreshing the session, we can fetch the session info
-  //   // to ensure we have the latest user information.
-  //   // This is useful if the user has updated their profile or roles.
-
-  //   try {
-  //     const res = await httpFetch.getJson<{ data: IEdbSession }>(
-  //       SESSION_INFO_URL,
-  //       {
-  //         //headers: csfrHeaders(csrfToken),
-  //         withCredentials: true,
-  //       }
-  //     )
-
-  //     s = res.data
-
-  //     //set({ session: s, loaded: true, error: '' })
-
-  //     if (useEdbSettingsStore.getState().users.length === 0) {
-  //       useEdbSettingsStore.setState({
-  //         users: [
-  //           {
-  //             //username: s!.user.username,
-  //             id: s!.user.id,
-  //             email: s!.user.email,
-  //             name: s!.user.name,
-  //             pictureUrl: s!.user.pictureUrl,
-  //             groups: s!.user.groups,
-  //           } as IBasicEdbUser,
-  //         ],
-  //       })
-  //     }
-  //   } catch {
-  //     set({ error: 'Failed to fetch session' })
-  //     s = null
-  //   }
-
-  //   return s
-  // },
-
   /**
    * Forces a refresh of the current session.
    * This is useful if the session has expired or if you want to ensure
@@ -283,6 +221,7 @@ export interface IEdbAuthHook extends Omit<
   signInWithClerk: (token: string) => Promise<void>
   signInWithSupabase: (token: string) => Promise<void>
   fetchUpdateToken: () => Promise<string>
+  fetchAccessToken: (opts?: TokenOpts) => Promise<string>
   forceSessionRefresh: () => Promise<void>
   signout: () => Promise<void>
 }
@@ -336,50 +275,10 @@ export function useEdbAuth(): IEdbAuthHook {
     },
   })
 
-  // const { data: logins, refetch: refreshLogins } = useQuery({
-  //   queryKey: ['logins'],
-  //   queryFn: async () => {
-  //     const accessToken = await fetchAccessToken()
-
-  //     const res = await httpFetch.getJson<{ data: IClientInfo[] }>(
-  //       API_LOGIN_HISTORY_URL,
-  //       {
-  //         headers: bearerHeaders(accessToken),
-  //       }
-  //     )
-
-  //     return res.data
-  //   },
-  // })
-
-  // useEffect(() => {
-  //   if (!session) {
-  //     return
-  //   }
-
-  //   updateSettings({
-  //     users: [
-  //       {
-  //         //username: session!.user.username,
-  //         id: session!.user.id,
-  //         email: session!.user.email,
-  //         name: session!.user.name,
-  //         pictureUrl: session!.user.pictureUrl,
-  //       } as IBasicEdbUser,
-  //     ],
-  //   })
-  // }, [session])
-
   async function forceSessionRefresh() {
     let csrfToken = await getCSRFToken() //token
 
-    // If the CSRF token is not available, attempt to fetch it.
-    //if (!csrfToken) {
-    //  csrfToken = await await fetchCSRFToken()
-    //}
-
     if (!csrfToken) {
-      //console.warn('No CSRF token available to fetch access token')
       return null
     }
 
@@ -533,6 +432,7 @@ export function useEdbAuth(): IEdbAuthHook {
     forceSessionRefresh,
     fetchAccessToken,
     fetchUpdateToken,
+
     signout,
   }
 }

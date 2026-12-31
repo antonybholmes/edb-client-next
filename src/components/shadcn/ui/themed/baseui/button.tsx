@@ -181,7 +181,7 @@ export const buttonVariants = cva(BASE_BUTTON_CLS, {
     },
     aspect: {
       auto: 'aspect-auto',
-      icon: 'aspect-square',
+      icon: 'aspect-square shrink-0',
     },
     rounded: {
       none: '',
